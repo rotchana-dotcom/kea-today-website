@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kea Today - แรงบันดาลใจ พลังงาน และความคิดสร้างสรรค์</title>
+<title>Energy Today: คะแนนพลังงานประจำวันของคุณ ฟรี | Kea Today</title>
 <meta name="description" content="Kea Today รวมเรื่องพลังงาน ความคิดสร้างสรรค์ คลิปตลก ละครชีวิต และเรื่องเล่า พร้อมแอป Energy Today">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -30,21 +30,31 @@
 </nav>
 
 <!-- Hero Section -->
+<!-- 1 Dec 2026 (owner: Energy Today is our product): the Thai home leads with the app. Back-translations: worksheet 1 Dec. -->
 <section class="hero">
   <div class="hero-content">
-    <img src="kea-logo.jpg" alt="Kea - นกที่ฉลาด" class="hero-logo">
-    <h1>Kea Today</h1>
-    <h2>ที่ที่พลังงานจุดประกายความคิดสร้างสรรค์และแรงบันดาลใจ</h2>
-    <p class="hero-pillars">พลังงาน · ความคิดสร้างสรรค์ · ข้อคิด · เรื่องเล่า</p>
-    <p class="hero-description">
-      เข้ามาจากประตูที่ดึงดูดคุณ แล้วค้นพบสิ่งที่ใช้ได้จริง
-    </p>
+    <img src="logos/energy-today-icon.png" alt="Energy Today" class="hero-logo" style="border-radius: 28px;">
+    <h1>Energy Today</h1>
+    <p class="hero-pillars">คะแนนพลังงานประจำวันของคุณ ฟรี</p>
+    <h2>ตัวเลขเดียวทุกเช้า จากวันเกิดของคุณ ดวงจันทร์ และความรู้สึกของคุณวันนี้ พร้อมคำแนะนำง่าย ๆ ว่าเมื่อไหร่ควรลุย เมื่อไหร่ควรวางแผน และเมื่อไหร่ควรพัก</h2>
     <div class="hero-cta">
-      <a href="https://app.kea.today/funnel/reading-th.html" class="btn-primary">ค้นพบตัวเอง</a>
-      <a href="https://app.kea.today/funnel/reading-th.html?src=website" class="btn-secondary">ไปให้ลึกขึ้น</a>
+      <a href="https://app.kea.today/funnel/go.html?src=site-thai" class="btn-primary" id="hero-play">ดาวน์โหลดฟรีบน Google Play</a>
+      <a href="https://app.kea.today/funnel/reading-th.html?src=site-thai" class="btn-secondary">ลองดูคะแนนวันนี้บนเว็บ</a>
     </div>
+    <p class="hero-note" id="ios-note" hidden style="margin-top: 14px; opacity: 0.85;">ใช้ iPhone ใช่ไหม? ตอนนี้แอปมีบน Android เท่านั้น ลองดูคะแนนวันนี้บนเว็บได้ฟรี</p>
+    <p class="hero-note" style="margin-top: 14px; opacity: 0.75; font-size: 0.9rem;">ฟรีทุกวัน · Pro ทดลองใช้ฟรี 7 วัน · ทำโดย Kea Today บริษัทเล็ก ๆ จากนิวซีแลนด์</p>
   </div>
 </section>
+<script>
+  (function () {
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      var play = document.getElementById("hero-play");
+      if (play) play.style.display = "none";
+      var note = document.getElementById("ios-note");
+      if (note) note.hidden = false;
+    }
+  })();
+</script>
 
 <!-- Features Grid -->
 <section class="features">
@@ -58,13 +68,6 @@
       </p>
       <a href="https://app.kea.today/funnel/go.html?src=site-thai" class="btn-primary" target="_blank" rel="noopener">ดาวน์โหลดบน Google Play</a>
       <a href="energy-today-app.html" class="btn-secondary" style="margin-left: 12px;">ดูรายละเอียด</a>
-    </div>
-
-    <div class="energy-banner">
-      <h3>ร้านค้า</h3>
-      <p>จดหมาย $6.99 หรือ $29 — จ่ายผ่าน Stripe แล้วเราส่งจดหมายให้ทางอีเมล</p>
-      <a href="https://app.kea.today/funnel/reading-th.html" class="btn-primary">ค้นพบตัวเอง</a>
-      <a href="shop-th.html" class="btn-secondary" style="margin-left: 12px;">ไปที่ร้านค้า</a>
     </div>
 
     <h2 class="section-title">ช่องทางของเรา</h2>
