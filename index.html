@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="facebook-domain-verification" content="yrotxxfql8dwxg6qkqy7e2jpnrs0hu" />
-<title>Kea Today — Energy · Creativity · Wisdom · Storytelling</title>
-<meta name="description" content="Where energy sparks creativity and inspiration. Discover yourself, go deeper, and know your energy every day.">
+<title>Energy Today: your daily energy score, free | Kea Today</title>
+<meta name="description" content="Energy Today gives you one number each morning from your birthday, the moon and how you feel, with simple lines on when to push, plan or rest. Free on Google Play.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,45 +28,58 @@
   </div>
 </nav>
 
+<!-- 1 Dec 2026 (owner: "Energy Today is our product… kea.today is our home"): the home page leads with the app. -->
 <section class="hero">
   <div class="hero-content">
-    <img src="kea-logo.jpg" alt="Kea" class="hero-logo">
-    <h1>Kea Today</h1>
-    <p class="hero-pillars">Energy · Creativity · Wisdom · Storytelling</p>
-    <h2>A little humour. A little wisdom. A little energy. And a life lived between worlds.</h2>
+    <img src="logos/energy-today-icon.png" alt="Energy Today" class="hero-logo" style="border-radius: 28px;">
+    <h1>Energy Today</h1>
+    <p class="hero-pillars">Your daily energy score, free</p>
+    <h2>One number each morning from your birthday, the moon and how you feel, with simple lines on when to push, when to plan and when to rest.</h2>
     <div class="hero-cta">
-      <a href="https://app.kea.today/funnel/reading.html" class="btn-primary">Free taste of today</a>
-      <a href="story.html" class="btn-secondary">Hear my story</a>
-      <a href="#doors" class="btn-secondary">Explore the channels</a>
+      <a href="https://app.kea.today/funnel/go.html?src=site-home" class="btn-primary" id="hero-play">Get it free on Google Play</a>
+      <a href="https://app.kea.today/funnel/reading.html?src=site-home" class="btn-secondary">Try today's score on the web</a>
     </div>
+    <p class="hero-note" id="ios-note" hidden style="margin-top: 14px; opacity: 0.85;">On iPhone? The app is on Android for now. Try today's score on the web, free.</p>
+    <p class="hero-note" style="margin-top: 14px; opacity: 0.75; font-size: 0.9rem;">Free every day · Pro has a 7-day free trial · Made by Kea Today, a small New Zealand company</p>
   </div>
 </section>
+<script>
+  // iPhone: the Play button can't install anything, so lead with the web taste and say why.
+  (function () {
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      var play = document.getElementById("hero-play");
+      if (play) play.style.display = "none";
+      var note = document.getElementById("ios-note");
+      if (note) note.hidden = false;
+    }
+  })();
+</script>
 
 <section class="journey" id="path">
   <div class="container">
-    <h2 class="section-title">Your path</h2>
+    <h2 class="section-title">How it works</h2>
     <ol class="journey-steps journey-steps-three">
       <li class="journey-step">
         <span class="journey-num">1</span>
-        <p class="journey-label">Taste</p>
-        <h3>A free snippet</h3>
-        <p>First name and birthday. A real taste of today, free, in seconds.</p>
-        <a href="https://app.kea.today/funnel/reading.html" class="journey-link">Try it</a>
+        <p class="journey-label">Try</p>
+        <h3>Today's score on the web</h3>
+        <p>Your birthday, and a real taste of today in seconds. Free, nothing to install.</p>
+        <a href="https://app.kea.today/funnel/reading.html?src=site-home" class="journey-link">Try it</a>
       </li>
       <li class="journey-step">
         <span class="journey-num">2</span>
-        <p class="journey-label">Go deeper</p>
-        <h3>$6.99 or $29</h3>
-        <p>Taste first. Then Stripe. We email the letter.</p>
-        <a href="https://app.kea.today/funnel/reading.html?src=website" class="journey-link">Go deeper</a>
+        <p class="journey-label">Every morning</p>
+        <img src="logos/energy-today-icon.png" alt="Energy Today" class="feature-logo" style="margin: 0 0 10px; border-radius: 16px;">
+        <h3>Get the app, free</h3>
+        <p>Your score out of 100 each day, a 7-day forecast, a calendar of good and low days, a journal. Thai and English.</p>
+        <a href="https://app.kea.today/funnel/go.html?src=site-home" class="journey-link">Google Play</a>
       </li>
       <li class="journey-step">
         <span class="journey-num">3</span>
-        <p class="journey-label">Every day</p>
-        <img src="logos/energy-today-icon.png" alt="Energy Today" class="feature-logo" style="margin: 0 0 10px; border-radius: 16px;">
-        <h3>Energy Today</h3>
-        <p>The app on your phone. One product inside this house.</p>
-        <a href="energy-today-app.html" class="journey-link">The app</a>
+        <p class="journey-label">When you want more</p>
+        <h3>Energy Today Pro</h3>
+        <p>Business timing, health and sleep with the moon, your patterns over weeks. 7-day free trial inside the app.</p>
+        <a href="energy-today-app.html" class="journey-link">About the app</a>
       </li>
     </ol>
     <div class="energy-banner" style="margin-top: 40px;">
@@ -85,7 +98,7 @@
     <h2>Who is Kea?</h2>
     <div class="about-content">
       <div class="about-text">
-        <p>New Zealand and Thailand. Temples, humour, timing, and a long search for meaning. That life became the reading, Echoes, and Energy Today.</p>
+        <p>New Zealand and Thailand. Temples, humour, timing, and a long search for meaning. That life became Energy Today, the reading, and five channels.</p>
         <a href="story.html" class="btn-primary">This is where my story begins</a>
       </div>
       <div class="about-image">

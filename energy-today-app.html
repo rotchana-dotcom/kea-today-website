@@ -116,11 +116,23 @@
       the energy of each day and how it aligns with your personal flow. Download Energy Today
       and let it run — then plan meetings and launches when the timing is actually there.
     </p>
+    <!-- 1 Dec 2026: the app page's first button is the app (was "Personal reading"). -->
     <div class="social-btn-row" style="margin-top: 24px;">
-      <a href="https://app.kea.today/funnel/reading.html" class="btn-primary">Personal reading</a>
-      <a href="https://app.kea.today/funnel/go.html?src=site-app" class="btn-secondary">Get on Google Play</a>
-      <a href="story.html" class="btn-secondary">My Story</a>
+      <a href="https://app.kea.today/funnel/go.html?src=site-app" class="btn-primary" id="app-play">Get it free on Google Play</a>
+      <a href="https://app.kea.today/funnel/reading.html?src=site-app" class="btn-secondary">Try today's score on the web</a>
     </div>
+    <p class="hero-description" style="margin-top: 14px; font-size: 0.95rem;">Free every day. Pro adds business timing, health and your patterns over weeks, with a 7-day free trial inside the app.</p>
+    <p class="hero-description" id="ios-note" hidden style="margin-top: 8px; font-size: 0.95rem;">On iPhone? The app is on Android for now. Try today's score on the web, free.</p>
+    <script>
+      (function () {
+        if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          var play = document.getElementById("app-play");
+          if (play) play.style.display = "none";
+          var note = document.getElementById("ios-note");
+          if (note) note.hidden = false;
+        }
+      })();
+    </script>
   </div>
 </section>
 
