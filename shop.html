@@ -48,9 +48,9 @@
       <li class="journey-step">
         <p class="journey-label">Go deeper</p>
         <h3>Full personal letter</h3>
-        <p class="shop-price">$29 USD</p>
+        <p class="shop-price" id="full-price">$29 USD</p>
         <p>The longer letter. Emailed after Stripe.</p>
-        <a href="https://app.kea.today/funnel/reading.html?src=shop&amp;tier=full" class="btn-primary">Longer letter — $29</a>
+        <a href="https://app.kea.today/funnel/reading.html?src=shop&amp;tier=full" class="btn-primary" id="full-btn">Longer letter — $29</a>
       </li>
       <li class="journey-step">
         <p class="journey-label">Every day</p>
@@ -121,5 +121,13 @@
 </footer>
 <script src="track-src.js"></script>
 <script src="channels.js?v=4"></script>
+<script>
+/* New Year half price (owner, 22 Dec 2026): the price comes live from the server, so the shop changes and changes back by itself. */
+fetch("https://app.kea.today/api/funnel/config").then(function (r) { return r.json(); }).then(function (c) {
+  var p = c && c.prices; if (!p || !p.fullWasLabel) return;
+  document.getElementById("full-price").innerHTML = p.fullLabel + ' <s style="opacity:.6">' + p.fullWasLabel + '</s><br><strong>Half price until ' + p.saleUntil + '</strong>';
+  document.getElementById("full-btn").textContent = "Longer letter — $" + p.fullUsd + " (half price)";
+}).catch(function () {});
+</script>
 </body>
 </html>
