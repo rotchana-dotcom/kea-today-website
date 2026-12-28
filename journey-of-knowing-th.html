@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>การเดินทางแห่งการรู้ - Kea Today</title>
+<meta name="description" content="การเดินทางแห่งการรู้: คอร์สเพื่อพบสิ่งที่มีอยู่ในตัวคุณแล้ว เริ่มด้วยสามวันฟรี: ลมหายใจเริ่มต้น ใจที่วุ่นวาย การฟัง และผู้สังเกต">
+<link rel="stylesheet" href="styles.css">
+<link rel="alternate" hreflang="en" href="https://www.kea.today/journey-of-knowing.html">
+<link rel="alternate" hreflang="th" href="https://www.kea.today/journey-of-knowing-th.html">
+<style>
+  .jok { --jk-bg: #15171c; --jk-card: #1e2026; --jk-line: #2c2f37; --jk-text: #e6e8ec; --jk-soft: #b8bcc4; --jk-faint: #8a8f99; --jk-accent: #00ff9c; --jk-moon: #d9d4c3; color: var(--jk-text); }
+  .jok * { box-sizing: border-box; }
+  .jok-wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  .jok-hero { text-align: center; padding: 72px 16px 40px; }
+  .jok-hero h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: .02em; margin: 0 0 12px; }
+  .jok-hero .jok-sub { color: var(--jk-soft); font-size: 1.15rem; line-height: 1.7; margin: 0 auto; max-width: 560px; }
+  .jok-moonline { color: var(--jk-moon); font-size: .95rem; margin-top: 22px; opacity: .85; }
+  .jok h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; font-size: 1.7rem; margin: 0 0 14px; }
+  .jok h3 { font-weight: normal; color: var(--jk-accent); font-size: 1.1rem; letter-spacing: .04em; margin: 30px 0 10px; }
+  .jok p, .jok li { color: var(--jk-soft); line-height: 1.85; font-size: 1.05rem; }
+  .jok ol, .jok ul { padding-left: 1.3em; }
+  .jok blockquote { margin: 18px 0; padding: 18px 22px; border-left: 3px solid var(--jk-accent); background: var(--jk-card); border-radius: 0 12px 12px 0; font-family: Georgia, serif; font-size: 1.2rem; line-height: 1.6; color: var(--jk-text); }
+  .jok-card { background: var(--jk-card); border: 1px solid var(--jk-line); border-radius: 16px; padding: 26px; margin: 22px 0; }
+  .jok-voice { font-family: Georgia, serif; font-style: italic; }
+  .jok-voice p { color: var(--jk-text); }
+  .jok-note { font-size: .95rem; color: var(--jk-faint); border-top: 1px solid var(--jk-line); padding-top: 14px; margin-top: 18px; }
+  .jok-note p { font-size: .95rem; color: var(--jk-faint); }
+  .jok-crossings { display: grid; gap: 14px; grid-template-columns: 1fr; margin: 26px 0 10px; }
+  @media (min-width: 720px) { .jok-crossings { grid-template-columns: repeat(3, 1fr); } }
+  .jok-crossing { background: var(--jk-card); border: 1px solid var(--jk-line); border-radius: 14px; padding: 20px; }
+  .jok-crossing .jk-n { color: var(--jk-faint); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+  .jok-crossing .jk-t { font-family: Georgia, serif; font-size: 1.25rem; margin: 6px 0; color: var(--jk-text); }
+  .jok-crossing .jk-d { color: var(--jk-soft); font-size: .95rem; line-height: 1.6; margin: 0; }
+  .jok-crossing .jk-tag { display: inline-block; margin-top: 10px; font-size: .82rem; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--jk-line); color: var(--jk-faint); }
+  .jok-crossing.is-free .jk-tag { color: var(--jk-accent); border-color: var(--jk-accent); }
+  .jok-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 6px; }
+  .jok-step { background: transparent; color: var(--jk-soft); border: 1px solid var(--jk-line); border-radius: 99px; padding: 9px 16px; font-size: .95rem; cursor: pointer; font-family: inherit; }
+  .jok-step[aria-selected="true"] { color: var(--jk-bg); background: var(--jk-accent); border-color: var(--jk-accent); }
+  .jok-step.is-walked::after { content: " ✓"; }
+  .jok-step.is-locked { opacity: .55; }
+  .jok-panel[hidden] { display: none; }
+  .jok-locked { text-align: center; padding: 40px 20px; color: var(--jk-soft); }
+  .jok-btn { display: inline-block; background: var(--jk-accent); color: #0d0f12; border: 0; border-radius: 99px; padding: 12px 24px; font-size: 1rem; cursor: pointer; font-family: inherit; text-decoration: none; }
+  .jok-btn.is-quiet { background: transparent; color: var(--jk-soft); border: 1px solid var(--jk-line); }
+  .jok-btn:focus-visible, .jok-step:focus-visible, .jok textarea:focus-visible { outline: 2px solid var(--jk-moon); outline-offset: 3px; }
+  .jok-breath { text-align: center; padding: 10px 0 4px; }
+  .jok-orb { width: 150px; height: 150px; margin: 18px auto; border-radius: 50%; background: radial-gradient(circle at 50% 45%, rgba(0,255,156,.35), rgba(0,255,156,.06) 70%); border: 1px solid rgba(0,255,156,.35); transform: scale(.6); transition-property: transform; transition-timing-function: ease-in-out; }
+  .jok-breath-word { font-family: Georgia, serif; font-size: 1.4rem; min-height: 1.6em; color: var(--jk-text); }
+  .jok-breath-count { color: var(--jk-faint); font-size: .95rem; min-height: 1.4em; }
+  @media (prefers-reduced-motion: reduce) { .jok-orb { transition: none !important; } }
+  .jok-timer { text-align: center; margin: 14px 0; }
+  .jok-timer-face { font-family: Georgia, serif; font-size: 2.2rem; color: var(--jk-text); margin: 10px 0; min-height: 1.3em; }
+  .jok-reflect label { display: block; color: var(--jk-text); margin: 16px 0 6px; line-height: 1.5; }
+  .jok-reflect textarea { width: 100%; min-height: 84px; background: var(--jk-bg); color: var(--jk-text); border: 1px solid var(--jk-line); border-radius: 10px; padding: 12px; font-size: 1rem; font-family: inherit; line-height: 1.6; resize: vertical; }
+  .jok-private { font-size: .88rem; color: var(--jk-faint); margin-top: 10px; }
+  .jok-walk { text-align: center; margin: 30px 0 10px; }
+  .jok-walk p { font-size: .95rem; }
+  .jok-end { text-align: center; padding: 30px 0 70px; }
+  .jok-remind-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+  .jok-remind-row input { flex: 1 1 220px; min-width: 0; background: var(--jk-bg); color: var(--jk-text); border: 1px solid var(--jk-line); border-radius: 99px; padding: 12px 16px; font-size: 1rem; font-family: inherit; }
+  .jok-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+
+<nav class="main-nav">
+  <div class="nav-container">
+    <a href="thai.html" class="logo-link">
+      <img src="kea-logo.jpg" alt="โลโก้ Kea" class="nav-logo">
+      <span class="logo-text">Kea Today</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="thai.html">หน้าแรก</a></li>
+      <li><a href="story-th.html">เรื่องราว</a></li>
+      <li><a href="https://app.kea.today/funnel/reading-th.html">การอ่านพลังงาน</a></li>
+      <li><a href="shop-th.html">ร้านค้า</a></li>
+      <li><a href="energy-today-app-th.html">แอป</a></li>
+    </ul>
+    <a class="nav-lang" href="journey-of-knowing.html">EN</a>
+  </div>
+</nav>
+
+<main class="jok">
+
+<section class="jok-hero">
+  <h1>การเดินทางแห่งการรู้</h1>
+  <p class="jok-sub">ไม่ใช่คำสอน ไม่ใช่ความเชื่อ<br>เป็นพื้นที่เงียบ ๆ ให้พบสิ่งที่มีอยู่ในตัวคุณแล้ว</p>
+  <p class="jok-moonline" id="jk-moonline"></p>
+</section>
+
+<div class="jok-wrap">
+
+  <div class="jok-card jok-voice">
+    <p>เส้นทางของฉันอธิบายไม่ได้ และฉันก็ไม่ได้ถูกกำหนดให้ต้องอธิบาย เส้นทางของคุณก็เป็นของคุณเอง</p>
+    <p>ทุกอย่างในการเดินทางนี้ ฉันผ่านมาด้วยตัวเอง ฉันไม่ได้มาเพื่อสอน หรือบอกว่าคุณควรคิดอะไร</p>
+    <p>เคยมีช่วงหนึ่งที่ทุกอย่างคืออิสระล้วน ๆ ความรักล้วน ๆ และทุกสิ่งเกิดขึ้นผ่านความคิด ตอนนี้ฉันไม่ได้อยู่ตรงนั้นแล้ว แต่ความรู้สึกนั้น พลังงานนั้น ยังอยู่ตรงนี้</p>
+    <p>การเดินทางนี้เป็นพื้นที่ สิ่งที่คุณพบในนั้นเป็นของคุณมาตั้งแต่แรก</p>
+  </div>
+
+  <h2>การก้าวข้ามสามครั้ง</h2>
+  <p>ทุกเส้นทางเป็นเรื่องส่วนตัว ไม่มีใครเดินแทนคุณได้ การเดินทางนี้จึงไม่บรรยายเส้นทางนั้น แค่ส่องแสงให้ ทีละการก้าวข้าม คุณก้าวข้ามไม่ใช่เพราะคิดว่าพร้อม แต่เพราะรู้</p>
+
+  <div class="jok-crossings">
+    <div class="jok-crossing is-free">
+      <div class="jk-n">การก้าวข้ามที่ 1</div>
+      <div class="jk-t">ค้นพบตัวเอง</div>
+      <p class="jk-d">ลมหายใจเริ่มต้น ใจที่วุ่นวาย การฟัง และผู้สังเกต สามวัน</p>
+      <span class="jk-tag">ฟรี เริ่มด้านล่างนี้</span>
+    </div>
+    <div class="jok-crossing">
+      <div class="jk-n">การก้าวข้ามที่ 2</div>
+      <div class="jk-t">วางรากฐาน</div>
+      <p class="jk-d">เงิน ร่างกาย และสิ่งวิเศษ: สามสิ่งลวงใจของมนุษย์ แล้วต่อด้วยการตัดสินและความเข้าใจ หกสัปดาห์จันทร์ (หนึ่งสัปดาห์จันทร์ประมาณเจ็ดวันครึ่ง)</p>
+      <span class="jk-tag">เปิดหลังการก้าวข้ามที่ 1 · ตอนนี้เป็นภาษาอังกฤษ</span>
+    </div>
+    <div class="jok-crossing">
+      <div class="jk-n">การก้าวข้ามที่ 3</div>
+      <div class="jk-t">การเบ่งบาน</div>
+      <p class="jk-d">ความนิ่ง วันเกิดของคุณ สิ่งที่อยู่เลยความคิดไป แสง และดอกบัว เก้าเดือนจันทร์</p>
+      <span class="jk-tag">เปิดหลังการก้าวข้ามที่ 2 · ตอนนี้เป็นภาษาอังกฤษ</span>
+    </div>
+  </div>
+
+  <div class="jok-steps" role="tablist" aria-label="การก้าวข้ามที่ 1">
+    <button class="jok-step" role="tab" data-step="start" aria-selected="true">ลมหายใจ</button>
+    <button class="jok-step" role="tab" data-step="d1" aria-selected="false">วันที่ 1</button>
+    <button class="jok-step" role="tab" data-step="d2" aria-selected="false">วันที่ 2</button>
+    <button class="jok-step" role="tab" data-step="d3" aria-selected="false">วันที่ 3</button>
+    <button class="jok-step" role="tab" data-step="cross" aria-selected="false">การก้าวข้าม</button>
+  </div>
+
+  <section class="jok-panel" role="tabpanel" data-panel="start">
+    <h2>ขั้นเริ่มต้น: ลมหายใจ</h2>
+    <p><em>ทำก่อนวันที่ 1 และทุกครั้งก่อนเริ่มฝึกหลังจากนั้น</em></p>
+
+    <h3>แต่ละวันเป็นอย่างไร</h3>
+    <ol>
+      <li><strong>คำถาม</strong> อ่านช้า ๆ ไม่มีคำตอบที่ถูก</li>
+      <li><strong>การนั่งเงียบ ๆ</strong> เริ่มด้วยลมหายใจเริ่มต้นทุกครั้ง</li>
+      <li><strong>สิ่งที่ทำในวันนั้น</strong> เรื่องเล็ก ๆ ที่พาไปใช้ในวันของคุณ</li>
+      <li><strong>ทบทวนใจ</strong> เขียนสั้น ๆ ด้วยคำของคุณเอง มีแค่คุณที่ได้อ่าน</li>
+    </ol>
+    <p>ไม่ต้องพยายามทำให้ถูก ไม่ต้องพยายามทำให้อะไรเกิดขึ้น ผ่อนคลาย ทำสิ่งที่ต้องทำในแต่ละวัน แล้วปล่อยให้มันมาเอง</p>
+
+    <h3>ทำไมเราเริ่มที่ลมหายใจ</h3>
+    <p>ใจของคนเรามีความคิดปกคลุมอยู่ ทับซ้อนกันเป็นชั้น ๆ ทั้งสิ่งที่ถูกสอนมา สิ่งที่กลัว สิ่งที่คาดหวัง และสิ่งที่เราเชื่อว่ารู้อยู่แล้ว ใต้ชั้นเหล่านั้น การจะรู้อะไรจริง ๆ เป็นเรื่องยาก</p>
+    <p>ในความเข้าใจของการเดินทางนี้ <strong>ต่อมไพเนียล</strong> ต่อมเล็ก ๆ ที่อยู่ลึกตรงกลางศีรษะ คือหน้าต่างของการรู้จากข้างใน เมื่อมี<strong>หินปูนเกาะ</strong> หน้าต่างบานนั้นก็ถูกบัง เหมือนกระจกที่มีฝุ่นจับมาหลายปี สิ่งที่ผ่านเข้ามาจึงไม่ใช่การรู้อีกต่อไป แต่เป็น<strong>การด่วนตัดสิน</strong> ป้ายที่แปะลงไปอย่างรวดเร็ว: ถูก ผิด ดี ไม่ดี จริง ไร้สาระ</p>
+    <p>การตัดสินให้ความรู้สึกเหมือนการรู้ นั่นคือเหตุผลที่มองเห็นมันได้ยาก</p>
+    <p>เราทำความสะอาดหน้าต่างด้วยการคิดไม่ได้ เพราะการคิดคือฝุ่นที่เพิ่มขึ้น และเราบังคับมันไม่ได้เช่นกัน</p>
+    <p><strong>เราจึงเริ่มที่ลมหายใจ</strong> ลมหายใจอยู่กับเราเสมอ ไม่ต้องเชื่ออะไร และเกิดขึ้นในตอนนี้ ไม่ใช่ในอดีตหรืออนาคต ลมหายใจที่ช้าลงแต่ละครั้งทำให้ฝุ่นค่อย ๆ ตกลง ไม่ใช่ทีเดียวหมด แต่ทีละวัน เหมือนน้ำที่ใสขึ้นเมื่อเราหยุดกวน</p>
+
+    <div class="jok-card jok-breath" id="jk-breath">
+      <h3 style="margin-top:0">ลมหายใจเริ่มต้น</h3>
+      <p>หายใจเข้าเบา ๆ ทางจมูก นับ <strong>3</strong> หายใจออกช้า ๆ นับ <strong>6</strong> ให้ยาวและนุ่ม เหมือนผ่อนลมออกอย่างโล่งใจโดยไม่มีเสียง ทำเก้ารอบ ไม่ต้องกลั้นหายใจ ไม่ต้องฝืน ถ้านับแล้วรู้สึกยาวเกินไป นับให้สั้นลงได้</p>
+      <div class="jok-orb" aria-hidden="true"></div>
+      <div class="jok-breath-word" aria-live="polite"></div>
+      <div class="jok-breath-count"></div>
+      <button class="jok-btn" type="button" data-breath>เริ่มลมหายใจเริ่มต้น</button>
+    </div>
+
+    <p>ลมหายใจออกที่ยาวและช้าบอกร่างกายว่าปลอดภัย ร่างกายผ่อนคลาย แล้วใจก็ตามมา</p>
+    <p><em>ถ้าทำได้ ลองฝึกตอนเช้ามืดหรือตอนพลบค่ำ ช่วงที่แสงกำลังเปลี่ยน</em></p>
+
+    <h3>สิ่งแรกที่ทำ</h3>
+    <p>ก่อนถึงวันที่ 1 ทำลมหายใจเริ่มต้นหนึ่งครั้งในวันนี้ และอีกครั้งก่อนนอน</p>
+
+    <div class="jok-reflect">
+      <h3>ทบทวนใจ</h3>
+      <label for="r-start-1">ก่อนหายใจ ใจของฉันรู้สึกถูกปกคลุมแค่ไหน? แล้วหลังจากนั้นล่ะ?</label>
+      <textarea id="r-start-1" data-reflect="start-1"></textarea>
+      <label for="r-start-2">ระหว่างหายใจ มีการตัดสินเกิดขึ้นไหม ("ฉันทำผิดอยู่" "ไม่เห็นได้อะไร")? ฉันไม่ต้องสู้กับมัน แค่สังเกต</label>
+      <textarea id="r-start-2" data-reflect="start-2"></textarea>
+      <p class="jok-private">สิ่งที่คุณเขียนอยู่ในเครื่องนี้เท่านั้น ไม่มีใครอื่นอ่านได้</p>
+    </div>
+
+    <div class="jok-note">
+      <p><strong>เรื่องร่างกายและวิทยาศาสตร์:</strong> ต่อมไพเนียลมีอยู่จริง ทำหน้าที่สร้างเมลาโทนิน ซึ่งช่วยให้เรานอนหลับและใช้ชีวิตตามจังหวะกลางวันกลางคืน การมีหินปูนเกาะที่ต่อมไพเนียลก็เกิดขึ้นจริงและพบได้บ่อย โดยเฉพาะเมื่ออายุมากขึ้น แต่วิทยาศาสตร์ไม่ได้แสดงให้เห็นว่ามันทำให้เกิดการตัดสิน หรือปิดกั้นการรู้จากข้างใน ส่วนนั้นเป็นความเข้าใจของการเดินทางนี้ ให้คุณลองสำรวจด้วยตัวเอง ไม่ใช่ข้อเท็จจริงทางการแพทย์</p>
+      <p><strong>ด้วยความห่วงใย:</strong> ค่อย ๆ ไป ถ้าการฝึกครั้งไหนทำให้รู้สึกกลัวหรือมากเกินไป ให้หยุด ลืมตา แล้วกลับมาใหม่วันอื่น การเดินทางนี้ไม่ใช่การรักษาทางการแพทย์หรือสุขภาพใจ ถ้าคุณกำลังมีเรื่องหนักใจ โปรดพูดคุยกับคนที่ไว้ใจหรือผู้เชี่ยวชาญ</p>
+    </div>
+
+    <div class="jok-walk"><button class="jok-btn" type="button" data-walk="start">วันนี้ฉันหายใจแล้ว</button><p data-walk-note="start"></p></div>
+  </section>
+
+  <section class="jok-panel" role="tabpanel" data-panel="d1" hidden>
+    <h2>วันที่ 1: ใจที่วุ่นวาย</h2>
+    <blockquote>พูดออกไปดีกว่า หรือเงียบไว้ดีกว่า?</blockquote>
+    <p>พวกเราส่วนใหญ่ไม่เคยถาม เราพูดเพราะความเงียบดูว่างเปล่า เราเติมความเงียบด้วยคำพูด โทรศัพท์ แผนการ และความกังวล</p>
+    <p>แล้วใจก็ถามคำถามของมันเอง: <em>ทำไมฉันหาความสงบไม่เจอ? คำตอบอยู่ที่ไหน? ทำไมฉันรู้สึกหลงทาง ทั้งที่ทุกอย่างก็ดีอยู่?</em></p>
+    <p>วันนี้ไม่ต้องหาคำตอบ แค่สังเกตว่าข้างในวุ่นวายแค่ไหน</p>
+
+    <h3>การนั่งเงียบ ๆ: 3 นาที</h3>
+    <ol>
+      <li>นั่งให้สบาย วางมือไว้เฉย ๆ</li>
+      <li>เริ่มด้วยลมหายใจเริ่มต้น (เก้ารอบ: เข้า 3 ออก 6)</li>
+      <li>สามนาที แค่สังเกตความคิดที่เข้ามา ไม่ต้องหยุดมัน ไม่ต้องตามมันไป แค่สังเกตว่า <em>ความคิดหนึ่ง… อีกความคิดหนึ่ง…</em></li>
+      <li>ครบสามนาที หายใจช้า ๆ อีกหนึ่งครั้ง แล้วลืมตา</li>
+    </ol>
+    <div class="jok-card jok-timer" data-timer="3"><div class="jok-timer-face" aria-live="polite"></div><button class="jok-btn" type="button">นั่ง 3 นาที</button></div>
+
+    <h3>สิ่งที่ทำวันนี้</h3>
+    <p>วันนี้ หนึ่งครั้ง ก่อนจะพูดอะไร ให้หยุดก่อน ถามตัวเองเงียบ ๆ ว่า <em>เรื่องนี้พูดออกไปดีกว่า หรือเงียบไว้ดีกว่า?</em> แล้วค่อยเลือก</p>
+
+    <div class="jok-reflect">
+      <h3>ทบทวนใจ</h3>
+      <label for="r-d1-1">ในสามนาทีนั้น ใจของฉันวุ่นวายแค่ไหน?</label>
+      <textarea id="r-d1-1" data-reflect="d1-1"></textarea>
+      <label for="r-d1-2">ตอนที่ฉันหยุดก่อนพูด ฉันสังเกตเห็นอะไร?</label>
+      <textarea id="r-d1-2" data-reflect="d1-2"></textarea>
+      <label for="r-d1-3">หนึ่งคำ สำหรับความรู้สึกของฉันตอนนี้:</label>
+      <textarea id="r-d1-3" data-reflect="d1-3"></textarea>
+    </div>
+    <div class="jok-walk"><button class="jok-btn" type="button" data-walk="d1">ฉันเดินวันที่ 1 แล้ว</button><p data-walk-note="d1"></p></div>
+  </section>
+
+  <section class="jok-panel" role="tabpanel" data-panel="d2" hidden>
+    <h2>วันที่ 2: ฟัง ได้ยิน และรู้</h2>
+    <blockquote>คุณเคยฟังใครสักคน แต่ไม่ได้ยินเขาเลยไหม?</blockquote>
+    <p>คนเราฟังแต่ไม่ได้ยิน ใจไปอยู่ที่อื่นแล้ว กำลังเตรียมคำตอบ กำลังตัดสิน กำลังรอให้ถึงตาตัวเอง</p>
+    <p>และเราก็เป็นแบบนั้นเหมือนกัน</p>
+    <p>ยังมีการไม่ได้ยินที่ลึกกว่านั้น คือตอนที่เราเชื่อว่า<strong>รู้อยู่แล้ว</strong> ถ้าฉันคิดว่ารู้แล้ว ฉันก็หยุดฟัง สิ่งที่เรียนมากลายเป็นกำแพง และไม่มีอะไรใหม่ผ่านเข้ามาได้</p>
+    <p><em>การคิดว่ารู้</em> กับ <em>การรู้</em> ไม่ใช่สิ่งเดียวกัน</p>
+
+    <h3>การนั่งเงียบ ๆ: 6 นาที</h3>
+    <ol>
+      <li>นั่งให้สบาย ทำลมหายใจเริ่มต้น</li>
+      <li>หกนาที ฟังเสียงรอบตัว ทั้งใกล้ ไกล ดัง เบา</li>
+      <li>พยายามไม่ตั้งชื่อเสียง ("รถ" "นก" "พัดลม") แค่ได้ยิน เหมือนได้ยินเป็นครั้งแรก</li>
+      <li>ถ้ามีความคิดเข้ามา ปล่อยให้ผ่านไป แล้วกลับมาที่การฟัง</li>
+      <li>หายใจช้า ๆ หนึ่งครั้ง แล้วลืมตา</li>
+    </ol>
+    <div class="jok-card jok-timer" data-timer="6"><div class="jok-timer-face" aria-live="polite"></div><button class="jok-btn" type="button">นั่ง 6 นาที</button></div>
+
+    <h3>สิ่งที่ทำวันนี้</h3>
+    <p>ตอนคุยกับใครสักคนวันนี้ ฟังโดยไม่เตรียมคำตอบ ปล่อยให้อีกคนพูดจนจบจริง ๆ ก่อนจะคิดว่าจะพูดอะไร</p>
+
+    <div class="jok-reflect">
+      <h3>ทบทวนใจ</h3>
+      <label for="r-d2-1">ในหกนาทีนั้น ฉันได้ยินอะไรที่ปกติไม่ได้ยิน?</label>
+      <textarea id="r-d2-1" data-reflect="d2-1"></textarea>
+      <label for="r-d2-2">ตอนคุยวันนี้ เมื่อฉันหยุดเตรียมคำตอบ ฉันได้ยินอะไร?</label>
+      <textarea id="r-d2-2" data-reflect="d2-2"></textarea>
+      <label for="r-d2-3">มีอะไรไหม ที่ฉันมั่นใจว่ารู้… แต่ไม่เคยมองมันจริง ๆ เลย?</label>
+      <textarea id="r-d2-3" data-reflect="d2-3"></textarea>
+    </div>
+    <div class="jok-walk"><button class="jok-btn" type="button" data-walk="d2">ฉันเดินวันที่ 2 แล้ว</button><p data-walk-note="d2"></p></div>
+  </section>
+
+  <section class="jok-panel" role="tabpanel" data-panel="d3" hidden>
+    <h2>วันที่ 3: ผู้สังเกต</h2>
+    <blockquote>เมื่อมีบางอย่างเข้ามาในการรับรู้ คุณสังเกตมัน หรือรีบเอามันมาเป็นส่วนหนึ่งของตัวเองทันที?</blockquote>
+    <p>คุณรับรู้บางอย่างได้ โดยไม่ต้องหยิบมันขึ้นมา คุณรู้ได้ว่าใครบางคนเชื่ออะไร โดยไม่ต้องเชื่อตาม รู้ว่าเขาโกรธหรือเศร้า โดยไม่ต้องแบกมันไว้ รู้ว่ามีเรื่องหนึ่งเกิดขึ้น โดยไม่ต้องเข้าไปเป็นส่วนหนึ่งของมัน รู้ว่ามีความคิดหนึ่ง โดยไม่ต้องเชื่อมัน</p>
+    <p><strong>การรับรู้ ไม่ได้แปลว่าต้องเข้าไปมีส่วนร่วม</strong><br>สังเกตได้ โดยไม่ต้องซึมซับ<br>ได้ยินได้ โดยไม่ต้องยอมรับ<br>มองเห็นได้ โดยไม่ต้องตัดสิน</p>
+    <p>นี่คืออิสระแบบเงียบ ๆ คุณรู้ได้เสมอว่ามีบางอย่างอยู่ และยังคงเป็นตัวของตัวเอง</p>
+
+    <h3>การนั่งเงียบ ๆ: 9 นาที</h3>
+    <ol>
+      <li>นั่งให้สบาย ทำลมหายใจเริ่มต้น</li>
+      <li>เก้านาที ดูความคิดของคุณ เหมือนดูคนเดินผ่านไปบนทางเดินในป่า ความคิดหนึ่งมา คุณเห็นมัน มันเดินต่อไป คุณไม่ต้องเดินตามมันไป คุณอยู่ที่เดิม</li>
+      <li>ถ้าพบว่าคุณเดินตามไปแล้ว ไม่เป็นไร สังเกต ยิ้ม แล้วกลับมาตรงที่คุณนั่งอยู่</li>
+      <li>หายใจช้า ๆ หนึ่งครั้ง แล้วลืมตา</li>
+    </ol>
+    <div class="jok-card jok-timer" data-timer="9"><div class="jok-timer-face" aria-live="polite"></div><button class="jok-btn" type="button">นั่ง 9 นาที</button></div>
+
+    <h3>สิ่งที่ทำวันนี้</h3>
+    <p>วันนี้ เมื่อเจอความรู้สึกหรือความเห็นที่รุนแรงของใครสักคน สังเกตมัน โดยไม่หยิบมันขึ้นมา พูดในใจว่า <em>ฉันเห็นแล้ว ฉันไม่ต้องแบกมัน</em></p>
+
+    <div class="jok-reflect">
+      <h3>ทบทวนใจ</h3>
+      <label for="r-d3-1">ตอนดูความคิดเดินผ่านไป ฉันสังเกตเห็นอะไร?</label>
+      <textarea id="r-d3-1" data-reflect="d3-1"></textarea>
+      <label for="r-d3-2">วันนี้ เมื่อเจอความรู้สึกของใครสักคน ฉันหยิบมันขึ้นมา หรือปล่อยให้ผ่านไป?</label>
+      <textarea id="r-d3-2" data-reflect="d3-2"></textarea>
+      <label for="r-d3-3">ในร่างกายของฉัน การแบกบางอย่างไว้ กับการปล่อยให้มันผ่านไป ต่างกันอย่างไร?</label>
+      <textarea id="r-d3-3" data-reflect="d3-3"></textarea>
+    </div>
+
+    <div class="jok-card">
+      <h3 style="margin-top:0">หลังการก้าวข้ามครั้งนี้มีอะไร</h3>
+      <p>พรุ่งนี้คือการก้าวข้ามครั้งแรกของคุณ หลังจากนั้น ถ้าคุณเลือก การเดินทางจะลึกลงไปอีก: <strong>การก้าวข้ามที่ 2 วางรากฐาน</strong></p>
+      <p>ใจของมนุษย์มีสิ่งลวงใจอยู่สามอย่าง: <strong>เงิน</strong> <strong>ร่างกาย</strong> และ<strong>สิ่งวิเศษ</strong> ไม่ใช่ความชั่ว ไม่ใช่ความผิดพลาด เป็นแค่จุดที่ใจมักติดอยู่</p>
+      <p>มันเริ่มที่เงิน เพราะเงินคือสิ่งแรกที่ใจใช้บอกเราว่าเราเป็นใคร ไม่ใช่การไม่มีเงิน ไม่ใช่การรักเงิน แต่คือตัวเงินเอง</p>
+    </div>
+    <div class="jok-walk"><button class="jok-btn" type="button" data-walk="d3">ฉันเดินวันที่ 3 แล้ว</button><p data-walk-note="d3"></p></div>
+  </section>
+
+  <section class="jok-panel" role="tabpanel" data-panel="cross" hidden>
+    <h2>การก้าวข้ามครั้งแรก</h2>
+    <p>คุณเดินมาสามวันแล้ว ความนิ่งสามนาที หกนาที แล้วก็เก้านาที</p>
+    <p>ที่นี่ไม่มีการทดสอบ การทดสอบจะวัดแค่ความคิดของคุณ และการเดินทางนี้ไม่ได้เกี่ยวกับการคิด</p>
+    <p>นั่งเงียบ ๆ อีกครั้ง ทำลมหายใจเริ่มต้น แล้วเขียนด้วยคำของคุณเอง:</p>
+
+    <div class="jok-reflect">
+      <label for="r-x-1">ในสามวันนี้ มีอะไรในตัวฉันเปลี่ยนไปบ้าง? แม้จะเล็กมากก็ตาม</label>
+      <textarea id="r-x-1" data-reflect="x-1"></textarea>
+      <label for="r-x-2">ฉันพบอะไรที่ไม่รู้มาก่อนว่ามีอยู่?</label>
+      <textarea id="r-x-2" data-reflect="x-2"></textarea>
+    </div>
+
+    <p>แล้วพกคำถามนี้ติดตัวไป:</p>
+    <blockquote>ถ้าฉันหยุดตัดสินสิ่งที่พบเจอ ฉันจะรับรู้อะไรได้บ้าง ที่เคยมองไม่เห็นมาก่อน?</blockquote>
+
+    <p>เมื่อคุณรู้ว่าพร้อมแล้ว ไม่ใช่เมื่อคิดว่าควรจะพร้อม การก้าวข้ามครั้งต่อไปรออยู่</p>
+
+    <div class="jok-card">
+      <h3 style="margin-top:0">การก้าวข้ามที่ 2 และ 3</h3>
+      <p><strong>วางรากฐาน:</strong> หกสัปดาห์จันทร์ เงิน ร่างกาย และสิ่งวิเศษ: สามสิ่งลวงใจของมนุษย์ แล้วต่อด้วยการตัดสินและความเข้าใจ</p>
+      <p><strong>การเบ่งบาน:</strong> เก้าเดือนจันทร์ ความนิ่ง วันเกิดของคุณ สิ่งที่อยู่เลยความคิดไป แสง และดอกบัว</p>
+      <p>คุณเลือกได้ว่าจะเริ่มอย่างไร: <strong>ตามดวงจันทร์</strong> (จันทร์ดับครั้งถัดไปคือ<span id="jk-nextmoon"></span>) หรือ<strong>เริ่มเช้าวันถัดไป</strong> เปิดให้เช้าละหนึ่งขั้น</p>
+      <p><strong>โปรดทราบ: ตอนนี้การก้าวข้ามที่ 2 และ 3 รวมถึงหน้าสมัคร ยังเป็นภาษาอังกฤษ</strong></p>
+      <p data-join-price class="jok-private">จ่ายครั้งเดียวสำหรับทั้งสองการก้าวข้าม</p>
+      <p data-join-wait class="jok-private">เขียนการก้าวข้ามของคุณด้านบน ด้วยคำของคุณเอง แล้วทางไปต่อจะเปิด</p>
+      <p data-join hidden><a class="jok-btn" href="https://app.kea.today/journey/join.html?src=crossing">เดินทางต่อ (ภาษาอังกฤษ)</a></p>
+    </div>
+
+    <p>ถ้ายังไม่พร้อม นั่นก็คือการรู้เหมือนกัน อยู่กับสามวันนี้นานเท่าที่ต้องการ มันเป็นของคุณ</p>
+  </section>
+
+  <div class="jok-end">
+    <p class="jok-private">เชื่อมกับ <a href="energy-today-app-th.html" style="color:inherit">Energy Today</a> · <a href="https://app.kea.today/funnel/reading-th.html?src=site-thai" style="color:inherit">การอ่านพลังงานของคุณ</a></p>
+  </div>
+
+</div>
+</main>
+
+<section class="kea-follow-section" style="padding:40px 0;">
+  <div class="container">
+    <div class="kea-follow" data-first="mind,echoes,spoken" data-lang="th"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Kea Today</h4>
+        <p>หัวเราะ เรียนรู้ และรู้จักพลังของตัวเอง</p>
+      </div>
+      <div class="footer-section">
+        <h4>ลิงก์ด่วน</h4>
+        <ul>
+          <li><a href="thai.html">หน้าแรก</a></li>
+          <li><a href="https://app.kea.today/funnel/reading-th.html">การอ่านพลังงาน</a></li>
+          <li><a href="energy-today-app-th.html">แอป Energy Today</a></li>
+          <li><a href="story-th.html">เรื่องราวของฉัน</a></li>
+          <li><a href="path-of-knowing-th.html">เส้นทางแห่งการรู้</a></li>
+          <li><a href="shop-th.html">ร้านค้า</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>ข้อมูลทางกฎหมาย</h4>
+        <ul>
+          <li><a href="privacy-policy.html#th">นโยบายความเป็นส่วนตัว</a></li>
+          <li><a href="terms.html#th">ข้อกำหนดการใช้บริการ</a></li>
+          <li><a href="mailto:kea@kea.today">kea@kea.today</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 KEA TODAY LIMITED สงวนลิขสิทธิ์</p>
+      <p>Kea.humour, Kiwi in Thai, Echoes &amp; Wisdom, Mindfulness.quotes, Spoken And So It Is และ Energy Today เป็นแบรนด์ของ KEA TODAY LIMITED บริษัทนิวซีแลนด์ (เลขทะเบียนบริษัท 9469640, NZBN 9429054063686) สำนักงานจดทะเบียน: Bishopdale, Christchurch 8053, New Zealand อีเมล: <a href="mailto:kea@kea.today">kea@kea.today</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = "jok:";
+  function get(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(KEY + k, v); return true; } catch (e) { return false; } }
+  var canStore = set("probe", "1");
+
+  // ---- Course steps recorded on the funnel (each counted once per browser on the server)
+  function track(type) {
+    try {
+      var vid = localStorage.getItem("kea_growth_vid") || "";
+      var src = sessionStorage.getItem("kea_src") || new URLSearchParams(location.search).get("src") || "website";
+      fetch("https://app.kea.today/api/funnel", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: type, src: src, visitor: vid }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  var STEP_EVENT = { start: "course_breath", d1: "course_day1", d2: "course_day2", d3: "course_day3" };
+
+  // ---- Optional morning reminders (shown once, after the first breath; owner-approved wording 12 Nov)
+  var API = "https://app.kea.today/api/signup/course";
+  function remindToken() { return get("remind-token"); }
+  function remindStep(step) {
+    var t = remindToken();
+    if (!t) return;
+    try {
+      fetch(API + "/step", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: t, step: step }), keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  function walkedTimes() {
+    // Walked days are stored as local dates; noon that day is enough for "the next morning".
+    var out = {};
+    ["start", "d1", "d2", "d3"].forEach(function (s) {
+      var d = get("walked:" + s);
+      if (!d) return;
+      var p = d.split("-");
+      out[s] = new Date(+p[0], +p[1] - 1, +p[2], 12).getTime();
+    });
+    return out;
+  }
+  function drawRemind() {
+    var box = document.getElementById("jk-remind");
+    if (box) box.hidden = !canStore || !!remindToken() || !get("walked:start");
+  }
+  var remindForm = document.getElementById("jk-remind-form");
+  if (remindForm) remindForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = document.getElementById("jk-remind-email"), msg = document.getElementById("jk-remind-msg");
+    var email = input.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = "Please enter a valid email."; return; }
+    var src = "website";
+    try { src = sessionStorage.getItem("kea_src") || new URLSearchParams(location.search).get("src") || "website"; } catch (x) {}
+    remindForm.querySelector("button").disabled = true;
+    fetch(API, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, src: src, tz: new Date().getTimezoneOffset(), walked: walkedTimes() })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.ok && j.token) {
+        set("remind-token", j.token);
+        remindForm.hidden = true;
+        msg.textContent = "Done. Your first reminder comes tomorrow morning.";
+      } else {
+        msg.textContent = j.error || "Something went wrong. Please try again.";
+        remindForm.querySelector("button").disabled = false;
+      }
+    }).catch(function () {
+      msg.textContent = "Couldn't reach the server. Please try again.";
+      remindForm.querySelector("button").disabled = false;
+    });
+  });
+
+  // ---- Moon: next new moon (mean synodic month from the 6 Jan 2000 new moon; accurate to within about a day)
+  var SYN = 29.530588853 * 864e5, EPOCH = Date.UTC(2000, 0, 6, 18, 14);
+  function nextNewMoon(from) { var n = Math.floor((from - EPOCH) / SYN) + 1; return new Date(EPOCH + n * SYN); }
+  function moonPhaseName(now) {
+    var age = ((now - EPOCH) % SYN + SYN) % SYN / 864e5;
+    if (age < 1.5 || age > 28) return "จันทร์ดับ";
+    if (age < 6.4) return "จันทร์เสี้ยวข้างขึ้น";
+    if (age < 8.4) return "ครึ่งดวงข้างขึ้น";
+    if (age < 13.8) return "ข้างขึ้น";
+    if (age < 15.8) return "จันทร์เต็มดวง";
+    if (age < 21.1) return "ข้างแรม";
+    if (age < 23.1) return "ครึ่งดวงข้างแรม";
+    return "จันทร์เสี้ยวข้างแรม";
+  }
+  var fmt = { day: "numeric", month: "long" };
+  var now = Date.now(), nm = nextNewMoon(now);
+  document.getElementById("jk-moonline").textContent = "คืนนี้: " + moonPhaseName(now) + " · จันทร์ดับครั้งถัดไป " + nm.toLocaleDateString("th-TH", fmt);
+  document.getElementById("jk-nextmoon").textContent = " " + nm.toLocaleDateString("th-TH", fmt);
+
+  // ---- Steps: each opens the day after the one before was walked (all open if this device can't remember)
+  var ORDER = ["start", "d1", "d2", "d3", "cross"];
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function isOpen(step) {
+    if (!canStore) return true;
+    var i = ORDER.indexOf(step);
+    if (i <= 0) return true;
+    var prev = get("walked:" + ORDER[i - 1]);
+    return !!prev && prev !== today();
+  }
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".jok-step"));
+  function refreshTabs() {
+    tabs.forEach(function (t) {
+      var s = t.getAttribute("data-step");
+      t.classList.toggle("is-walked", !!get("walked:" + s));
+      t.classList.toggle("is-locked", !isOpen(s));
+    });
+    ORDER.forEach(function (s) {
+      var note = document.querySelector('[data-walk-note="' + s + '"]');
+      if (!note) return;
+      var w = get("walked:" + s);
+      if (!w) { note.textContent = ""; return; }
+      var next = ORDER[ORDER.indexOf(s) + 1];
+      note.textContent = w === today() ? "วันนี้เดินแล้ว ขั้นต่อไปเปิดพรุ่งนี้ ปล่อยให้วันนี้ค่อย ๆ นิ่งลง" : "เดินแล้ว ขั้นต่อไปเปิดรออยู่ เมื่อคุณพร้อม";
+      if (!canStore) note.textContent = "";
+    });
+  }
+  function show(step) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-step") === step ? "true" : "false"); });
+    document.querySelectorAll(".jok-panel").forEach(function (p) {
+      var mine = p.getAttribute("data-panel") === step;
+      p.hidden = !mine;
+      var lock = p.querySelector(".jok-locked");
+      if (mine && !isOpen(step)) {
+        if (!lock) {
+          lock = document.createElement("div");
+          lock.className = "jok-locked";
+          lock.innerHTML = "<p>ขั้นนี้จะเปิดในวันถัดไป หลังจากเดินขั้นก่อนหน้าแล้ว</p><p>ไม่ต้องรีบ อยู่กับจุดที่คุณอยู่</p>";
+          p.insertBefore(lock, p.firstChild);
+        }
+        Array.prototype.forEach.call(p.children, function (c) { if (c !== lock) c.style.display = "none"; });
+      } else if (lock) {
+        lock.remove();
+        Array.prototype.forEach.call(p.children, function (c) { c.style.display = ""; });
+      }
+    });
+    set("tab", step);
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("data-step")); window.scrollTo({ top: t.offsetTop - 90, behavior: "smooth" }); }); });
+  document.querySelectorAll("[data-walk]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = b.getAttribute("data-walk");
+      if (!get("walked:" + s)) set("walked:" + s, today());
+      if (STEP_EVENT[s]) track(STEP_EVENT[s]);
+      remindStep(s);
+      drawRemind();
+      refreshTabs();
+    });
+  });
+  refreshTabs();
+  drawRemind();
+  var saved = get("tab");
+  show(saved && ORDER.indexOf(saved) >= 0 ? saved : "start");
+
+  // ---- Reflections: saved on this device as the student types
+  document.querySelectorAll("[data-reflect]").forEach(function (ta) {
+    var k = "r:" + ta.getAttribute("data-reflect");
+    var v = get(k); if (v) ta.value = v;
+    ta.addEventListener("input", function () { set(k, ta.value); });
+  });
+
+  // ---- The way on: shown once the crossing is written in the student's own words
+  function crossingWritten() {
+    return ["x-1", "x-2"].some(function (k) { var v = get("r:" + k); return v && v.trim().length >= 3; });
+  }
+  var crossingSent = false;
+  function drawJoin() {
+    var ok = crossingWritten();
+    if (ok && !crossingSent) { crossingSent = true; track("course_crossing"); remindStep("crossing"); }
+    document.querySelector("[data-join]").hidden = !ok;
+    document.querySelector("[data-join-wait]").hidden = ok;
+  }
+  document.querySelectorAll('[data-reflect^="x-"]').forEach(function (ta) { ta.addEventListener("input", drawJoin); });
+  var joinLink = document.querySelector("[data-join] a");
+  if (joinLink) joinLink.addEventListener("click", function () { track("course_join_click"); });
+  drawJoin();
+  fetch("https://app.kea.today/api/journey/offer").then(function (r) { return r.json(); }).then(function (o) {
+    if (!o || !o.ok) return;
+    var p = o.prices[o.suggestedCurrency] || o.prices.usd;
+    document.querySelector("[data-join-price]").textContent = o.founding
+      ? "ราคารุ่นแรก " + p.now + " สำหรับผู้เรียน 50 คนแรก (เหลือ " + o.placesLeft + " ที่) หลังจากนั้น " + p.full + " จ่ายครั้งเดียวสำหรับทั้งสองการก้าวข้าม"
+      : p.now + " จ่ายครั้งเดียวสำหรับทั้งสองการก้าวข้าม";
+  }).catch(function () {});
+
+  // ---- A soft bell at the end of a sitting
+  function bell() {
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      var ctx = new A(), o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = 432;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 4);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 4.1);
+    } catch (e) {}
+  }
+
+  // ---- The opening breath: in 3, out 6, nine rounds
+  var box = document.getElementById("jk-breath");
+  var orb = box.querySelector(".jok-orb"), word = box.querySelector(".jok-breath-word"), count = box.querySelector(".jok-breath-count"), bb = box.querySelector("[data-breath]");
+  var timers = [];
+  function clearAll() { timers.forEach(clearTimeout); timers = []; }
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function stopBreath(done) {
+    clearAll();
+    orb.style.transitionDuration = "1.5s"; orb.style.transform = "scale(.6)";
+    word.textContent = done ? "ปล่อยให้ลมหายใจกลับไปตามจังหวะของมันเอง" : "";
+    count.textContent = done ? "นั่งสักครู่ มีที่ว่างมากขึ้นอีกนิดไหม?" : "";
+    bb.textContent = done ? "หายใจอีกครั้ง" : "เริ่มลมหายใจเริ่มต้น";
+    bb.dataset.running = "";
+  }
+  bb.addEventListener("click", function () {
+    if (bb.dataset.running) { stopBreath(false); return; }
+    bb.dataset.running = "1"; bb.textContent = "หยุด";
+    var t = 0;
+    for (var i = 1; i <= 9; i++) {
+      (function (n, start) {
+        at(start, function () { orb.style.transitionDuration = "3s"; orb.style.transform = "scale(1)"; word.textContent = "หายใจเข้า…"; count.textContent = "รอบที่ " + n + " จาก 9"; });
+        at(start + 3000, function () { orb.style.transitionDuration = "6s"; orb.style.transform = "scale(.6)"; word.textContent = "…แล้วหายใจออก ช้า ๆ"; });
+      })(i, t);
+      t += 9000;
+    }
+    at(t, function () { stopBreath(true); bell(); });
+  });
+
+  // ---- Sitting timers (3, 6, 9 minutes)
+  document.querySelectorAll("[data-timer]").forEach(function (box) {
+    var mins = Number(box.getAttribute("data-timer")), face = box.querySelector(".jok-timer-face"), btn = box.querySelector("button");
+    var label = btn.textContent, iv = null, end = 0;
+    function draw() {
+      var left = Math.max(0, Math.round((end - Date.now()) / 1000));
+      face.textContent = Math.floor(left / 60) + ":" + ("0" + (left % 60)).slice(-2);
+      if (left === 0) { clearInterval(iv); iv = null; btn.textContent = label; face.textContent = "พัก หายใจช้า ๆ หนึ่งครั้ง แล้วลืมตา"; bell(); }
+    }
+    btn.addEventListener("click", function () {
+      if (iv) { clearInterval(iv); iv = null; btn.textContent = label; face.textContent = ""; return; }
+      end = Date.now() + mins * 60000; btn.textContent = "หยุด"; draw(); iv = setInterval(draw, 1000);
+    });
+  });
+})();
+</script>
+<script src="track-src.js"></script>
+<script src="channels.js?v=4"></script>
+</body>
+</html>
