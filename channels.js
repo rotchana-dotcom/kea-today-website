@@ -12,7 +12,7 @@
       en: "A cheeky New Zealand mountain parrot, daily laughs",
       th: "นกแก้วภูเขาจอมซนจากนิวซีแลนด์ หัวเราะได้ทุกวัน",
       page: "https://www.kea.today/kea-humour.html",
-      youtube: "https://www.youtube.com/@vlog.Rotchana",
+      youtube: "https://www.youtube.com/channel/UCxJfRAeLaSod-F0MJZhwitQ",
       facebook: "https://www.facebook.com/profile.php?id=883883358138931",
       instagram: "https://www.instagram.com/kea.humour/",
       tiktok: "https://www.tiktok.com/@kea.humour"
