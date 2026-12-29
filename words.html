@@ -7,6 +7,7 @@
 <meta name="description" content="Five everyday words with a surprising past, from Spoken And So It Is.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4ecdc;color:#2b2419;font:18px/1.6 Georgia,serif}main{max-width:600px;margin:0 auto;padding:36px 22px}h1{font-size:32px;line-height:1.2;margin:0 0 26px;font-weight:normal}h2{font-size:24px;margin:0;font-weight:bold}article{border-top:1px solid #cdbf9f;padding:20px 0}article p{margin:6px 0 0}.now{color:#6d5f45}.ask{background:#2b2419;color:#f4ecdc;border-radius:12px;padding:22px;margin-top:14px}.ask a{display:inline-block;margin-top:12px;background:#f0c14b;color:#2b2419;padding:13px 20px;border-radius:9px;text-decoration:none;font:bold 17px Arial,sans-serif}footer{font:13px/1.6 Arial,sans-serif;text-align:center;color:#6d5f45;padding:0 20px 30px}footer a{color:#6d5f45}
+.book{background:#2b2419;color:#f4ecdc;border-radius:14px;padding:22px;margin-top:14px}.book img{width:100%;height:auto;border-radius:9px;margin-bottom:16px}.price{font-size:26px;color:#f0c14b;margin:14px 0 6px}.book button{background:#f0c14b;color:#2b2419;border:0;padding:15px 26px;border-radius:9px;font:bold 18px Arial,sans-serif;width:100%;cursor:pointer}.small{font-size:14px;color:#d8caa9;margin:12px 0 0}.small a{color:#f0c14b}
 </style>
 </head>
 <body>
@@ -17,9 +18,16 @@
 <article><h2>pupil</h2><p><b>The pupil of your eye is a little doll.</b> It comes from Latin pupilla, “little girl, doll”, for the tiny picture of you seen in another person’s eye.</p><p class="now">Today: the dark opening in the eye that lets in light.</p></article>
 <article><h2>nickname</h2><p><b>A nickname is really an “eke name”.</b> Eke meant “extra”. People heard “an ekename” as “a nekename”.</p><p class="now">Today: a friendly name used instead of your real one.</p></article>
 <article><h2>mortgage</h2><p><b>A mortgage is a “dead pledge”.</b> It comes from Old French mort gage. The land’s earnings went to the lender and did not reduce the debt.</p><p class="now">Today: a loan to buy a home, paid back over time.</p></article>
-<div class="ask">Would you like a small book of these? We make it if enough people ask.<br><a href="mailto:kea@kea.today?subject=Word%20story%20book">Yes, I’d like the book</a></div>
+<section class="book" id="book"><img src="images/word-book.jpg" alt="Three pages from the book" width="720" height="400">
+<h2>Fifty Words With a Hidden Story</h2>
+<p>Why a lady kneads bread, a muscle is a mouse, and goodbye is a blessing. Fifty words, one to a page, made for your phone.</p>
+<p class="price">US$4.99</p>
+<form method="post" id="buy" action="https://app.kea.today/api/book/buy?src=words"><button type="submit">Buy the book</button></form>
+<p class="small">A PDF to download, 61 small pages, in English. Paid safely through Stripe. We email you the link too. These five stories are in it.</p>
+<p class="small">By paying you agree to our <a href="terms.html">Terms</a>: all sales are final, and any problem must be reported within 14 days.</p></section>
 </main>
 <footer>Spoken And So It Is · <a href="shop.html">Shop</a> · <a href="privacy-policy.html">Privacy</a><br>KEA TODAY LIMITED, Christchurch, New Zealand</footer>
 <script src="track-src.js"></script>
+<script>(function(){var s=new URLSearchParams(location.search).get("src");if(s)document.getElementById("buy").action="https://app.kea.today/api/book/buy?src="+encodeURIComponent(s);})();</script>
 </body>
 </html>
