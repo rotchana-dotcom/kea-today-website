@@ -6,6 +6,10 @@
 <title>ร้านค้า — Kea Today</title>
 <meta name="description" content="ปลดล็อกการอ่านพลังงานของวันนี้ หรือจดหมายส่วนตัวฉบับเต็ม ชำระเงินผ่าน Stripe แล้วเราส่งให้ทางอีเมล">
 <link rel="stylesheet" href="styles.css">
+<style>
+.shop-group{max-width:900px;margin:0 auto 44px}.shop-head{display:flex;align-items:center;gap:14px;margin:0 0 16px}.shop-head img{width:52px;height:52px;border-radius:50%;object-fit:cover}.shop-head h2{margin:0;font-size:1.3rem;color:#fff;text-align:left}.shop-head p{margin:2px 0 0;color:#b8bcc4}
+.shop-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.shop-items .journey-step{display:flex;flex-direction:column;align-items:flex-start}.shop-items .journey-step>p:last-of-type{flex:1}.shop-items .pic{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}.shop-items .pic.tall{object-position:50% 68%}.shop-items .pic.icon{width:64px;height:64px}.shop-items .soon .shop-price{color:#ffd23f}
+</style>
 </head>
 <body>
 
@@ -29,34 +33,97 @@
 <section class="hero story-hero">
   <div class="hero-content">
     <h1>ร้านค้า</h1>
-    <h2>ลองฟรีก่อน แล้วค่อยชำระผ่าน Stripe เราส่งจดหมายให้ทางอีเมล</h2>
+    <h2>มีบางอย่างสำหรับทุกช่อง เริ่มจากของฟรีได้เลย</h2>
   </div>
 </section>
 
 <section class="journey">
   <div class="container">
-    <h2 class="section-title">สิ่งที่คุณปลดล็อกได้</h2>
-
-    <ol class="journey-steps">
-      <li class="journey-step">
-        <p class="journey-label">ค้นพบตัวเอง</p>
-        <h3>การอ่านพลังงานฉบับเต็ม</h3>
-        <p class="shop-price">20 บาท</p>
-        <p>จดหมายยาวที่เขียนถึงคุณคนเดียว เป็นภาษาไทย ในแอป Energy Today</p>
-        <a href="https://app.kea.today/funnel/go.html?src=shop-th&amp;c=thai-20" class="btn-primary">รับการอ่าน 20 บาท ในแอป</a>
-      </li>
-      <li class="journey-step">
-        <p class="journey-label">ทุกวัน</p>
-        <img src="logos/energy-today-icon.png" alt="Energy Today" class="feature-logo" style="margin: 0 auto 12px; border-radius: 16px;">
-        <h3>แอป Energy Today</h3>
-        <p class="shop-price">ฟรีบน Google Play</p>
-        <p>แอปประจำวันบนมือถือของคุณ ข้อมูลส่วนตัวเก็บไว้ในเครื่อง</p>
-        <a href="energy-today-app-th.html" class="btn-secondary">ดูแอป</a>
-      </li>
-    </ol>
-    <p class="shop-note" style="text-align: center; color: #b8bcc4; margin-top: 24px;">
-      ราคาเป็นดอลลาร์สหรัฐ ชำระด้วยบัตรผ่าน Stripe · จดหมายเขียนเป็นภาษาไทย
-    </p>
+    <div class="shop-group">
+      <div class="shop-head"><img src="logos/echos-and-wisdom.png" alt=""><div><h2>Echoes &amp; Wisdom</h2><p>พลังงานและจังหวะของคุณ</p></div></div>
+      <div class="shop-items">
+        <div class="journey-step">
+          <h3>การอ่านพลังงานฉบับเต็ม</h3>
+          <p class="shop-price">20 บาท</p>
+          <p>จดหมายยาวเป็นภาษาไทย อ่านในแอป Energy Today</p>
+          <a href="https://app.kea.today/funnel/go.html?src=shop-th&amp;c=thai-20" class="btn-primary">รับการอ่าน 20 บาท</a>
+        </div>
+        <div class="journey-step"><img class="pic icon" src="logos/energy-today-icon.png" alt="" loading="lazy">
+          <h3>แอป Energy Today</h3>
+          <p class="shop-price">ฟรี</p>
+          <p>ดูคะแนนพลังงานของคุณทุกวัน สำหรับ Android</p>
+          <a href="energy-today-app-th.html" class="btn-primary">ดูแอป</a>
+        </div>
+      </div>
+    </div>
+    <div class="shop-group">
+      <div class="shop-head"><img src="logos/mindfulness-quotes.png" alt=""><div><h2>Mindfulness Quotes</h2><p>ทำไมฉันถึงทำแบบนั้น</p></div></div>
+      <div class="shop-items">
+        <div class="journey-step">
+          <h3>สามวันเงียบๆ</h3>
+          <p class="shop-price">ฟรี</p>
+          <p>จุดเริ่มต้นของการเดินทางแห่งการรู้ วันละไม่กี่นาที ไม่ต้องสมัคร</p>
+          <a href="journey-of-knowing-th.html?src=shop-th#jk-breath" class="btn-primary">เริ่มวันแรก</a>
+        </div>
+        <div class="journey-step">
+          <h3>การเดินทางแห่งการรู้</h3>
+          <p class="shop-price">1,290 บาท</p>
+          <p>การเดินทางฉบับเต็ม ต่อจากสามวันแรก วันละหนึ่งก้าวทุกเช้า จ่ายครั้งเดียว</p>
+          <a href="https://app.kea.today/journey/join-th.html?src=shop-th" class="btn-primary">ดูการเดินทาง</a>
+        </div>
+      </div>
+    </div>
+    <div class="shop-group">
+      <div class="shop-head"><img src="logos/kea-humour.png" alt=""><div><h2>Kea Humour</h2><p>นกเคียจอมกวน อยู่ในมือถือคุณ</p></div></div>
+      <div class="shop-items">
+        <div class="journey-step soon"><img class="pic" src="images/kea-stickers.jpg" alt="" loading="lazy">
+          <h3>สติกเกอร์ไลน์นกเคีย</h3>
+          <p class="shop-price">เร็วๆ นี้</p>
+          <p>40 ตัว ภาษาไทย ขายในร้านของ LINE</p>
+          <a href="mailto:kea@kea.today?subject=%E0%B8%AA%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B9%80%E0%B8%81%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%99%E0%B8%81%E0%B9%80%E0%B8%84%E0%B8%B5%E0%B8%A2" class="btn-secondary">บอกฉันเมื่อวางขาย</a>
+        </div>
+        <div class="journey-step"><img class="pic tall" src="images/kea-wallpaper-hello.jpg" alt="" loading="lazy">
+          <h3>วอลเปเปอร์นกเคีย</h3>
+          <p class="shop-price">ฟรี</p>
+          <p>นกเคียของเราบนหน้าจอมือถือคุณ</p>
+          <a href="images/kea-wallpaper-hello.jpg" class="btn-primary">รับวอลเปเปอร์</a>
+        </div>
+      </div>
+    </div>
+    <div class="shop-group">
+      <div class="shop-head"><img src="logos/kiwi-in-thai.png" alt=""><div><h2>Kiwi in Thai</h2><p>ฝรั่งพูดไทยผิดๆ ถูกๆ</p></div></div>
+      <div class="shop-items">
+        <div class="journey-step"><img class="pic tall" src="images/kea-wallpaper-lucky.jpg" alt="" loading="lazy">
+          <h3>วอลเปเปอร์ รวยๆ เฮงๆ</h3>
+          <p class="shop-price">ฟรี</p>
+          <p>นกเคียไหว้ ขอให้รวยๆ เฮงๆ</p>
+          <a href="images/kea-wallpaper-lucky.jpg" class="btn-primary">รับวอลเปเปอร์</a>
+        </div>
+        <div class="journey-step soon">
+          <h3>สติกเกอร์ไลน์ Kiwi กับนกเคีย</h3>
+          <p class="shop-price">กำลังวางแผน</p>
+          <p>คำที่พูดผิด กับนกเคียที่ช่วยแก้ให้</p>
+          <a href="mailto:kea@kea.today?subject=%E0%B8%AA%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B9%80%E0%B8%81%E0%B8%AD%E0%B8%A3%E0%B9%8C%20Kiwi" class="btn-secondary">ฉันอยากได้</a>
+        </div>
+      </div>
+    </div>
+    <div class="shop-group">
+      <div class="shop-head"><img src="logos/spoken.jpg" alt=""><div><h2>Spoken And So It Is</h2><p>เรื่องราวเบื้องหลังคำ</p></div></div>
+      <div class="shop-items">
+        <div class="journey-step">
+          <h3>เรื่องราวของห้าคำ</h3>
+          <p class="shop-price">ฟรี</p>
+          <p>เรื่องสั้นๆ ของคำภาษาอังกฤษ (หน้านี้เป็นภาษาอังกฤษ)</p>
+          <a href="words.html?src=shop-th" class="btn-primary">อ่านเลย</a>
+        </div>
+        <div class="journey-step soon">
+          <h3>หนังสือเรื่องราวของคำ</h3>
+          <p class="shop-price">กำลังวางแผน</p>
+          <p>หนังสือเล่มเล็กสำหรับดาวน์โหลด เป็นภาษาอังกฤษ</p>
+          <a href="mailto:kea@kea.today?subject=%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A7%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B3" class="btn-secondary">ฉันอยากได้</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 

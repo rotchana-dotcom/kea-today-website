@@ -4,8 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shop — Kea Today</title>
-<meta name="description" content="Unlock today's energy reading or the full personal letter. Pay on Stripe. We email it.">
+<meta name="description" content="Readings, a course, an app and kea fun from the five Kea Today channels. Start free.">
 <link rel="stylesheet" href="styles.css">
+<style>
+.shop-group{max-width:900px;margin:0 auto 44px}.shop-head{display:flex;align-items:center;gap:14px;margin:0 0 16px}.shop-head img{width:52px;height:52px;border-radius:50%;object-fit:cover}.shop-head h2{margin:0;font-size:1.3rem;color:#fff;text-align:left}.shop-head p{margin:2px 0 0;color:#b8bcc4}
+.shop-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.shop-items .journey-step{display:flex;flex-direction:column;align-items:flex-start}.shop-items .journey-step>p:last-of-type{flex:1}.shop-items .pic{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}.shop-items .pic.tall{object-position:50% 68%}.shop-items .pic.icon{width:64px;height:64px}.shop-items .soon .shop-price{color:#ffd23f}
+</style>
 </head>
 <body>
 
@@ -29,38 +33,103 @@
 <section class="hero story-hero">
   <div class="hero-content">
     <h1>Shop</h1>
-    <h2>Taste first. Then Stripe. We email the letter.</h2>
+    <h2>Something for every channel. Start free.</h2>
   </div>
 </section>
 
 <section class="journey">
   <div class="container">
-    <h2 class="section-title">What you can unlock</h2>
-
-    <ol class="journey-steps journey-steps-three">
-      <li class="journey-step">
-        <p class="journey-label">Discover yourself</p>
-        <h3>Today’s reading</h3>
-        <p class="shop-price">$6.99 USD</p>
-        <p>Today’s energy. Emailed after Stripe.</p>
-        <a href="https://app.kea.today/funnel/paid.html?tier=extended&amp;src=shop" class="btn-primary">Today's reading — $6.99</a>
-      </li>
-      <li class="journey-step">
-        <p class="journey-label">Go deeper</p>
-        <h3>Full personal letter</h3>
-        <p class="shop-price" id="full-price">$29 USD</p>
-        <p>The longer letter. Emailed after Stripe.</p>
-        <a href="https://app.kea.today/funnel/paid.html?tier=full&amp;src=shop" class="btn-primary" id="full-btn">Longer letter — $29</a>
-      </li>
-      <li class="journey-step">
-        <p class="journey-label">Every day</p>
-        <img src="logos/energy-today-icon.png" alt="Energy Today" class="feature-logo" style="margin: 0 auto 12px; border-radius: 16px;">
-        <h3>Energy Today app</h3>
-        <p class="shop-price">Free on Google Play</p>
-        <p>The daily app on your phone. Private, on your device.</p>
-        <a href="energy-today-app.html" class="btn-secondary">The daily app</a>
-      </li>
-    </ol>
+    <div class="shop-group">
+      <div class="shop-head"><img src="logos/echos-and-wisdom.png" alt=""><div><h2>Echoes &amp; Wisdom</h2><p>Your energy and timing</p></div></div>
+      <div class="shop-items">
+        <div class="journey-step">
+          <h3>Today’s reading</h3>
+          <p class="shop-price">$6.99 USD</p>
+          <p>Your energy for today, sent by email.</p>
+          <a href="https://app.kea.today/funnel/paid.html?tier=extended&amp;src=shop" class="btn-primary">Get today’s reading</a>
+        </div>
+        <div class="journey-step">
+          <h3>Full personal letter</h3>
+          <p class="shop-price" id="full-price">$29 USD</p>
+          <p>The longer letter, written from your birth details. Sent by email.</p>
+          <a href="https://app.kea.today/funnel/paid.html?tier=full&amp;src=shop" class="btn-primary" id="full-btn">Get the full letter</a>
+        </div>
+        <div class="journey-step"><img class="pic icon" src="logos/energy-today-icon.png" alt="" loading="lazy">
+          <h3>Energy Today app</h3>
+          <p class="shop-price">Free</p>
+          <p>Your energy score every day. Android.</p>
+          <a href="energy-today-app.html" class="btn-primary">See the app</a>
+        </div>
+      </div>
+    </div>
+    <div class="shop-group">
+      <div class="shop-head"><img src="logos/mindfulness-quotes.png" alt=""><div><h2>Mindfulness Quotes</h2><p>Why do I do that?</p></div></div>
+      <div class="shop-items">
+        <div class="journey-step">
+          <h3>Three quiet days</h3>
+          <p class="shop-price">Free</p>
+          <p>The start of The Journey of Knowing. A few minutes a day. No sign-up.</p>
+          <a href="journey-of-knowing.html?src=shop#jk-breath" class="btn-primary">Start Day 1</a>
+        </div>
+        <div class="journey-step">
+          <h3>The Journey of Knowing</h3>
+          <p class="shop-price" id="journey-price">US$49</p>
+          <p>The full journey after the free days. One step each morning, one payment.</p>
+          <a href="https://app.kea.today/journey/join.html?src=shop" class="btn-primary">See the journey</a>
+        </div>
+      </div>
+    </div>
+    <div class="shop-group">
+      <div class="shop-head"><img src="logos/kea-humour.png" alt=""><div><h2>Kea Humour</h2><p>The cheeky kea, on your phone</p></div></div>
+      <div class="shop-items">
+        <div class="journey-step soon"><img class="pic" src="images/kea-stickers.jpg" alt="" loading="lazy">
+          <h3>Kea LINE stickers</h3>
+          <p class="shop-price">Coming soon</p>
+          <p>40 stickers in Thai, sold in the LINE shop.</p>
+          <a href="mailto:kea@kea.today?subject=Kea%20stickers" class="btn-secondary">Tell me when they are out</a>
+        </div>
+        <div class="journey-step"><img class="pic tall" src="images/kea-wallpaper-hello.jpg" alt="" loading="lazy">
+          <h3>Kea phone wallpaper</h3>
+          <p class="shop-price">Free</p>
+          <p>Our own kea for your phone screen.</p>
+          <a href="images/kea-wallpaper-hello.jpg" class="btn-primary">Get the wallpaper</a>
+        </div>
+      </div>
+    </div>
+    <div class="shop-group">
+      <div class="shop-head"><img src="logos/kiwi-in-thai.png" alt=""><div><h2>Kiwi in Thai</h2><p>Getting Thai wrong, kindly</p></div></div>
+      <div class="shop-items">
+        <div class="journey-step"><img class="pic tall" src="images/kea-wallpaper-lucky.jpg" alt="" loading="lazy">
+          <h3>Lucky kea wallpaper</h3>
+          <p class="shop-price">Free</p>
+          <p>It says “be rich, be lucky” in Thai.</p>
+          <a href="images/kea-wallpaper-lucky.jpg" class="btn-primary">Get the wallpaper</a>
+        </div>
+        <div class="journey-step soon">
+          <h3>Kiwi and kea LINE stickers</h3>
+          <p class="shop-price">Being planned</p>
+          <p>The mix-ups, and the kea who puts them right.</p>
+          <a href="mailto:kea@kea.today?subject=Kiwi%20stickers" class="btn-secondary">I’d like these</a>
+        </div>
+      </div>
+    </div>
+    <div class="shop-group">
+      <div class="shop-head"><img src="logos/spoken.jpg" alt=""><div><h2>Spoken And So It Is</h2><p>The story behind a word</p></div></div>
+      <div class="shop-items">
+        <div class="journey-step">
+          <h3>Five word stories</h3>
+          <p class="shop-price">Free</p>
+          <p>Glamour once meant a magic spell. Read five.</p>
+          <a href="words.html?src=shop" class="btn-primary">Read them</a>
+        </div>
+        <div class="journey-step soon">
+          <h3>The word story book</h3>
+          <p class="shop-price">Being planned</p>
+          <p>A small book of our checked word stories, to download.</p>
+          <a href="mailto:kea@kea.today?subject=Word%20story%20book" class="btn-secondary">I’d like this book</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -126,7 +195,7 @@
 fetch("https://app.kea.today/api/funnel/config").then(function (r) { return r.json(); }).then(function (c) {
   var p = c && c.prices; if (!p || !p.fullWasLabel) return;
   document.getElementById("full-price").innerHTML = p.fullLabel + ' <s style="opacity:.6">' + p.fullWasLabel + '</s><br><strong>Half price until ' + p.saleUntil + '</strong>';
-  document.getElementById("full-btn").textContent = "Longer letter — $" + p.fullUsd + " (half price)";
+  document.getElementById("full-btn").textContent = "Get the full letter, $" + p.fullUsd;
 }).catch(function () {});
 </script>
 </body>
