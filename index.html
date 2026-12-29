@@ -7,6 +7,11 @@
 <title>Energy Today: your daily energy score, free | Kea Today</title>
 <meta name="description" content="Energy Today gives you one number each morning from your birthday, the moon and how you feel, with simple lines on when to push, plan or rest. Free on Google Play.">
 <link rel="stylesheet" href="styles.css">
+<style>
+.kea-hello{position:relative;display:block;width:150px;margin:0 auto 14px;transition:width .25s}.kea-hello video{display:block;width:100%;aspect-ratio:1;border-radius:18px;background:#2f8fa8}.kea-hello.on{width:min(340px,86vw)}
+.kea-hello button{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);border:0;border-radius:99px;background:#00ff9c;color:#0c0e12;font-weight:bold;font-size:14px;padding:8px 14px;white-space:nowrap;cursor:pointer}.kea-hello.on button{display:none}
+.kea-guide-box{max-width:360px;margin:0 auto 22px}.kea-guide-box p{margin:0 0 10px;font-weight:bold;color:#fff}.kea-guide-box div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kea-guide-box a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border-radius:12px;background:#1d232b;border:1px solid #00ff9c;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.25}.kea-guide-box[hidden]{display:none}
+</style>
 </head>
 <body>
 
@@ -31,6 +36,9 @@
 <!-- 1 Dec 2026 (owner: "Energy Today is our product… kea.today is our home"): the home page leads with the app. -->
 <section class="hero">
   <div class="hero-content">
+    <div class="kea-hello" id="kea-hello"><video src="video/kea-welcome-en.mp4" poster="images/kea-welcome-en.jpg" preload="none" playsinline aria-label="The kea says welcome"></video><button type="button">▶ Say hello</button></div>
+    <nav class="kea-guide-box" id="kea-guide-box" aria-label="Where would you like to go?" hidden><p>Where would you like to go?</p><div><a href="kea-humour.html">Make me laugh</a><a href="https://app.kea.today/funnel/reading.html?src=kea-guide">My energy today</a><a href="journey-of-knowing.html?src=kea-guide#jk-breath">A quiet minute</a><a href="kiwi-thai.html">Funny Thai mix-ups</a><a href="words.html?src=kea-guide">Word stories</a><a href="shop.html">The shop</a></div></nav>
+    <script>(function(){var b=document.getElementById("kea-hello"),v=b.querySelector("video");b.querySelector("button").onclick=function(){b.classList.add("on");document.getElementById("kea-guide-box").hidden=false;v.play();};v.onclick=function(){v.paused?v.play():v.pause();};v.onended=function(){b.classList.remove("on");v.load();};})();</script>
     <!-- 3 Dec 2026, owner's tagline: "Kea Today: laugh, learn, know your energy." -->
     <p class="hero-tagline" style="color:#00ff9c; font-weight:bold; letter-spacing:0.02em; margin:0 0 14px; font-size:clamp(0.82rem, 3.6vw, 1.05rem);">Kea Today · laugh, learn, know your energy.</p>
     <img src="logos/energy-today-icon-512.png" alt="Energy Today" class="hero-logo" style="border-radius: 28px;">

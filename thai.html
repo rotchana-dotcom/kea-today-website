@@ -6,6 +6,11 @@
 <title>Energy Today: คะแนนพลังงานประจำวันของคุณ ฟรี | Kea Today</title>
 <meta name="description" content="Kea Today รวมเรื่องพลังงาน ความคิดสร้างสรรค์ คลิปตลก ละครชีวิต และเรื่องเล่า พร้อมแอป Energy Today">
 <link rel="stylesheet" href="styles.css">
+<style>
+.kea-hello{position:relative;display:block;width:150px;margin:0 auto 14px;transition:width .25s}.kea-hello video{display:block;width:100%;aspect-ratio:1;border-radius:18px;background:#2f8fa8}.kea-hello.on{width:min(340px,86vw)}
+.kea-hello button{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);border:0;border-radius:99px;background:#00ff9c;color:#0c0e12;font-weight:bold;font-size:14px;padding:8px 14px;white-space:nowrap;cursor:pointer}.kea-hello.on button{display:none}
+.kea-guide-box{max-width:360px;margin:0 auto 22px}.kea-guide-box p{margin:0 0 10px;font-weight:bold;color:#fff}.kea-guide-box div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kea-guide-box a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border-radius:12px;background:#1d232b;border:1px solid #00ff9c;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.25}.kea-guide-box[hidden]{display:none}
+</style>
 </head>
 <body>
 
@@ -36,6 +41,9 @@
 <!-- 1 Dec 2026 (owner: Energy Today is our product): the Thai home leads with the app. Back-translations: worksheet 1 Dec. -->
 <section class="hero">
   <div class="hero-content">
+    <div class="kea-hello" id="kea-hello"><video src="video/kea-welcome-th.mp4" poster="images/kea-welcome-th.jpg" preload="none" playsinline aria-label="นกแก้วกล่าวต้อนรับ"></video><button type="button">▶ ทักทายนกแก้ว</button></div>
+    <nav class="kea-guide-box" id="kea-guide-box" aria-label="อยากไปไหนดี" hidden><p>อยากไปไหนดี</p><div><a href="kea-humour-th.html">อยากหัวเราะ</a><a href="https://app.kea.today/funnel/reading-th.html?src=kea-guide">พลังงานของฉันวันนี้</a><a href="journey-of-knowing-th.html?src=kea-guide#jk-breath">พักเงียบๆ สักนาที</a><a href="kiwi-thai-th.html">ฝรั่งพูดไทยผิดๆ ถูกๆ</a><a href="words.html?src=kea-guide">เรื่องราวของคำ (อังกฤษ)</a><a href="shop-th.html">ร้านค้า</a></div></nav>
+    <script>(function(){var b=document.getElementById("kea-hello"),v=b.querySelector("video");b.querySelector("button").onclick=function(){b.classList.add("on");document.getElementById("kea-guide-box").hidden=false;v.play();};v.onclick=function(){v.paused?v.play():v.pause();};v.onended=function(){b.classList.remove("on");v.load();};})();</script>
     <img src="logos/energy-today-icon-512.png" alt="Energy Today" class="hero-logo" style="border-radius: 28px;">
     <h1>Energy Today</h1>
     <p class="hero-pillars">คะแนนพลังงานประจำวันของคุณ ฟรี</p>
