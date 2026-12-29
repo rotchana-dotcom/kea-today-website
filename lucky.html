@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lucky wallpaper with your birth moon - Kea Today</title>
+<script>if (/^th/i.test(navigator.language || "") && !/[?&]en=1/.test(location.search)) location.replace("lucky-th" + location.search);</script>
 <meta name="description" content="A phone wallpaper made for you: the real moon from the day you were born, your day colour, your name and a wish.">
 <link rel="alternate" hreflang="th" href="https://www.kea.today/lucky-th">
 <meta property="og:title" content="Lucky wallpaper with your birth moon"><meta property="og:description" content="A phone wallpaper made for you: the real moon from the day you were born, your day colour, your name and a wish."><meta property="og:image" content="https://www.kea.today/images/lucky/hero.jpg">
@@ -52,7 +53,7 @@ button{width:100%;border:0;border-radius:12px;background:#f2c566;color:#2a1c08;f
   var $ = function (i) { return document.getElementById(i); }, th = false, i, o, now = new Date().getFullYear();
   for (i = 1; i <= 31; i++) $("d").add(new Option(i, i));
   for (i = now; i >= now - 100; i--) $("y").add(new Option(th ? i + 543 : i, i));
-  var src = new URLSearchParams(location.search).get("src"); if (src) { $("src").value = src; $("other").href += "?src=" + encodeURIComponent(src); }
+  var src = new URLSearchParams(location.search).get("src"); if (src) { $("src").value = src; $("other").href += ($("other").href.indexOf("?") < 0 ? "?" : "&") + "src=" + encodeURIComponent(src); }
   $("draw").style.cssText = "position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(" + $("p").clientWidth / 1290 + ")";
   function pad(x) { return ("0" + x).slice(-2); }
   function order() { var d = $("d").value, m = $("m").value, y = $("y").value; return { name: LuckyDraw.cleanName($("name").value), birthday: d && m && y ? y + "-" + pad(m) + "-" + pad(d) : "", time: $("time").value, wish: document.querySelector("input[name=wish]:checked").value, lang: "en" }; }

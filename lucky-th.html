@@ -22,7 +22,7 @@ button{width:100%;border:0;border-radius:12px;background:#f2c566;color:#2a1c08;f
 </head>
 <body>
 <main>
-<div class="top"><a href="echos-wisdom-th.html">Echoes &amp; Wisdom</a><a href="lucky.html" id="other" lang="en">EN</a></div>
+<div class="top"><a href="echos-wisdom-th.html">Echoes &amp; Wisdom</a><a href="lucky.html?en=1" id="other" lang="en">EN</a></div>
 <h1>คำอวยพรเพื่อคุณ ทุกครั้งที่หยิบมือถือ</h1>
 <p class="sub">วอลเปเปอร์นำโชคที่มีชื่อของคุณ สิ่งที่คุณขอ และพระจันทร์ในวันที่คุณเกิด ดูตัวอย่างของคุณก่อนได้ ฟรี</p>
 <img class="hero" src="images/lucky/hero.jpg" alt="ตัวอย่างวอลเปเปอร์สามแบบบนมือถือ" width="900" height="648">
@@ -52,7 +52,7 @@ button{width:100%;border:0;border-radius:12px;background:#f2c566;color:#2a1c08;f
   var $ = function (i) { return document.getElementById(i); }, th = true, i, o, now = new Date().getFullYear();
   for (i = 1; i <= 31; i++) $("d").add(new Option(i, i));
   for (i = now; i >= now - 100; i--) $("y").add(new Option(th ? i + 543 : i, i));
-  var src = new URLSearchParams(location.search).get("src"); if (src) { $("src").value = src; $("other").href += "?src=" + encodeURIComponent(src); }
+  var src = new URLSearchParams(location.search).get("src"); if (src) { $("src").value = src; $("other").href += ($("other").href.indexOf("?") < 0 ? "?" : "&") + "src=" + encodeURIComponent(src); }
   $("draw").style.cssText = "position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(" + $("p").clientWidth / 1290 + ")";
   function pad(x) { return ("0" + x).slice(-2); }
   function order() { var d = $("d").value, m = $("m").value, y = $("y").value; return { name: LuckyDraw.cleanName($("name").value), birthday: d && m && y ? y + "-" + pad(m) + "-" + pad(d) : "", time: $("time").value, wish: document.querySelector("input[name=wish]:checked").value, lang: "th" }; }
