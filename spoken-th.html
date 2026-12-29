@@ -11,6 +11,7 @@
 <style>
 .shop-group{max-width:900px;margin:0 auto 44px}.shop-head{display:flex;align-items:center;gap:14px;margin:0 0 16px}.shop-head img{width:52px;height:52px;border-radius:50%;object-fit:cover}.shop-head h2{margin:0;font-size:1.3rem;color:#fff;text-align:left}.shop-head p{margin:2px 0 0;color:#b8bcc4}
 .shop-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.shop-items .journey-step{display:flex;flex-direction:column;align-items:flex-start}.shop-items .journey-step>p:last-of-type{flex:1}.shop-items .pic{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}.shop-items .pic.tall{object-position:50% 68%}.shop-items .pic.icon{width:64px;height:64px}.shop-items .soon .shop-price{color:#ffd23f}
+.kea-chan{position:relative;width:170px;margin:0 auto 22px;transition:width .25s}.kea-chan.on{width:min(320px,86vw)}.kea-chan video{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:2px solid #00ff9c;cursor:pointer;border-radius:18px;background:#2f8fa8}.kea-chan button{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);border:0;border-radius:99px;background:#00ff9c;color:#0c0e12;font-weight:bold;font-size:14px;padding:8px 14px;white-space:nowrap;cursor:pointer}.kea-chan.on button{display:none}
 </style>
 </head>
 <body>
@@ -35,7 +36,8 @@
 
 <section class="hero" style="min-height: 50vh;">
   <div class="hero-content">
-    <img src="logos/spoken-full.jpg" alt="Spoken And So It Is" style="width: 100%; max-width: 560px; height: auto; border-radius: 16px; display: block; margin: 0 auto;">
+    <div class="kea-chan" data-src="video/kea-guide-th-words.mp4"><video poster="logos/spoken.jpg" preload="none" playsinline aria-label="Spoken And So It Is"></video><button type="button">▶ แตะฉันสิ</button></div>
+    <script src="kea-chan.js" defer></script>
     <h1 style="margin-top: 20px;">Spoken And So It Is</h1>
     <h2>ที่ที่คำพูดกลายเป็นความจริง</h2>
     <p class="hero-description">
