@@ -58,6 +58,11 @@ img {
   border-bottom: 2px solid #00ff9c;
 }
 
+/* On phones the menu is about 240px tall, so it scrolls away with the page. */
+@media (max-width: 899px) {
+  .main-nav { position: static; }
+}
+
 .nav-container {
   max-width: 1200px;
   margin: 0 auto;
