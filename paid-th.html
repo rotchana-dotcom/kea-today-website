@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<!-- Made by kea-content-platform/scripts/make-fast-pages.cjs from the live page. Do not edit here. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>การอ่านพลังงานของคุณวันนี้ | Energy Today</title>
+<link rel="preconnect" href="https://app.kea.today" crossorigin>
+<style>
+html, body { margin: 0; background: #0c0e12; color: #fff; font-family: system-ui, sans-serif; }
+a { color: #00ff9c; }
+.btn-primary {
+  display: inline-block;
+  background: #00ff9c;
+  color: #0c0e12;
+  text-decoration: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.funnel-nav { padding: 16px 20px; border-bottom: 1px solid rgba(0,255,156,0.15); }
+.funnel-nav a { margin-right: 16px; }
+.growth-wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+.growth-kicker { color: #00ff9c; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 24px 0 32px; }
+.stat-box { background: #1e2026; border: 1px solid rgba(0, 255, 156, 0.2); border-radius: 14px; padding: 18px 16px; }
+.stat-box h3 { color: #b8bcc4; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; }
+.stat-box .num { font-size: 1.7rem; color: #ffffff; }
+.stat-box.money { border-color: rgba(0, 255, 156, 0.5); }
+.panel { background: #1e2026; border-radius: 16px; padding: 24px; margin-bottom: 18px; border-left: 4px solid #00ff9c; }
+.panel.warn { border-left-color: #ffb020; }
+.fault { font-family: ui-monospace, Consolas, monospace; color: #00ff9c; font-size: 0.85rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 8px; }
+.why-list { color: #b8bcc4; padding-left: 18px; line-height: 1.7; }
+.caption-box, .reply-script {
+  background: #0c0e12; border: 1px solid rgba(0, 255, 156, 0.25); border-radius: 10px;
+  padding: 14px 16px; color: #fff; white-space: pre-wrap; word-break: break-word; margin: 12px 0;
+}
+.reply-area {
+  width: 100%; min-height: 120px; padding: 12px 14px; border-radius: 8px;
+  border: 1px solid rgba(0, 255, 156, 0.3); background: #0c0e12; color: #fff; margin-bottom: 12px;
+}
+.track-list { display: grid; gap: 12px; }
+.track-card { background: #0c0e12; border-radius: 12px; padding: 14px; border: 1px solid rgba(0, 255, 156, 0.15); }
+.track-card p { color: #b8bcc4; margin: 8px 0 10px; white-space: pre-wrap; }
+.growth-form label { display: block; color: #b8bcc4; margin-bottom: 6px; }
+.growth-form input {
+  width: 100%; max-width: 360px; box-sizing: border-box; padding: 12px 14px; border-radius: 8px;
+  border: 1px solid rgba(0, 255, 156, 0.3); background: #0c0e12; color: #fff; margin-bottom: 16px;
+}
+.growth-form input.dob-typed { font-size: 20px; letter-spacing: 0.04em; margin-bottom: 4px; }
+.growth-form input.dob-typed.is-bad { border-color: #ffb020; }
+.dob-hint { color: #ffb020; font-size: 0.9rem; min-height: 1.3em; margin: 0 0 12px; }
+.dob-row { display: grid; grid-template-columns: 0.8fr 1.6fr 1fr; gap: 8px; max-width: 360px; margin-bottom: 16px; }
+.dob-row select {
+  width: 100%; min-width: 0; box-sizing: border-box; padding: 12px 8px; border-radius: 8px;
+  border: 1px solid rgba(0, 255, 156, 0.3); background: #0c0e12; color: #fff; font-size: 16px;
+}
+.reading-result { display: none; margin-top: 24px; }
+.reading-result.show { display: block; }
+.hero-description { color: #b8bcc4; }
+.reading-greeting { font-size: 1.05rem; margin-bottom: 16px; color: #fff; }
+.reading-section { font-size: 0.95rem; margin: 18px 0 8px; }
+.reading-section.good { color: #00ff9c; }
+.reading-section.caution { color: #ffb020; }
+.reading-result ul { color: #e8eaed; padding-left: 20px; line-height: 1.65; margin: 0 0 12px; }
+.reading-bridge { color: #b8bcc4; font-style: italic; margin-top: 16px; line-height: 1.6; }
+.deep-para { color: #e8eaed; line-height: 1.75; margin: 0 0 14px; }
+.reading-result ul li { margin-bottom: 12px; line-height: 1.65; }
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: #00ff9c;
+  text-decoration: none;
+  border: 1px solid rgba(0,255,156,0.45);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-lg { padding: 14px 22px; font-size: 1rem; }
+.lock-card .hero-actions .btn-lg { min-width: 240px; text-align: center; }
+.reading-tier-badge {
+  color: #00ff9c;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.tier-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 8px 0 20px; max-width: 720px; }
+.tier-card {
+  background: #0c0e12;
+  border: 2px solid rgba(0,255,156,0.2);
+  border-radius: 14px;
+  padding: 18px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.tier-card:hover { border-color: rgba(0,255,156,0.45); }
+.tier-card.selected { border-color: #00ff9c; box-shadow: 0 0 0 1px rgba(0,255,156,0.25); }
+.tier-card input { position: absolute; opacity: 0; pointer-events: none; }
+.tier-card h3 { margin: 0 0 6px; font-size: 1.05rem; color: #fff; }
+.tier-card .tier-price { color: #00ff9c; font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; }
+.tier-card ul { color: #b8bcc4; font-size: 0.85rem; padding-left: 18px; margin: 0; line-height: 1.55; }
+.tier-card ul li { margin-bottom: 4px; }
+.tier-card .tier-exclusive { color: #ffb020; font-size: 0.8rem; margin-top: 10px; font-weight: 600; }
+.matching-screen { display: none; text-align: center; padding: 48px 16px 24px; }
+.matching-screen.show { display: block; }
+.matching-pulse {
+  width: 18px; height: 18px; margin: 0 auto 18px; border-radius: 50%;
+  background: #00ff9c; box-shadow: 0 0 0 0 rgba(0,255,156,0.5);
+  animation: kea-pulse 1.4s ease-out infinite;
+}
+@keyframes kea-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0,255,156,0.55); }
+  70% { box-shadow: 0 0 0 16px rgba(0,255,156,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,255,156,0); }
+}
+.lock-card .blurred-lines { margin: 18px 0 8px; }
+.lock-card .blurred-lines span {
+  display: block; height: 12px; border-radius: 6px; margin-bottom: 10px;
+  background: linear-gradient(90deg, rgba(232,234,237,0.22), rgba(232,234,237,0.08));
+  filter: blur(3px); max-width: 100%;
+}
+.lock-card .blurred-lines span:nth-child(2) { width: 92%; }
+.lock-card .blurred-lines span:nth-child(3) { width: 78%; }
+.lock-card .blurred-lines span:nth-child(4) { width: 86%; }
+.reading-h1 { font-size: 1.7rem; line-height: 1.2; margin: 4px 0 6px; }
+.offer-list { display: grid; gap: 12px; margin: 16px 0 8px; max-width: 420px; }
+.offer-btn { display: block; text-align: left; }
+.offer-btn .offer-title { display: block; font-size: 1.05rem; }
+.offer-btn .offer-sub { display: block; font-size: 0.85rem; font-weight: 400; opacity: 0.85; margin-top: 2px; }
+.taste-block { text-align: left; margin: 18px 0 8px; }
+.taste-block h3 { color: #00ff9c; font-size: 0.95rem; margin: 16px 0 6px; }
+.taste-block h3.caution { color: #ffb020; }
+.taste-block p { color: #e8eaed; font-size: 1.05rem; line-height: 1.65; margin: 0; }
+
+/* The hidden attribute always hides, even on buttons styled with display (20 Nov 2026). */
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<nav class="funnel-nav">
+  <a href="https://www.kea.today/thai.html">Kea Today</a>
+  <a href="https://www.kea.today/story-th.html">เรื่องราว</a>
+  <a href="/reading-th">การอ่านพลังงาน</a>
+  <a href="https://www.kea.today/energy-today-app-th.html">Energy Today</a>
+</nav>
+<div class="growth-wrap">
+  <p class="growth-kicker"><img src="/images/energy-today-icon-small.png" alt="" width="28" height="28" style="vertical-align:middle;border-radius:8px;margin-right:8px;">Energy Today · เขียนถึงคุณ</p>
+  <h1 id="paid-title" class="reading-h1" style="white-space:pre-line">วันนี้ฉันควรลุยตอนไหน
+ควรพักตอนไหน</h1>
+  <p class="hero-description" id="hero-lead">จดหมายที่เขียนถึงคุณ จากวันเกิดของคุณและวันนี้ พร้อมสามวันดีๆ ที่กำลังจะมาถึง</p>
+  <!-- Thailand first (owner, 30 Dec 2026): the 20 baht reading in the app comes before the dollar letter. -->
+  <p class="hero-description" id="thai20-line" style="color:#fff;">ใช้มือถือ Android ในไทยใช่ไหม? <a href="/go?src=paid_reading_th&amp;c=thai-20">รับการอ่านฉบับเต็มในแอป 20 บาท</a></p>
+
+  <div class="panel" id="paid-wait" hidden style="margin-top:20px;">
+    <h2 style="color:#00ff9c;margin-bottom:10px;" id="paid-wait-title">กำลังเขียนจดหมายของคุณ</h2>
+    <p class="hero-description" id="paid-wait-text">เรากำลังเขียนการอ่านพลังงานของคุณและส่งอีเมลให้ ตรวจกล่องจดหมายภายในไม่กี่นาที</p>
+    <p class="hero-description" id="paid-wait-note" style="font-size:0.9rem;"></p>
+    <button type="button" class="btn-secondary" id="paid-wait-back" hidden style="margin-top:12px;">กลับไปที่ฟอร์ม</button>
+    <!-- Next step after paying (20 Nov 2026): $6.99 → the full letter or Crossing 1; $29 → the course. -->
+    <div id="next-offer" hidden style="margin:20px 0 8px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);">
+      <div id="next-full" hidden>
+        <p class="hero-description" style="color:#fff;">ระหว่างรอ: อยากเห็นภาพที่ใหญ่ขึ้นไหม? จดหมายส่วนตัวฉบับเต็มบอกบทชีวิตของคุณ สัปดาห์ข้างหน้า และรูปแบบที่ซ่อนอยู่ใต้วันต่าง ๆ ของคุณ</p>
+        <a class="btn-primary" id="next-full-cta" href="/paid-th?tier=full&amp;src=after-extended-th">จดหมายส่วนตัวฉบับเต็ม — $29 USD</a>
+      </div>
+      <p class="hero-description" id="next-course-line" style="margin-top:16px;">หรือถ้าอยากหันมามองข้างใน: <a id="next-course-cta" href="https://www.kea.today/journey-of-knowing-th?src=after-paid-th">การเดินทางแห่งการรู้</a> ฟรี 3 วันแรก วันละหนึ่งก้าวเงียบ ๆ ทุกเช้า</p>
+    </div>
+      <a class="btn-primary" id="app-cta" href="/go?src=paid_reading_th" style="margin-top:16px;">เปิด Energy Today ทุกวัน</a>
+      <p class="hero-description" style="margin-top:16px;font-size:0.85rem;">
+        <a href="https://www.kea.today/story-th.html">เรื่องราวของฉัน</a> คือเหตุผลที่การอ่านพลังงานนี้มีคนจริงอยู่เบื้องหลัง
+      </p>
+        <div class="kea-follow" data-first="kiwi,echoes,mind" data-lang="th" style="margin:22px 0 8px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);"></div>
+  </div>
+
+  <form class="growth-form" id="paid-form" style="margin-top:24px;">
+    <label id="tier-label">การอ่านพลังงานของคุณ</label>
+    <div class="tier-picker" id="tier-picker">
+      <label class="tier-card selected" data-tier="extended">
+        <input type="radio" name="tier" value="extended" checked>
+        <h3>การอ่านพลังงานวันนี้</h3>
+        <p class="tier-price" id="price-extended">$6.99 USD · จดหมายทางอีเมล</p>
+        <ul>
+          <li>วันนี้ควรลุยเมื่อไหร่ ควรช้าลงเมื่อไหร่</li>
+          <li>สีของวันเกิดคุณ และสามวันดีๆ ที่กำลังจะมาถึง</li>
+          <li>เรื่องที่คุณอยากรู้ งาน ความสัมพันธ์ การพักผ่อน หรือการตัดสินใจ</li>
+          <li>3 สิ่งเล็กๆ ที่ทำได้วันนี้</li>
+        </ul>
+      </label>
+      <label class="tier-card" data-tier="full">
+        <input type="radio" name="tier" value="full">
+        <h3>จดหมายส่วนตัวฉบับเต็ม</h3>
+        <p class="tier-price" id="price-full">$29 USD · จดหมายฉบับยาว</p>
+        <ul>
+          <li>ทุกอย่างในการอ่านพลังงานวันนี้ และ:</li>
+          <li>ปีนี้ของคุณเป็นปีแบบไหน</li>
+          <li>อารมณ์ของคุณวันนี้ และนิสัยที่ซ่อนอยู่</li>
+          <li>สัปดาห์ข้างหน้าจะรู้สึกอย่างไร</li>
+          <li>4–5 สิ่งที่ทำได้ พร้อมคำแนะนำละเอียดขึ้น</li>
+        </ul>
+        <p class="tier-exclusive">พูดถึงชีวิตของคุณ ไม่ใช่แค่วันนี้</p>
+      </label>
+    </div>
+    <p class="hero-description known-line" id="known-line" hidden>สำหรับ <strong id="known-name"></strong> · เกิด <span id="known-bday"></span> · <a href="#" id="known-edit">แก้ไข</a></p>
+    <div id="known-fields">
+      <label for="name">ชื่อจริง</label>
+      <input id="name" name="name" type="text" required autocomplete="given-name">
+      <label for="bday">วันเกิด</label>
+      <input id="bday" name="bday" type="date" required data-dob="th">
+    </div>
+    <label for="email">อีเมล (จดหมายจะส่งไปที่นี่)</label>
+    <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+    <label for="topic">คุณอยากรู้เรื่องอะไร</label>
+    <select id="topic" name="topic" style="max-width:360px;width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,255,156,0.3);background:#0c0e12;color:#fff;margin-bottom:16px;">
+      <option value="general">พลังงานประจำวันทั่วไป</option>
+      <option value="work">งานและการจดจ่อ</option>
+      <option value="relationships">ความสัมพันธ์</option>
+      <option value="rest">การพักผ่อนและฟื้นตัว</option>
+      <option value="decisions">การตัดสินใจและจังหวะเวลา</option>
+    </select>
+    <!-- Optional depth questions (owner 22 Dec: optional, but say that skipping them limits the depth) -->
+    <details class="deeper" id="deeper">
+      <summary>อยากให้จดหมายลึกขึ้นไหม? (ไม่บังคับ)</summary>
+      <p class="hero-description" style="font-size:0.85rem;margin:8px 0 12px;">ยิ่งตอบมาก จดหมายยิ่งตรงกับตัวคุณ ข้อไหนข้ามไป จดหมายจะลึกน้อยลง</p>
+      <label for="love">คุณรู้สึกว่ามีคนรักมากที่สุดเมื่อ…</label>
+      <select id="love" name="love" style="max-width:360px;width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,255,156,0.3);background:#0c0e12;color:#fff;margin-bottom:12px;">
+        <option value="">ข้าม</option>
+        <option value="words">ได้ยินคำพูดดี ๆ</option>
+        <option value="time">มีคนอยู่ด้วยเต็มที่</option>
+        <option value="gifts">ได้ของขวัญที่ตั้งใจเลือก</option>
+        <option value="service">มีคนช่วยทำสิ่งต่าง ๆ ให้</option>
+        <option value="touch">ได้กอดหรือได้สัมผัส</option>
+      </select>
+      <p class="deeper-q">คุณเติมพลังด้วยการ…</p>
+      <div class="deeper-pair">
+        <label><input type="radio" name="p_ei" value="I"> อยู่คนเดียว</label>
+        <label><input type="radio" name="p_ei" value="E"> อยู่กับคนอื่น</label>
+      </div>
+      <p class="deeper-q">คุณมักสังเกต…</p>
+      <div class="deeper-pair">
+        <label><input type="radio" name="p_sn" value="S"> ข้อเท็จจริงและรายละเอียด</label>
+        <label><input type="radio" name="p_sn" value="N"> ภาพรวมและความคิดใหม่ ๆ</label>
+      </div>
+      <p class="deeper-q">เวลาตัดสินใจ คุณใช้…</p>
+      <div class="deeper-pair">
+        <label><input type="radio" name="p_tf" value="T"> เหตุผล</label>
+        <label><input type="radio" name="p_tf" value="F"> ความรู้สึก</label>
+      </div>
+      <p class="deeper-q">คุณชอบ…</p>
+      <div class="deeper-pair">
+        <label><input type="radio" name="p_jp" value="J"> วางแผนไว้ก่อน</label>
+        <label><input type="radio" name="p_jp" value="P"> ปล่อยให้ยืดหยุ่น</label>
+      </div>
+      <label for="ptype" style="margin-top:10px;">รู้แบบบุคลิกภาพ 4 ตัวอักษรของตัวเองไหม? (ไม่บังคับ)</label>
+      <input id="ptype" name="ptype" type="text" maxlength="4" autocomplete="off" placeholder="INTJ" style="max-width:120px;text-transform:uppercase;">
+    </details>
+    <style>
+      .deeper { margin: 4px 0 14px; border:1px solid rgba(0,255,156,0.3); border-radius:10px; padding:10px 14px; }
+      .deeper summary { cursor:pointer; color:#00ff9c; font-weight:600; }
+      .deeper-q { margin:10px 0 4px; font-size:0.95rem; }
+      .deeper-pair { display:flex; gap:16px; flex-wrap:wrap; }
+      .deeper-pair label { display:flex; align-items:center; gap:8px; font-weight:400; margin:0; flex:1 1 40%; min-width:0; }
+      .deeper-pair input[type=radio] { width:18px !important; height:18px; min-width:18px; margin:0 !important; padding:0 !important; flex:0 0 18px; }
+    </style>
+    <div class="hero-actions" style="margin-top:0;">
+      <button type="submit" class="btn-primary btn-lg" id="pay-btn">ชำระ $6.99 USD</button>
+    </div>
+    <p class="hero-description" style="font-size:0.85rem;margin-top:8px;" id="form-hint">ชำระเงินอย่างปลอดภัยผ่าน Stripe จดหมายจะส่งทางอีเมลหลังชำระเงิน · จดหมายเขียนเป็นภาษาไทย</p>
+    <p class="hero-description" style="font-size:0.8rem;margin-top:6px;" id="terms-line">เมื่อชำระเงิน ถือว่าคุณยอมรับ<a href="https://www.kea.today/terms.html#th" target="_blank" rel="noopener">ข้อกำหนดการให้บริการ</a>ของเรา: ซื้อแล้วไม่คืนเงิน และหากมีปัญหาต้องแจ้งภายใน 14 วัน</p>
+    <p id="form-fault" class="fault"></p>
+  </form>
+
+  <div class="reading-result panel" id="preview-result">
+    <h2 style="color:#00ff9c;" id="result-title">Operator preview</h2>
+    <div id="result-preview"></div>
+  </div>
+</div>
+<script src="/channels.js?v=5" defer></script>
+<script>
+/**
+ * Birthday as ONE typed box (DD / MM / YYYY, number keypad) instead of three drop-downs.
+ * 12 Nov 2026: since 26 Oct ~80 people started the reading form and none finished picking
+ * day + month + year in the drop-downs. One box, digits only, slashes added as you type,
+ * and the phone can autofill the birthday (autocomplete="bday").
+ * Thai pages accept the Buddhist year (พ.ศ., e.g. 2528) or the Western year (1985).
+ * The original input stays as a hidden field holding YYYY-MM-DD, so page code that reads or
+ * sets `#bday.value` is unchanged. A valid date fires a bubbling "change" so form steps count it.
+ * Usage: <input id="bday" type="date" data-dob="en"> (or data-dob="th"), then <script src="dob.js">.
+ */
+(function () {
+  var TEXT = {
+    en: { placeholder: "DD / MM / YYYY", bad: "Check the date: day / month / year, e.g. 14 / 03 / 1985" },
+    th: { placeholder: "วว / ดด / ปปปป", bad: "ตรวจวันที่อีกครั้ง: วัน / เดือน / ปี เช่น 14 / 03 / 2528" },
+  };
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  /** Typed text → "YYYY-MM-DD", or "" if not a real birthday (age 3–110). */
+  function parse(raw, lang) {
+    var s = String(raw || "").trim();
+    var d, m, y, hit;
+    if ((hit = /^(\d{4})\D+(\d{1,2})\D+(\d{1,2})$/.exec(s))) { y = +hit[1]; m = +hit[2]; d = +hit[3]; }
+    else if ((hit = /^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/.exec(s))) { d = +hit[1]; m = +hit[2]; y = +hit[3]; }
+    else {
+      var digits = s.replace(/\D/g, "");
+      if (digits.length !== 8) return "";
+      d = +digits.slice(0, 2); m = +digits.slice(2, 4); y = +digits.slice(4);
+    }
+    if (y > 2400) y -= 543; // Thai Buddhist year
+    var now = new Date().getFullYear();
+    if (y < now - 110 || y > now - 3) return "";
+    if (!m || m > 12 || !d || new Date(y, m - 1, d).getDate() !== d) return "";
+    return y + "-" + pad(m) + "-" + pad(d);
+  }
+
+  /** Digits only → "DD / MM / YYYY" as they are typed. */
+  function format(raw) {
+    var digits = String(raw).replace(/\D/g, "").slice(0, 8);
+    if (digits.length <= 2) return digits;
+    if (digits.length <= 4) return digits.slice(0, 2) + " / " + digits.slice(2);
+    return digits.slice(0, 2) + " / " + digits.slice(2, 4) + " / " + digits.slice(4);
+  }
+
+  function upgrade(input) {
+    var lang = input.getAttribute("data-dob") === "th" ? "th" : "en";
+    var t = TEXT[lang];
+    var box = document.createElement("input");
+    box.type = "text";
+    box.id = input.id + "-typed";
+    box.className = "dob-typed";
+    box.setAttribute("inputmode", "numeric");
+    box.setAttribute("autocomplete", "bday");
+    box.setAttribute("placeholder", t.placeholder);
+    box.setAttribute("aria-describedby", input.id + "-hint");
+    var hint = document.createElement("p");
+    hint.id = input.id + "-hint";
+    hint.className = "dob-hint";
+    hint.setAttribute("aria-live", "polite");
+
+    var native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+    function showValue(v) {
+      var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+      if (!p) { box.value = ""; return; }
+      var y = +p[1] + (lang === "th" ? 543 : 0);
+      box.value = p[3] + " / " + p[2] + " / " + y;
+    }
+    input.type = "hidden";
+    input.removeAttribute("required");
+    Object.defineProperty(input, "value", {
+      get: function () { return native.get.call(input); },
+      set: function (v) { native.set.call(input, v); showValue(v); },
+    });
+
+    var last = "";
+    function update(final) {
+      // Auto-format only plain digits or our own "DD / MM / YYYY" layout; "14/3/1985" typed by hand is left alone.
+      // (Our slashes always have spaces around them; a slash touching a digit was typed by hand.)
+      if (/^[\d /]*$/.test(box.value) && !/\d\/|\/\d/.test(box.value)) box.value = format(box.value);
+      var iso = parse(box.value, lang);
+      native.set.call(input, iso);
+      var full = box.value.replace(/\D/g, "").length >= 8 || (final && box.value.trim());
+      hint.textContent = !iso && full ? t.bad : "";
+      box.classList.toggle("is-bad", !iso && !!full);
+      if (iso && iso !== last) {
+        last = iso;
+        box.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+    box.addEventListener("input", function () { update(false); });
+    box.addEventListener("blur", function () { update(true); });
+
+    input.parentNode.insertBefore(box, input);
+    input.parentNode.insertBefore(hint, input);
+    var label = document.querySelector('label[for="' + input.id + '"]');
+    if (label) label.setAttribute("for", box.id);
+    showValue(native.get.call(input));
+  }
+
+  // Exposed for a quick self-check in the browser console.
+  window.KeaDob = { parse: parse, format: format };
+
+  var inputs = document.querySelectorAll("input[data-dob]");
+  for (var i = 0; i < inputs.length; i++) upgrade(inputs[i]);
+})();
+</script>
+<script>
+window.KEA_GROWTH = {
+  tenantName: "Kea Platform",
+  productName: "Energy Today",
+  productType: "android_app",
+  retentionDays: 90,
+  trackApi: "/api/form?to=count",
+  playStoreUrl: "https://play.google.com/store/apps/details?id=com.kea.energytoday",
+  sheetWebhook: "",
+  sources: {
+    youtube: { label: "YouTube" },
+    facebook: { label: "Facebook" },
+    instagram: { label: "Instagram" },
+    tiktok: { label: "TikTok" },
+    website: { label: "app.kea.today" },
+    reading: { label: "Reading" },
+    "kea-youtube": { label: "Kea · YouTube" },
+    "kea-instagram": { label: "Kea · Instagram" },
+    "kea-facebook": { label: "Kea · Facebook" },
+    "kea-tiktok": { label: "Kea · TikTok" },
+    "kiwi-youtube": { label: "Kiwi · YouTube" },
+    "kiwi-instagram": { label: "Kiwi · Instagram" },
+    "kiwi-facebook": { label: "Kiwi · Facebook" },
+    "kiwi-tiktok": { label: "Kiwi · TikTok" },
+    "echoes-youtube": { label: "Echoes · YouTube" },
+    "echoes-instagram": { label: "Echoes · Instagram" },
+    "echoes-facebook": { label: "Echoes · Facebook" },
+    "echoes-tiktok": { label: "Echoes · TikTok" },
+    "mind-youtube": { label: "Mindfulness · YouTube" },
+    "mind-instagram": { label: "Mindfulness · Instagram" },
+    "mind-facebook": { label: "Mindfulness · Facebook" },
+    "mind-tiktok": { label: "Mindfulness · TikTok" },
+    "spoken-youtube": { label: "Spoken · YouTube" },
+    "spoken-instagram": { label: "Spoken · Instagram" },
+    "spoken-facebook": { label: "Spoken · Facebook" },
+    "spoken-tiktok": { label: "Spoken · TikTok" },
+    "reading-th": { label: "Thai reading" },
+    "paid_reading": { label: "After paying" },
+    "paid_reading_th": { label: "After paying (Thai)" },
+    offer: { label: "Return offer" },
+    shop: { label: "Website · shop" },
+    "shop-th": { label: "Website · Thai shop" },
+    "site-app": { label: "Website · app page" },
+    "site-home": { label: "Website · home (Energy Today first)" },
+    "reading-app": { label: "Free reading → app button" },
+    "site-echoes": { label: "Website · Echoes page" },
+    "site-kea": { label: "Website · Kea page" },
+    "site-kiwi": { label: "Website · Kiwi page" },
+    "site-mind": { label: "Website · Mindfulness page" },
+    "site-thai": { label: "Website · Thai page" }
+  },
+  experiments: [
+    { id: "A", headline: "What is your energy saying today?" }
+  ]
+};
+</script>
+<script>
+(function () {
+  var KEY = "kea_growth_events_v2";
+  var VISITOR = "kea_growth_vid";
+  var DAYS = (window.KEA_GROWTH && window.KEA_GROWTH.retentionDays) || 90;
+
+  function visitorId() {
+    var id = localStorage.getItem(VISITOR);
+    if (!id) {
+      id = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem(VISITOR, id);
+    }
+    return id;
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+  }
+  function prune(rows) {
+    var cut = Date.now() - DAYS * 24 * 60 * 60 * 1000;
+    return rows.filter(function (r) { return r.ts && r.ts > cut; });
+  }
+  function save(rows) { localStorage.setItem(KEY, JSON.stringify(prune(rows))); }
+  function params() { return new URLSearchParams(location.search); }
+
+  window.KeaGrowth = {
+    visitorId: visitorId,
+    fault: function (code, note) { return "[" + code + "] " + note; },
+    experiment: function () {
+      var cfg = window.KEA_GROWTH || {};
+      var list = cfg.experiments || [];
+      if (!list.length) return { id: "A", headline: "What is your energy today?" };
+      var forced = params().get("exp");
+      if (forced) {
+        for (var i = 0; i < list.length; i++) if (list[i].id === forced) return list[i];
+      }
+      return list[Math.floor(Date.now() / 86400000) % list.length];
+    },
+    record: function (type, extra) {
+      extra = extra || {};
+      var cfg = window.KEA_GROWTH || {};
+      var src = extra.src || params().get("src") || "website";
+      var campaign = extra.campaign || extra.c || params().get("c") || "";
+      var row = {
+        ts: Date.now(), type: type, src: src, campaign: campaign,
+        exp: extra.exp || params().get("exp") || (this._exp && this._exp.id) || "",
+        visitor: visitorId(), path: location.pathname, tenant: cfg.tenantName
+      };
+      if (extra.meta) row.meta = extra.meta;
+      var rows = load();
+      rows.push(row);
+      save(rows);
+      var api = cfg.trackApi || "https://app.kea.today/api/funnel";
+      try {
+        fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(row), keepalive: true }).catch(function () {});
+      } catch (e) {}
+      return row;
+    },
+    events: function () { return prune(load()); },
+    funnel: function () {
+      var rows = prune(load());
+      function n(t) { return rows.filter(function (r) { return r.type === t; }).length; }
+      var bySource = {}, byExp = {};
+      rows.forEach(function (r) {
+        if (r.type === "click" || r.type === "play_tap") bySource[r.src] = (bySource[r.src] || 0) + 1;
+        if (r.exp) byExp[r.exp] = (byExp[r.exp] || 0) + 1;
+      });
+      return {
+        days: DAYS, clicks: n("click") + n("play_tap"), readings: n("reading"),
+        returns: n("return"), offers: n("offer_shown"), playTaps: n("play_tap") + n("click"),
+        bySource: bySource, byExp: byExp, total: rows.length
+      };
+    },
+    // Play reads the source only from one encoded "referrer" parameter (plain utm_* on the URL is ignored).
+    playReferrer: function (src, campaign) {
+      return "utm_source=" + encodeURIComponent(src || "direct") + "&utm_medium=funnel&utm_campaign=energy_today" +
+        (campaign ? "&utm_content=" + encodeURIComponent(campaign) : "");
+    },
+    playUrl: function (src, campaign) {
+      var cfg = window.KEA_GROWTH || {};
+      var base = cfg.playStoreUrl || "";
+      if (!base) return "";
+      return base + (base.indexOf("?") >= 0 ? "&" : "?") + "referrer=" + encodeURIComponent(this.playReferrer(src, campaign));
+    },
+    // Android: opens the Play Store app itself, also from the YouTube / Facebook / Instagram / TikTok
+    // in-app browsers, which otherwise show Play's web page (or nothing). Falls back to the web page.
+    playIntentUrl: function (src, campaign) {
+      var cfg = window.KEA_GROWTH || {};
+      var m = /[?&]id=([^&]+)/.exec(cfg.playStoreUrl || "");
+      if (!m) return "";
+      return "intent://details?id=" + m[1] + "&referrer=" + encodeURIComponent(this.playReferrer(src, campaign)) +
+        "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+        encodeURIComponent(this.playUrl(src, campaign)) + ";end";
+    },
+    deviceKind: function (ua) {
+      ua = ua || navigator.userAgent || "";
+      if (/android/i.test(ua)) return "android";
+      if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
+      return "other";
+    },
+    seenReadingBefore: function () { return localStorage.getItem("kea_growth_read") === "1"; },
+    markReading: function () { localStorage.setItem("kea_growth_read", "1"); },
+    appGoUrl: function () {
+      var src = params().get("src") || "reading_result";
+      return "go.html?src=" + encodeURIComponent(src);
+    },
+    pick: function (arr, seed) {
+      return arr[Math.abs(seed) % arr.length];
+    },
+    buildLockedTeaser: function (name, bdayStr, lang) {
+      var bday = new Date(bdayStr + "T12:00:00");
+      var today = new Date();
+      var th = lang === "th";
+      var weekday = today.toLocaleDateString(th ? "th-TH" : undefined, { weekday: "long" });
+      // Thai lines are in the same order as the English ones, so a seed picks the same meaning.
+      var hooks = th ? [
+        "วันนี้เรื่องสำคัญคือจังหวะเวลา และการตัดสินใจอย่างซื่อตรงหนึ่งเรื่อง",
+        "วันนี้พลังงานเงียบลง ดูแลตัวเองก่อน แล้วค่อยลงมือ",
+        "วันนี้ขอให้คุณโฟกัสเป็นช่วงสั้น ๆ ไม่ใช่ทุ่มสุดตัวทั้งวัน",
+        "วันนี้เป็นเรื่องของผู้คนและจังหวะ ไม่ใช่การทำงานเพิ่ม",
+        "สิ่งที่คุณรู้อยู่แล้ว ถึงเวลาพูดออกมา แล้วลงมือทำ"
+      ] : [
+        "Today's energy is forming around timing and one honest decision.",
+        "A quieter pattern is taking shape — protection first, then action.",
+        "Your day is asking for focus in short bursts, not a full push.",
+        "The thread today is people and pacing — not more tasks.",
+        "Something you already know is ready to be named, then followed."
+      ];
+      var working = th ? [
+        "ช่วงสั้น ๆ ตอนเช้าชัดเจนกว่าทั้งช่วงบ่าย",
+        "การคุยกันหนึ่งครั้งจะบอกคุณได้มากกว่าการคิดต่ออีกหนึ่งชั่วโมง",
+        "ร่างกายของคุณรู้อยู่แล้วว่าควรหยุดเมื่อไร นั่นคือสัญญาณที่มีประโยชน์",
+        "งานเล็ก ๆ ที่ทำเสร็จหนึ่งชิ้น ให้ผลกับคุณมากกว่าการเริ่มใหม่สามอย่าง",
+        "ความใจดีต่อตัวเองจะเปิดทางก้าวต่อไปได้เร็วกว่าการกดดัน"
+      ] : [
+        "A short window this morning is cleaner than the whole afternoon.",
+        "One conversation will tell you more than another hour of thinking.",
+        "Your body already knows when to stop — that is the useful signal.",
+        "A small finish will do more for you than starting three new things.",
+        "Kindness toward yourself will open the next step faster than pressure."
+      ];
+      var watch = th ? [
+        "อย่าตอบตกลงเพียงเพื่อรักษาความสงบ เพราะมันจะย้อนมาเป็นภาระในช่วงหลังของวันนี้",
+        "อย่าเติมความเงียบด้วยแผนเพิ่ม ความเงียบกำลังทำงานของมันอยู่",
+        "อย่าวนคิดเรื่องกังวลเดิมซ้ำ ๆ คุณมีข้อมูลพอแล้ว",
+        "อย่ารออารมณ์ที่สมบูรณ์แบบ เริ่มจากส่วนที่เล็กที่สุดและจริงที่สุด",
+        "อย่าเอาความรีบของคนอื่นมาเป็นตารางเวลาของคุณ"
+      ] : [
+        "Don't say yes just to keep the peace. That costs you later today.",
+        "Don't fill the quiet with extra plans. The quiet is doing work.",
+        "Don't reread the same worry. You already have enough information.",
+        "Don't wait for a perfect mood. Start the smallest honest piece.",
+        "Don't take someone else's hurry as your timetable."
+      ];
+      var actions = th ? [
+        "เขียนหนึ่งประโยค: สิ่งที่คุณรู้อยู่แล้ว และสิ่งที่คุณจะทำก่อนค่ำ",
+        "เดินสักสิบนาทีก่อนตอบข้อความที่ยาก",
+        "ทำงานชิ้นเดียวที่คุณวนอยู่รอบ ๆ มานาน ส่วนที่เหลือปล่อยไว้ก่อน",
+        "ดื่มน้ำ วางโทรศัพท์ยี่สิบนาที แล้วค่อยตัดสินใจ",
+        "บอกความจริงกับใครสักคน ไม่ใช่เวอร์ชันที่ดูเรียบร้อย"
+      ] : [
+        "Write one sentence: what you already know, and what you will do by evening.",
+        "Take a ten-minute walk before you answer the hard message.",
+        "Do the one task you have been circling. Leave the rest.",
+        "Drink water, put your phone down for twenty minutes, then decide.",
+        "Tell one person the true version, not the tidy one."
+      ];
+      var seed = (bday.getDate() || 1) + today.getDate() * 7 + today.getMonth();
+      return {
+        name: name,
+        weekday: weekday,
+        bdayLabel: bday.toLocaleDateString(th ? "th-TH" : undefined, { day: "numeric", month: "long" }),
+        hook: this.pick(hooks, seed),
+        working: this.pick(working, seed + 3),
+        watch: this.pick(watch, seed + 7),
+        action: this.pick(actions, seed + 11)
+      };
+    },
+    renderLockedTeaserHtml: function (data) {
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      return (
+        "<p class=\"reading-greeting\"><strong>" + esc(data.name) + "</strong> — " + esc(data.weekday) + "</p>" +
+        "<p class=\"deep-para\">" + esc(data.hook) + "</p>" +
+        "<h3 class=\"reading-section good\">Working for you</h3><p class=\"deep-para\">" + esc(data.working) + "</p>" +
+        "<h3 class=\"reading-section caution\">Watch</h3><p class=\"deep-para\">" + esc(data.watch) + "</p>" +
+        "<h3 class=\"reading-section good\">One thing to try</h3><p class=\"deep-para\">" + esc(data.action) + "</p>"
+      );
+    },
+    renderDeepReadingHtml: function (r) {
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function list(items) {
+        return "<ul>" + (items || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+      }
+      function p(text) {
+        return "<p class=\"deep-para\">" + esc(text) + "</p>";
+      }
+      var tier = r.tier || "full";
+      var tierLabel = tier === "extended" ? "Extended Daily Reading" : "Full Personal Reading";
+      var html = "<p class=\"reading-tier-badge\">" + esc(tierLabel) + "</p>" +
+        "<p class=\"reading-greeting\"><strong>" + esc(r.greeting) + "</strong></p>" +
+        p(r.opening);
+
+      if (tier === "extended") {
+        html +=
+          "<h3 class=\"reading-section good\">Your birth rhythm (today's lens)</h3>" + p(r.birth_rhythm) +
+          "<h3 class=\"reading-section good\">Working for you today</h3>" + list(r.working_for_you) +
+          "<h3 class=\"reading-section caution\">Watch out today</h3>" + list(r.watch_out) +
+          "<h3 class=\"reading-section good\">Guidance for your focus</h3>" + p(r.topic_guidance) +
+          "<h3 class=\"reading-section good\">Best timing today</h3>" + p(r.timing) +
+          "<h3 class=\"reading-section good\">Gentle actions for today</h3>" + list(r.gentle_actions);
+      } else {
+        html +=
+          "<h3 class=\"reading-section good\">Your birth rhythm</h3>" + p(r.birth_rhythm) +
+          "<h3 class=\"reading-section good\">Your life chapter</h3>" + p(r.life_chapter) +
+          "<h3 class=\"reading-section good\">Working for you today</h3>" + list(r.working_for_you) +
+          "<h3 class=\"reading-section caution\">Watch out today</h3>" + list(r.watch_out) +
+          "<h3 class=\"reading-section good\">Emotional weather today</h3>" + p(r.emotional_weather) +
+          "<h3 class=\"reading-section good\">Best timing</h3>" + p(r.timing) +
+          "<h3 class=\"reading-section good\">Guidance for your focus</h3>" + p(r.topic_guidance) +
+          "<h3 class=\"reading-section good\">Your deeper pattern</h3>" + p(r.deeper_pattern) +
+          "<h3 class=\"reading-section good\">Looking ahead</h3>" + p(r.looking_ahead) +
+          "<h3 class=\"reading-section good\">Your week ahead</h3>" + p(r.week_ahead) +
+          "<h3 class=\"reading-section good\">Gentle actions for today</h3>" + list(r.gentle_actions);
+      }
+
+      return html + p(r.closing) + "<p class=\"reading-bridge\">" + esc(r.app_invite) + "</p>";
+    }
+  };
+
+  // Real people (3 Dec 2026): the first touch, click, key or mouse wheel on the page sends one "human" event
+  // (counted once per browser on the server). Link-checking robots load and even "start" the form but never do this.
+  var humanSent = false;
+  function onHuman() {
+    if (humanSent) return;
+    humanSent = true;
+    ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function (t) { window.removeEventListener(t, onHuman, true); });
+    try { window.KeaGrowth.record("human"); } catch (e) {}
+  }
+  ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function (t) {
+    window.addEventListener(t, onHuman, { capture: true, passive: true });
+  });
+})();
+</script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var src = q.get("src") || "paid-th";
+  var previewKey = q.get("preview") || "";
+  var cfg = {};
+  KeaGrowth.record("visit", { src: src });
+  var appCta = document.getElementById("app-cta");
+  if (appCta) appCta.addEventListener("click", function () {
+    KeaGrowth.record("app_cta", { src: src });
+  });
+
+  function normalizeTier(raw) {
+    var t = String(raw || "").toLowerCase();
+    if (t === "full") return "full";
+    if (t === "extended" || t === "part" || t === "today") return "extended";
+    return "";
+  }
+
+  var lockedTier = normalizeTier(q.get("tier"));
+
+  /** Optional depth answers → { loveLanguage, personalityType } (only what was answered). */
+  function deeperExtras() {
+    var out = {};
+    var love = document.getElementById("love");
+    if (love && love.value) out.loveLanguage = love.value;
+    var typed = ((document.getElementById("ptype") || {}).value || "").trim().toUpperCase();
+    if (/^[EI][SN][TF][JP]$/.test(typed)) { out.personalityType = typed; return out; }
+    var letters = ["p_ei", "p_sn", "p_tf", "p_jp"].map(function (n) {
+      var c = document.querySelector('input[name="' + n + '"]:checked');
+      return c ? c.value : "";
+    });
+    if (letters.every(Boolean)) out.personalityType = letters.join("");
+    else if (letters.some(Boolean)) out.personalityPartial = letters.map(function (l) { return l || "x"; }).join("");
+    return out;
+  }
+
+  function selectedTier() {
+    if (lockedTier) return lockedTier;
+    var checked = document.querySelector('input[name="tier"]:checked');
+    return checked ? checked.value : "extended";
+  }
+
+  function loadLead() {
+    try {
+      return JSON.parse(sessionStorage.getItem("kea_funnel_lead") || localStorage.getItem("kea_funnel_lead") || "null");
+    } catch (e) { return null; }
+  }
+
+  function isRealSessionId(id) {
+    return /^cs_[A-Za-z0-9]+/.test(String(id || ""));
+  }
+
+  var lead = loadLead();
+  if (lead) {
+    if (lead.name) document.getElementById("name").value = lead.name;
+    if (lead.email) document.getElementById("email").value = lead.email;
+    if (lead.birthday) document.getElementById("bday").value = lead.birthday;
+  }
+  // Name and birthday came from the free reading: show them as one line, so email + Pay fit on the first phone screen.
+  if (lead && lead.name && lead.birthday) {
+    document.getElementById("known-name").textContent = lead.name;
+    var bd = new Date(lead.birthday + "T12:00:00");
+    document.getElementById("known-bday").textContent = isNaN(bd) ? lead.birthday
+      : bd.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
+    document.getElementById("known-line").hidden = false;
+    document.getElementById("known-fields").style.display = "none";
+    document.getElementById("known-edit").addEventListener("click", function (e) {
+      e.preventDefault();
+      document.getElementById("known-line").hidden = true;
+      document.getElementById("known-fields").style.display = "";
+    });
+  }
+
+  var arrivingSession = q.get("session_id") || q.get("checkout_session_id") || "";
+  if (!isRealSessionId(arrivingSession) && !previewKey && (!lead || !lead.birthday)) {
+    var back = "/reading-th?src=" + encodeURIComponent(src === "paid-th" ? "shop-th" : src);
+    if (lockedTier) back += "&tier=" + encodeURIComponent(lockedTier);
+    location.replace(back);
+    return;
+  }
+
+  if (lockedTier) {
+    document.querySelectorAll(".tier-card").forEach(function (card) {
+      var on = card.getAttribute("data-tier") === lockedTier;
+      card.classList.toggle("selected", on);
+      card.style.display = on ? "" : "none";
+      var radio = card.querySelector('input[type="radio"]');
+      if (radio) {
+        radio.checked = on;
+        radio.disabled = !on;
+      }
+    });
+    // The card below already names the letter.
+    var tierLabel = document.getElementById("tier-label");
+    if (tierLabel) tierLabel.style.display = "none";
+    var leadEl = document.getElementById("hero-lead");
+    if (leadEl) {
+      if (lockedTier === "full") leadEl.textContent = "จดหมายฉบับยาวที่เขียนถึงคุณ เรื่องปีนี้ของคุณ สัปดาห์ข้างหน้า และสามวันดีๆ ที่กำลังจะมาถึง";
+    }
+    var titleEl = document.getElementById("paid-title");
+    if (titleEl) {
+      titleEl.textContent = lockedTier === "full" ? "ปีนี้เป็นปีแบบไหนสำหรับฉัน" : "วันนี้ฉันควรลุยตอนไหน\nควรพักตอนไหน";
+    }
+  }
+
+  function priceLabel(tier) {
+    if (!cfg.prices) return tier === "full" ? "$29 USD" : "$6.99 USD";
+    return tier === "full" ? cfg.prices.fullLabel : cfg.prices.extendedLabel;
+  }
+
+  function updatePayButton() {
+    var btn = document.getElementById("pay-btn");
+    btn.textContent = "ชำระ " + priceLabel(selectedTier());
+  }
+
+  updatePayButton();
+
+  if (!lockedTier) {
+    document.querySelectorAll(".tier-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        document.querySelectorAll(".tier-card").forEach(function (c) { c.classList.remove("selected"); });
+        card.classList.add("selected");
+        var radio = card.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+        updatePayButton();
+      });
+    });
+  }
+
+  function showPaidWait(text, opts) {
+    opts = opts || {};
+    document.getElementById("paid-form").style.display = "none";
+    var wait = document.getElementById("paid-wait");
+    wait.hidden = false;
+    wait.style.display = "block";
+    document.getElementById("paid-wait-title").textContent = opts.title || "กำลังเขียนจดหมายของคุณ";
+    if (text) document.getElementById("paid-wait-text").textContent = text;
+    document.getElementById("paid-wait-note").textContent = opts.note || "";
+    document.getElementById("paid-wait-back").hidden = !opts.showBack;
+  }
+
+  function keepPayForm(message) {
+    document.getElementById("paid-form").style.display = "";
+    var wait = document.getElementById("paid-wait");
+    wait.hidden = true;
+    wait.style.display = "none";
+    if (message) document.getElementById("form-fault").textContent = message;
+  }
+
+  document.getElementById("paid-wait-back").addEventListener("click", function () {
+    keepPayForm("");
+  });
+
+  // After a real payment: offer the next step once (20 Nov 2026).
+  var offerShown = false;
+  function showNextOffer(tier) {
+    if (offerShown) return;
+    offerShown = true;
+    document.getElementById("next-full").hidden = tier === "full";
+    if (tier === "full") document.getElementById("next-course-line").firstChild.textContent = "ก้าวต่อไป ถ้าอยากหันมามองข้างใน: ";
+    document.getElementById("next-offer").hidden = false;
+    KeaGrowth.record("next_offer_shown", { src: tier === "full" ? "after-full-th" : "after-extended-th" });
+  }
+  document.getElementById("next-full-cta").addEventListener("click", function () {
+    KeaGrowth.record("next_offer_click", { src: "after-extended-th:full" });
+  });
+  document.getElementById("next-course-cta").addEventListener("click", function () {
+    KeaGrowth.record("next_offer_click", { src: "after-paid-th:course" });
+  });
+
+  function pollOrder(orderId) {
+    var tries = 0;
+    function tick() {
+      tries += 1;
+      fetch("https://app.kea.today/api/funnel/order/" + encodeURIComponent(orderId)).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.ok && j.order && (j.order.status === "paid" || j.order.status === "fulfilled") && previewKey === "") showNextOffer(j.order.tier);
+        if (j.ok && j.order && (j.order.status === "fulfilled" || j.order.emailSent)) {
+          showPaidWait("ส่งการอ่านพลังงานของคุณทางอีเมลแล้ว ตรวจกล่องจดหมายได้เลย (ไม่แสดงบนหน้านี้)");
+          return;
+        }
+        if (j.ok && j.order && j.order.status === "failed") {
+          keepPayForm(j.order.error || "Could not write or email the letter. Try Test after-pay again.");
+          return;
+        }
+        if (tries < 45) setTimeout(tick, 2000);
+        else keepPayForm("Still writing the letter. Wait a minute, then click Test after-pay again — do not pay.");
+      }).catch(function () {
+        if (tries < 45) setTimeout(tick, 2000);
+      });
+    }
+    tick();
+  }
+
+  function applyConfig(c) {
+    cfg = c || {};
+    if (c.prices) {
+      document.getElementById("price-extended").textContent = c.prices.extendedLabel + " · จดหมายทางอีเมล";
+      document.getElementById("price-full").textContent = c.prices.fullLabel + " · จดหมายฉบับยาว" +
+        (c.prices.fullWasLabel ? " · ลดครึ่งราคาถึง " + String(c.prices.saleUntil).replace("December", "ธันวาคม") + " (ปกติ " + c.prices.fullWasLabel + ")" : "");
+      document.getElementById("next-full-cta").textContent = "จดหมายส่วนตัวฉบับเต็ม " + c.prices.fullLabel;
+    }
+    updatePayButton();
+    if (!c.stripeEnabled) {
+      document.getElementById("pay-btn").disabled = true;
+      document.getElementById("form-fault").textContent = "ยังไม่เปิดรับชำระเงิน";
+    }
+    if (c.operatorPreview) {
+      var hint = document.getElementById("form-hint");
+      hint.textContent = "Operator test is on. Pay still opens real Stripe. Use Test after-pay to run confirm → email with no charge.";
+      var simBtn = document.createElement("button");
+      simBtn.type = "button";
+      simBtn.className = "btn-secondary";
+      simBtn.textContent = "Test after-pay (no charge)";
+      simBtn.style.marginLeft = "8px";
+      simBtn.addEventListener("click", runSimulatePay);
+      document.getElementById("pay-btn").parentNode.appendChild(simBtn);
+    }
+  }
+
+  function runSimulatePay() {
+    var fault = document.getElementById("form-fault");
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var birthday = document.getElementById("bday").value;
+    if (!name || !email || !birthday) {
+      fault.textContent = "Name, email, and birthday are required for the test letter.";
+      return;
+    }
+    fault.textContent = "Simulating payment — writing and emailing the letter…";
+    fetch("https://app.kea.today/api/funnel/simulate-pay", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        birthday: birthday,
+        topic: document.getElementById("topic").value,
+        extras: deeperExtras(),
+        tier: selectedTier(),
+        previewKey: previewKey,
+        src: "operator_simulate",
+        lang: "th"
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok || !j.order) {
+        keepPayForm(j.error || "Simulate pay failed.");
+        return;
+      }
+      try { sessionStorage.setItem("kea_funnel_order", j.order.id); } catch (err) {}
+      showPaidWait("No money was taken. Writing the letter and emailing it to the address you typed. Keep this tab open until it says the reading was emailed.", {
+        title: "Test running — no charge",
+        showBack: true,
+        note: "Test after-pay is on the form behind this screen. Use Back to the form if you need the button again."
+      });
+      pollOrder(j.order.id);
+    }).catch(function () {
+      keepPayForm("Could not reach the test endpoint. Keep this tab, wait 10 seconds, click Test after-pay again.");
+    });
+  }
+
+  var cfgUrl = "https://app.kea.today/api/funnel/config" + (previewKey ? ("?preview=" + encodeURIComponent(previewKey)) : "");
+  fetch(cfgUrl).then(function (r) { return r.json(); }).then(applyConfig).catch(function () { applyConfig({}); });
+
+  var sessionId = q.get("session_id") || q.get("checkout_session_id") || "";
+  var storedOrder = "";
+  try { storedOrder = sessionStorage.getItem("kea_funnel_order") || ""; } catch (e) {}
+  if (sessionId && !isRealSessionId(sessionId)) {
+    keepPayForm("That after-pay link is a Stripe template. Do not click it yourself. Fill the form and tap Pay — Stripe only fills the session after a real payment.");
+  } else if (isRealSessionId(sessionId)) {
+    document.getElementById("form-fault").textContent = "กำลังตรวจสอบกับ Stripe…";
+    fetch("https://app.kea.today/api/funnel/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId: sessionId })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.ok && j.order && (j.order.status === "paid" || j.order.status === "fulfilled")) {
+        showPaidWait("ยืนยันการชำระเงินแล้ว กำลังเขียนการอ่านพลังงานและส่งอีเมลให้คุณ");
+        pollOrder(j.order.id);
+        return;
+      }
+      keepPayForm(j.error || "Stripe ยังไม่ยืนยันการชำระเงินนี้ ถ้าคุณชำระแล้ว รอสักครู่แล้วรีเฟรชหน้า");
+    }).catch(function () {
+      keepPayForm("ยืนยันการชำระเงินกับ Stripe ไม่ได้ อยู่ที่ฟอร์มนี้ก่อน เว้นแต่คุณได้รับใบเสร็จจาก Stripe แล้ว");
+    });
+  } else if (q.get("paid") === "1" && storedOrder) {
+    fetch("https://app.kea.today/api/funnel/order/" + encodeURIComponent(storedOrder)).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.ok && j.order && (j.order.status === "paid" || j.order.status === "fulfilled")) {
+        showPaidWait("ยืนยันการชำระเงินแล้ว กำลังเขียนการอ่านพลังงานและส่งอีเมลให้คุณ");
+        pollOrder(storedOrder);
+        return;
+      }
+      keepPayForm("ยังไม่มีการชำระเงินที่ยืนยันสำหรับหน้านี้ กดชำระด้านล่าง");
+    }).catch(function () {
+      keepPayForm("ตรวจสอบสถานะการชำระเงินไม่ได้ กดชำระด้านล่าง");
+    });
+  }
+
+  // One checkout per press: a second click while Stripe opens made a second order.
+  var checkoutPending = false;
+  function setPending(on) {
+    checkoutPending = on;
+    document.getElementById("pay-btn").disabled = on;
+  }
+  // Back from Stripe can restore this page as it was; let the visitor press Pay again.
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) setPending(false); });
+
+  document.getElementById("paid-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (checkoutPending) return;
+    var fault = document.getElementById("form-fault");
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var birthday = document.getElementById("bday").value;
+    if (!name || !email || !birthday) {
+      fault.textContent = "กรุณาใส่ชื่อ อีเมล และวันเกิด";
+      return;
+    }
+    fault.textContent = "กำลังเปิดหน้าชำระเงินที่ปลอดภัย…";
+    setPending(true);
+    var body = {
+      name: name,
+      email: email,
+      birthday: birthday,
+      topic: document.getElementById("topic").value,
+      tier: selectedTier(),
+      extras: deeperExtras(),
+      src: src,
+      lang: "th"
+    };
+    try { sessionStorage.setItem("kea_funnel_lead", JSON.stringify({ name: name, email: email, birthday: birthday })); } catch (err) {}
+    fetch("https://app.kea.today/api/funnel/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok || !j.payUrl) {
+        fault.textContent = j.error || "เปิดหน้าชำระเงินไม่ได้";
+        setPending(false);
+        return;
+      }
+      try { sessionStorage.setItem("kea_funnel_order", j.orderId); } catch (err) {}
+      window.location.href = j.payUrl;
+    }).catch(function () {
+      fault.textContent = "เครือข่ายขัดข้อง ลองอีกครั้ง";
+      setPending(false);
+    });
+  });
+})();
+</script>
+</body>
+</html>
