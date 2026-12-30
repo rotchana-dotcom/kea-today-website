@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>การเดินทางแห่งการรู้ - Kea Today</title>
-<meta name="description" content="การเดินทางแห่งการรู้: คอร์สเพื่อพบสิ่งที่มีอยู่ในตัวคุณแล้ว เริ่มด้วยสามวันฟรี: ลมหายใจเริ่มต้น ใจที่วุ่นวาย การฟัง และผู้สังเกต">
+<meta name="description" content="ทำไมฉันรู้สึกหลงทาง ทั้งที่ทุกอย่างก็ดีอยู่ การเดินทางแห่งการรู้: คอร์สเพื่อพบสิ่งที่มีอยู่ในตัวคุณแล้ว เริ่มด้วยสามวันฟรี: ลมหายใจเริ่มต้น ใจที่วุ่นวาย การฟัง และผู้สังเกต">
 <link rel="stylesheet" href="styles.css">
 <link rel="alternate" hreflang="en" href="https://www.kea.today/journey-of-knowing.html">
 <link rel="alternate" hreflang="th" href="https://www.kea.today/journey-of-knowing-th.html">
@@ -15,6 +15,11 @@
   .jok-hero { text-align: center; padding: 72px 16px 40px; }
   .jok-hero h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: .02em; margin: 0 0 12px; }
   .jok-hero .jok-sub { color: var(--jk-soft); font-size: 1.15rem; line-height: 1.7; margin: 0 auto; max-width: 560px; }
+  .jok-hero .jok-name { color: var(--jk-moon); font-size: 1rem; margin: 0 0 14px; }
+  .jok-hero .jok-want { color: inherit; font-size: 1.15rem; line-height: 1.7; margin: 0 auto; max-width: 560px; }
+  .jok-hero .btn-primary { display: inline-block; margin: 22px 0 26px; }
+  .jok-hero h1 { text-wrap: balance; }
+  #jk-breath, .jok-steps { scroll-margin-top: 90px; } @media (max-width: 768px) { nav, header { position: static !important; } #jk-breath, .jok-steps { scroll-margin-top: 14px; } }
   .jok-moonline { color: var(--jk-moon); font-size: .95rem; margin-top: 22px; opacity: .85; }
   .jok h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; font-size: 1.7rem; margin: 0 0 14px; }
   .jok h3 { font-weight: normal; color: var(--jk-accent); font-size: 1.1rem; letter-spacing: .04em; margin: 30px 0 10px; }
@@ -84,7 +89,10 @@
 <main class="jok">
 
 <section class="jok-hero">
-  <h1>การเดินทางแห่งการรู้</h1>
+  <p class="jok-name">การเดินทางแห่งการรู้</p>
+  <h1>ทำไมฉันรู้สึกหลงทาง ทั้งที่ทุกอย่างก็ดีอยู่</h1>
+  <p class="jok-want">สามวันเงียบๆ ฟรี ให้กลับมาฟังตัวเอง<br>วันละไม่กี่นาที ไม่ต้องสมัคร</p>
+  <a href="#jk-breath" class="btn-primary">เริ่มวันนี้ ฟรี</a>
   <p class="jok-sub">ไม่ใช่คำสอน ไม่ใช่ความเชื่อ<br>เป็นพื้นที่เงียบ ๆ ให้พบสิ่งที่มีอยู่ในตัวคุณแล้ว</p>
   <p class="jok-moonline" id="jk-moonline"></p>
 </section>
@@ -518,6 +526,11 @@
   drawRemind();
   var saved = get("tab");
   show(saved && ORDER.indexOf(saved) >= 0 ? saved : "start");
+  // The top button: a new visitor goes to the breath, a returning one to the day they are on.
+  document.querySelector(".jok-hero .btn-primary").addEventListener("click", function (e) {
+    var cur = get("tab") || "start";
+    if (cur !== "start") { e.preventDefault(); document.querySelector(".jok-steps").scrollIntoView({ behavior: "smooth" }); }
+  });
 
   // ---- Reflections: saved on this device as the student types
   document.querySelectorAll("[data-reflect]").forEach(function (ta) {
