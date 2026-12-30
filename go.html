@@ -274,7 +274,7 @@ a { color: #00ff9c; }
 
   if (kind === "ios") {
     // Energy Today is Android only: an iPhone gets the free reading instead of a dead end.
-    target = "https://app.kea.today/funnel/" + (thai ? "reading-th.html" : "reading.html") + "?src=" + encodeURIComponent(src) +
+    target = "https://www.kea.today" + (thai ? "/reading-th" : "/reading") + "?src=" + encodeURIComponent(src) +
       (campaign ? "&c=" + encodeURIComponent(campaign) : "") + "&from=app";
     document.getElementById("headline").textContent = thai ? "Energy Today มีบน Android" : "Energy Today is on Android";
     document.getElementById("status").textContent = thai
