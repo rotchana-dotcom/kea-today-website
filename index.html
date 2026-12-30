@@ -16,6 +16,7 @@
 .kea-guide-box~.hero-logo{display:block;margin-left:auto;margin-right:auto}
 /* kea-side: computers get the kea and its buttons next to each other */
 @media (hover:hover) and (pointer:fine) and (min-width:900px){.kea-hello.mouse{display:inline-block;vertical-align:middle;margin:0 24px 18px 0}.kea-hello.mouse+.kea-guide-box:not([hidden]){display:inline-block;vertical-align:middle;width:380px;margin:0 0 18px}}
+.kea-guide-box p.want{font-size:1.5rem;color:#00ff9c;margin:4px 0 14px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -42,7 +43,7 @@
 <section class="hero">
   <div class="hero-content">
     <div class="kea-hello" id="kea-hello"><video src="video/kea-welcome-en.mp4" poster="images/kea-welcome-en.jpg" preload="none" playsinline aria-label="The kea says welcome"></video><button type="button">▶ Say hello</button></div>
-    <nav class="kea-guide-box" id="kea-guide-box" aria-label="Where would you like to go?" data-lang="en" hidden><p>Where would you like to go?</p><div><a data-k="laugh" href="kea-humour.html"><img src="logos/small-kea.jpg" alt="" width="34" height="34"><b>Make me laugh</b></a><a data-k="energy" href="https://app.kea.today/funnel/reading.html?src=kea-guide"><img src="logos/small-echoes.jpg" alt="" width="34" height="34"><b>My energy today</b></a><a data-k="quiet" href="journey-of-knowing.html?src=kea-guide#jk-breath"><img src="logos/small-mind.jpg" alt="" width="34" height="34"><b>A quiet minute</b></a><a data-k="mixups" href="kiwi-thai.html"><img src="logos/small-kiwi.jpg" alt="" width="34" height="34"><b>Funny Thai mix-ups</b></a><a data-k="words" href="words.html?src=kea-guide"><img src="logos/small-spoken.jpg" alt="" width="34" height="34"><b>Word stories</b></a><a data-k="shop" href="shop.html"><span aria-hidden="true">🛍️</span><b>The shop</b></a></div></nav>
+    <nav class="kea-guide-box" id="kea-guide-box" aria-label="Where would you like to go?" data-lang="en"><p class="want">What would you like today?</p><div><a data-k="laugh" href="kea-humour.html"><img src="logos/small-kea.jpg" alt="" width="34" height="34"><b>Make me laugh</b></a><a data-k="energy" href="https://app.kea.today/funnel/reading.html?src=kea-guide"><img src="logos/small-echoes.jpg" alt="" width="34" height="34"><b>My energy today</b></a><a data-k="quiet" href="journey-of-knowing.html?src=kea-guide#jk-breath"><img src="logos/small-mind.jpg" alt="" width="34" height="34"><b>A quiet minute</b></a><a data-k="mixups" href="kiwi-thai.html"><img src="logos/small-kiwi.jpg" alt="" width="34" height="34"><b>Funny Thai mix-ups</b></a><a data-k="words" href="words.html?src=kea-guide"><img src="logos/small-spoken.jpg" alt="" width="34" height="34"><b>Word stories</b></a><a data-k="shop" href="shop.html"><span aria-hidden="true">🛍️</span><b>The shop</b></a></div></nav>
     <script>/* same as kea-guide.js, inside the page so the button works at once */
 // The logo kea on the home pages. Computer: point at a button and the kea says what is there.
 // Phone: tap the kea; after the welcome it goes through the buttons one by one. A tap on a button always goes straight there.
@@ -85,7 +86,8 @@
     <!-- 3 Dec 2026, owner's tagline: "Kea Today: laugh, learn, know your energy." -->
     <p class="hero-tagline" style="color:#00ff9c; font-weight:bold; letter-spacing:0.02em; margin:0 0 14px; font-size:clamp(0.82rem, 3.6vw, 1.05rem);">Kea Today · laugh, learn, know your energy.</p>
     <img src="logos/energy-today-icon-512.png" alt="Energy Today" class="hero-logo" style="border-radius: 28px;">
-    <h1>Energy Today</h1>
+    <p style="margin:0 0 6px;font-weight:bold;color:#fff">The Energy Today app</p>
+    <h1 style="text-wrap:balance">Is today a good day to start, or should I wait?</h1>
     <p class="hero-pillars">Your daily energy score, free</p>
     <h2>One number each morning from your birthday, the moon and how you feel, with simple lines on when to push, when to plan and when to rest.</h2>
     <div class="hero-cta">
@@ -192,12 +194,12 @@
           <img src="logos/kea-humour.png" alt="Kea.humour" class="feature-logo">
         </a>
         <h3>Kea.humour</h3>
-        <p>See the funny side. Attention — not a shop.</p>
+        <p>Need a laugh? The kea has one. Send it to a friend.</p>
         <div class="social-btn-row">
           <a href="https://www.youtube.com/channel/UCxJfRAeLaSod-F0MJZhwitQ" class="btn-social" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.facebook.com/profile.php?id=883883358138931" class="btn-social" target="_blank" rel="noopener">Facebook</a>
         </div>
-        <a href="kea-humour.html" class="btn-primary">Explore Humour</a>
+        <a href="kea-humour.html" class="btn-primary">Make me laugh</a>
       </div>
 
       <div class="feature-card">
@@ -205,12 +207,12 @@
           <img src="logos/kiwi-in-thai.png" alt="Kiwi in Thai" class="feature-logo">
         </a>
         <h3>Kiwi in Thai</h3>
-        <p>Life between New Zealand and Thailand.</p>
+        <p>Laugh at my Thai. Learn some of your own.</p>
         <div class="social-btn-row">
           <a href="https://www.youtube.com/channel/UCcG9E-mVA0BphSzzHvHbFJA" class="btn-social" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.facebook.com/profile.php?id=101582838945098" class="btn-social" target="_blank" rel="noopener">Facebook</a>
         </div>
-        <a href="kiwi-thai.html" class="btn-primary">Explore Kiwi in Thai</a>
+        <a href="kiwi-thai.html" class="btn-primary">Hear the mix-ups</a>
       </div>
 
       <div class="feature-card feature-card-highlight">
@@ -218,12 +220,12 @@
           <img src="logos/echos-and-wisdom.png" alt="Echoes and Wisdom" class="feature-logo">
         </a>
         <h3>Echoes &amp; Wisdom</h3>
-        <p>Energy, timing, and the deeper questions.</p>
+        <p>Is today a good day for me? See today’s energy and pick your moment.</p>
         <div class="social-btn-row">
           <a href="https://www.youtube.com/channel/UCnyl7BVETg7q6AmXMXyLzVg" class="btn-social" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.facebook.com/profile.php?id=109822684772325" class="btn-social" target="_blank" rel="noopener">Facebook</a>
         </div>
-        <a href="echos-wisdom.html" class="btn-primary">Explore Wisdom</a>
+        <a href="echos-wisdom.html" class="btn-primary">See today’s timing</a>
       </div>
 
       <div class="feature-card">
@@ -231,7 +233,7 @@
           <img src="logos/mindfulness-quotes.png" alt="Mindfulness.quotes" class="feature-logo">
         </a>
         <h3>Mindfulness.quotes</h3>
-        <p>Slow down and look differently.</p>
+        <p>Why do I do that? The odd things ordinary minds do.</p>
         <div class="social-btn-row">
           <a href="https://www.youtube.com/@MindfullnessQuote" class="btn-social" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.facebook.com/profile.php?id=101205638385529" class="btn-social" target="_blank" rel="noopener">Facebook</a>
@@ -249,7 +251,7 @@
           <a href="https://www.youtube.com/@SpokenAndSoItIs" class="btn-social" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.facebook.com/profile.php?id=1471201872737756" class="btn-social" target="_blank" rel="noopener">Facebook</a>
         </div>
-        <a href="spoken.html" class="btn-primary">Explore Words</a>
+        <a href="spoken.html" class="btn-primary">Tell me a story</a>
       </div>
     </div>
   </div>

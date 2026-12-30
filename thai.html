@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Energy Today: คะแนนพลังงานประจำวันของคุณ ฟรี | Kea Today</title>
-<meta name="description" content="Kea Today รวมเรื่องพลังงาน ความคิดสร้างสรรค์ คลิปตลก เรื่องของใจเรา และเรื่องเล่า พร้อมแอป Energy Today">
+<meta name="description" content="วันนี้คุณอยากได้อะไร หัวเราะ รู้เรื่องใหม่ๆ หรือเข้าใจพลังงานของตัวเอง ห้าช่องจาก Kea Today พร้อมแอป Energy Today ฟรี">
 <link rel="stylesheet" href="styles.css">
 <style>
 .kea-hello{position:relative;display:block;width:150px;margin:0 auto 14px;transition:width .25s}.kea-hello video{display:block;width:100%;aspect-ratio:1;border-radius:18px;background:#2f8fa8}.kea-hello.on{width:min(340px,86vw)}
@@ -15,6 +15,7 @@
 .kea-guide-box~.hero-logo{display:block;margin-left:auto;margin-right:auto}
 /* kea-side: computers get the kea and its buttons next to each other */
 @media (hover:hover) and (pointer:fine) and (min-width:900px){.kea-hello.mouse{display:inline-block;vertical-align:middle;margin:0 24px 18px 0}.kea-hello.mouse+.kea-guide-box:not([hidden]){display:inline-block;vertical-align:middle;width:380px;margin:0 0 18px}}
+.kea-guide-box p.want{font-size:1.5rem;color:#00ff9c;margin:4px 0 14px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -47,7 +48,7 @@
 <section class="hero">
   <div class="hero-content">
     <div class="kea-hello" id="kea-hello"><video src="video/kea-welcome-th.mp4" poster="images/kea-welcome-th.jpg" preload="none" playsinline aria-label="นกแก้วกล่าวต้อนรับ"></video><button type="button">▶ ทักทายนกแก้ว</button></div>
-    <nav class="kea-guide-box" id="kea-guide-box" aria-label="อยากไปไหนดี" data-lang="th" hidden><p>อยากไปไหนดี</p><div><a data-k="laugh" href="kea-humour-th.html"><img src="logos/small-kea.jpg" alt="" width="34" height="34"><b>อยากหัวเราะ</b></a><a data-k="energy" href="https://app.kea.today/funnel/reading-th.html?src=kea-guide"><img src="logos/small-echoes.jpg" alt="" width="34" height="34"><b>พลังงานของฉันวันนี้</b></a><a data-k="quiet" href="journey-of-knowing-th.html?src=kea-guide#jk-breath"><img src="logos/small-mind.jpg" alt="" width="34" height="34"><b>พักเงียบๆ สักนาที</b></a><a data-k="mixups" href="kiwi-thai-th.html"><img src="logos/small-kiwi.jpg" alt="" width="34" height="34"><b>ฝรั่งพูดไทยผิดๆ ถูกๆ</b></a><a data-k="words" href="words.html?src=kea-guide"><img src="logos/small-spoken.jpg" alt="" width="34" height="34"><b>เรื่องราวของคำ (อังกฤษ)</b></a><a data-k="shop" href="shop-th.html"><span aria-hidden="true">🛍️</span><b>ร้านค้า</b></a></div></nav>
+    <nav class="kea-guide-box" id="kea-guide-box" aria-label="อยากไปไหนดี" data-lang="th"><p class="want">วันนี้คุณอยากได้อะไร</p><div><a data-k="laugh" href="kea-humour-th.html"><img src="logos/small-kea.jpg" alt="" width="34" height="34"><b>อยากหัวเราะ</b></a><a data-k="energy" href="https://app.kea.today/funnel/reading-th.html?src=kea-guide"><img src="logos/small-echoes.jpg" alt="" width="34" height="34"><b>พลังงานของฉันวันนี้</b></a><a data-k="quiet" href="journey-of-knowing-th.html?src=kea-guide#jk-breath"><img src="logos/small-mind.jpg" alt="" width="34" height="34"><b>พักเงียบๆ สักนาที</b></a><a data-k="mixups" href="kiwi-thai-th.html"><img src="logos/small-kiwi.jpg" alt="" width="34" height="34"><b>ฝรั่งพูดไทยผิดๆ ถูกๆ</b></a><a data-k="words" href="words.html?src=kea-guide"><img src="logos/small-spoken.jpg" alt="" width="34" height="34"><b>เรื่องราวของคำ (อังกฤษ)</b></a><a data-k="shop" href="shop-th.html"><span aria-hidden="true">🛍️</span><b>ร้านค้า</b></a></div></nav>
     <script>/* same as kea-guide.js, inside the page so the button works at once */
 // The logo kea on the home pages. Computer: point at a button and the kea says what is there.
 // Phone: tap the kea; after the welcome it goes through the buttons one by one. A tap on a button always goes straight there.
@@ -88,7 +89,8 @@
   window.addEventListener("pagehide", function () { if (now) rest(); });
 })();</script>
     <img src="logos/energy-today-icon-512.png" alt="Energy Today" class="hero-logo" style="border-radius: 28px;">
-    <h1>Energy Today</h1>
+    <p style="margin:0 0 6px;font-weight:bold;color:#fff">แอป Energy Today</p>
+    <h1 style="text-wrap:balance"><span style="display:inline-block">วันนี้เหมาะจะเริ่มเรื่องใหม่</span> <span style="display:inline-block">หรือควรรอก่อน</span></h1>
     <p class="hero-pillars">คะแนนพลังงานประจำวันของคุณ ฟรี</p>
     <h2>ตัวเลขเดียวทุกเช้า จากวันเกิดของคุณ ดวงจันทร์ และความรู้สึกของคุณวันนี้ พร้อมคำแนะนำง่าย ๆ ว่าเมื่อไหร่ควรลุย เมื่อไหร่ควรวางแผน และเมื่อไหร่ควรพัก</h2>
     <div class="hero-cta">
@@ -124,7 +126,7 @@
       <a href="energy-today-app-th.html" class="btn-secondary" style="margin-left: 12px;">ดูรายละเอียด</a>
     </div>
 
-    <h2 class="section-title">ช่องทางของเรา</h2>
+    <h2 class="section-title">ห้าช่องของเรา</h2>
 
     <div class="features-grid">
 
@@ -133,7 +135,7 @@
           <img src="logos/kea-humour.png" alt="Kea.humour" class="feature-logo">
         </a>
         <h3>Kea.humour</h3>
-        <p>คลิปตลกสั้น ๆ ทุกวันจากโลกของนก Kea ให้วันของคุณสดใสขึ้น</p>
+        <p>อยากขำใช่ไหม เคียจัดให้ คลิปสั้นๆ ไว้ส่งให้เพื่อนขำด้วยกัน</p>
         <div class="social-btn-row">
           <a href="https://www.youtube.com/channel/UCxJfRAeLaSod-F0MJZhwitQ" class="btn-social" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.facebook.com/profile.php?id=883883358138931" class="btn-social" target="_blank" rel="noopener">Facebook</a>
@@ -146,12 +148,12 @@
           <img src="logos/echos-and-wisdom.png" alt="Echoes and Wisdom" class="feature-logo">
         </a>
         <h3>Echoes &amp; Wisdom</h3>
-        <p>ข้อคิดเรื่องพลังงาน จังหวะเวลา และการใช้ชีวิตอย่างรู้ตัว และเรื่องเล่าจากแอป Energy Today</p>
+        <p>วันนี้เป็นวันดีของฉันไหม ดูพลังงานของวันนี้ แล้วเลือกจังหวะที่เหมาะ</p>
         <div class="social-btn-row">
           <a href="https://www.youtube.com/channel/UCnyl7BVETg7q6AmXMXyLzVg" class="btn-social" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.facebook.com/profile.php?id=109822684772325" class="btn-social" target="_blank" rel="noopener">Facebook</a>
         </div>
-        <a href="echos-wisdom-th.html" class="btn-primary">ดูข้อคิด</a>
+        <a href="echos-wisdom-th.html" class="btn-primary">ดูจังหวะของวันนี้</a>
       </div>
 
       <div class="feature-card">
@@ -159,7 +161,7 @@
           <img src="logos/kiwi-in-thai.png" alt="Kiwi in Thai" class="feature-logo">
         </a>
         <h3>Kiwi in Thai</h3>
-        <p>ชีวิตในไทยผ่านสายตาคนนิวซีแลนด์—วัฒนธรรม อาหาร การเดินทาง และเรื่องราวในชีวิตประจำวัน</p>
+        <p>ขำฝรั่งพูดไทยผิดๆ แถมได้ภาษาอังกฤษง่ายๆ</p>
         <div class="social-btn-row">
           <a href="https://www.youtube.com/channel/UCcG9E-mVA0BphSzzHvHbFJA" class="btn-social" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.facebook.com/profile.php?id=101582838945098" class="btn-social" target="_blank" rel="noopener">Facebook</a>
@@ -180,6 +182,19 @@
         <a href="mindfulness-quotes-th.html" class="btn-primary">เข้าใจตัวเอง</a>
       </div>
 
+      <div class="feature-card">
+        <a href="spoken-th.html" class="feature-logo-link">
+          <img src="logos/spoken.jpg" alt="Spoken And So It Is" class="feature-logo">
+        </a>
+        <h3>Spoken And So It Is</h3>
+        <p>คำธรรมดา ที่รู้แล้วต้องเล่าให้เพื่อนฟัง วันละหนึ่งคำภาษาอังกฤษ</p>
+        <div class="social-btn-row">
+          <a href="https://www.youtube.com/@SpokenAndSoItIs" class="btn-social" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.facebook.com/profile.php?id=1471201872737756" class="btn-social" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <a href="spoken-th.html" class="btn-primary">ดูเรื่องของคำ</a>
+      </div>
+
     </div>
   </div>
 </section>
@@ -191,14 +206,12 @@
     <div class="about-content">
       <div class="about-text">
         <p>
-          Kea Today ไม่ใช่แค่เว็บไซต์—แต่เป็นการเดินทางสู่การใช้ชีวิตอย่างรู้ตัว
-          ได้แสดงความคิดสร้างสรรค์ และมีความสุขในแต่ละวัน
-          ได้รับแรงบันดาลใจจากนก Kea ที่ฉลาดและช่างสงสัยของนิวซีแลนด์
+          Kea Today เป็นบริษัทเล็กๆ จากนิวซีแลนด์ เราทำห้าช่อง
+          ให้คุณได้หัวเราะ ได้รู้เรื่องใหม่ๆ และเข้าใจพลังงานของตัวเอง
+          ชื่อของเรามาจากเคีย นกแก้วภูเขาที่ฉลาดและช่างสงสัย
         </p>
         <p>
-          ไม่ว่าคุณจะมองหาเสียงหัวเราะ แรงบันดาลใจ
-          หรือเครื่องมือที่ช่วยให้เข้าใจพลังงานของตัวเอง
-          Kea Today คือเพื่อนร่วมทางของคุณ
+          มีของฟรีให้ลองก่อน ถ้าชอบ ค่อยดูของเล็กๆ ใน<a href="shop-th.html" style="color:#00ff9c">ร้านของเรา</a>
         </p>
       </div>
       <div class="about-image">
