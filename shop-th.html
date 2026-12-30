@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ร้านค้า — Kea Today</title>
-<meta name="description" content="ปลดล็อกการอ่านพลังงานของวันนี้ หรือจดหมายส่วนตัวฉบับเต็ม ชำระเงินผ่าน Stripe แล้วเราส่งให้ทางอีเมล">
+<meta name="description" content="วันนี้คุณอยากได้อะไร การอ่านพลังงาน วอลเปเปอร์นำโชค หนังสือ คอร์ส และแอป จากห้าช่องของ Kea Today มีของฟรีให้เริ่มก่อน">
 <link rel="stylesheet" href="styles.css">
+<style>.want-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;max-width:640px}.want-row a{margin:0}.shop-group{scroll-margin-top:90px}@media(max-width:899px){.shop-group{scroll-margin-top:16px}}</style>
 <style>
 .shop-group{max-width:900px;margin:0 auto 44px}.shop-head{display:flex;align-items:center;gap:14px;margin:0 0 16px}.shop-head img{width:52px;height:52px;border-radius:50%;object-fit:cover}.shop-head h2{margin:0;font-size:1.3rem;color:#fff;text-align:left}.shop-head p{margin:2px 0 0;color:#b8bcc4}
 .shop-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.shop-items .journey-step{display:flex;flex-direction:column;align-items:flex-start}.shop-items .journey-step>p:last-of-type{flex:1}.shop-items .pic{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}.shop-items .pic.tall{object-position:50% 68%}.shop-items .pic.icon{width:64px;height:64px}.shop-items .soon .shop-price{color:#ffd23f}
@@ -31,16 +32,17 @@
   </div>
 </nav>
 
-<section class="hero story-hero">
+<section class="hero story-hero" style="min-height:0;padding:44px 0 36px">
   <div class="hero-content">
-    <h1>ร้านค้า</h1>
-    <h2>มีบางอย่างสำหรับทุกช่อง เริ่มจากของฟรีได้เลย</h2>
+    <h1>วันนี้คุณอยากได้อะไร</h1>
+    <h2>เลือกสิ่งที่ตรงใจ มีของฟรีให้เริ่มก่อน</h2>
+    <div class="want-row"><a href="#echoes" class="btn-secondary">อยากรู้ว่าวันนี้ดีไหม</a><a href="#mind" class="btn-secondary">อยากเข้าใจตัวเอง</a><a href="#kea" class="btn-secondary">อยากขำ</a><a href="#spoken" class="btn-secondary">อยากได้เรื่องไปเล่าต่อ</a></div>
   </div>
 </section>
 
 <section class="journey">
   <div class="container">
-    <div class="shop-group">
+    <div class="shop-group" id="echoes">
       <div class="shop-head"><img src="logos/mid-echoes.jpg" alt=""><div><h2>Echoes &amp; Wisdom</h2><p>พลังงานและจังหวะของคุณ</p></div></div>
       <div class="shop-items">
         <div class="journey-step">
@@ -63,7 +65,7 @@
         </div>
       </div>
     </div>
-    <div class="shop-group">
+    <div class="shop-group" id="mind">
       <div class="shop-head"><img src="logos/mid-mind.jpg" alt=""><div><h2>Mindfulness Quotes</h2><p>ทำไมฉันถึงทำแบบนั้น</p></div></div>
       <div class="shop-items">
         <div class="journey-step">
@@ -92,7 +94,7 @@
         </div>
       </div>
     </div>
-    <div class="shop-group">
+    <div class="shop-group" id="kea">
       <div class="shop-head"><img src="logos/mid-kea.jpg" alt=""><div><h2>Kea Humour</h2><p>นกเคียจอมกวน อยู่ในมือถือคุณ</p></div></div>
       <div class="shop-items">
         <div class="journey-step soon"><img class="pic" src="images/kea-stickers.jpg" alt="" loading="lazy">
@@ -109,7 +111,7 @@
         </div>
       </div>
     </div>
-    <div class="shop-group">
+    <div class="shop-group" id="kiwi">
       <div class="shop-head"><img src="logos/mid-kiwi.jpg" alt=""><div><h2>Kiwi in Thai</h2><p>ฝรั่งพูดไทยผิดๆ ถูกๆ</p></div></div>
       <div class="shop-items">
         <div class="journey-step"><img class="pic tall" src="images/kea-wallpaper-lucky.jpg" alt="" loading="lazy">
@@ -126,7 +128,7 @@
         </div>
       </div>
     </div>
-    <div class="shop-group">
+    <div class="shop-group" id="spoken">
       <div class="shop-head"><img src="logos/mid-spoken.jpg" alt=""><div><h2>Spoken And So It Is</h2><p>เรื่องราวเบื้องหลังคำ</p></div></div>
       <div class="shop-items">
         <div class="journey-step">

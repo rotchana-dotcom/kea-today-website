@@ -39,8 +39,8 @@
     },
     {
       id: "mind", name: "Mindfulness Quotes",
-      en: "Short drama and stories for calm and reflection",
-      th: "ละครสั้นและเรื่องเล่า เพื่อความสงบและการทบทวนตัวเอง",
+      en: "Why do I do that? Short films about ordinary minds",
+      th: "ทำไมฉันถึงเป็นแบบนี้ เรื่องที่ใจคนเราชอบทำ",
       page: "https://www.kea.today/mindfulness-quotes.html",
       youtube: "https://www.youtube.com/@MindfullnessQuote",
       facebook: "https://www.facebook.com/profile.php?id=101205638385529",
@@ -49,8 +49,8 @@
     },
     {
       id: "spoken", name: "Spoken And So It Is",
-      en: "Where words become reality: one word a day",
-      th: "ที่ที่คำพูดกลายเป็นความจริง วันละหนึ่งคำ",
+      en: "Everyday words with a story worth telling",
+      th: "วันละหนึ่งคำ ที่รู้แล้วต้องเล่าให้เพื่อนฟัง",
       page: "https://www.kea.today/spoken.html",
       youtube: "https://www.youtube.com/@SpokenAndSoItIs",
       facebook: "https://www.facebook.com/profile.php?id=1471201872737756",

@@ -6,6 +6,7 @@
 <title>Shop — Kea Today</title>
 <meta name="description" content="Readings, a course, an app and kea fun from the five Kea Today channels. Start free.">
 <link rel="stylesheet" href="styles.css">
+<style>.want-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;max-width:640px}.want-row a{margin:0}.shop-group{scroll-margin-top:90px}@media(max-width:899px){.shop-group{scroll-margin-top:16px}}</style>
 <style>
 .shop-group{max-width:900px;margin:0 auto 44px}.shop-head{display:flex;align-items:center;gap:14px;margin:0 0 16px}.shop-head img{width:52px;height:52px;border-radius:50%;object-fit:cover}.shop-head h2{margin:0;font-size:1.3rem;color:#fff;text-align:left}.shop-head p{margin:2px 0 0;color:#b8bcc4}
 .shop-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.shop-items .journey-step{display:flex;flex-direction:column;align-items:flex-start}.shop-items .journey-step>p:last-of-type{flex:1}.shop-items .pic{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}.shop-items .pic.tall{object-position:50% 68%}.shop-items .pic.icon{width:64px;height:64px}.shop-items .soon .shop-price{color:#ffd23f}
@@ -31,16 +32,17 @@
   </div>
 </nav>
 
-<section class="hero story-hero">
+<section class="hero story-hero" style="min-height:0;padding:44px 0 36px">
   <div class="hero-content">
-    <h1>Shop</h1>
-    <h2>Something for every channel. Start free.</h2>
+    <h1>What would you like today?</h1>
+    <h2>Pick what you need. There’s something free to start with.</h2>
+    <div class="want-row"><a href="#echoes" class="btn-secondary">Is today a good day?</a><a href="#mind" class="btn-secondary">Understand myself</a><a href="#kea" class="btn-secondary">A good laugh</a><a href="#spoken" class="btn-secondary">A story to tell</a></div>
   </div>
 </section>
 
 <section class="journey">
   <div class="container">
-    <div class="shop-group">
+    <div class="shop-group" id="echoes">
       <div class="shop-head"><img src="logos/mid-echoes.jpg" alt=""><div><h2>Echoes &amp; Wisdom</h2><p>Your energy and timing</p></div></div>
       <div class="shop-items">
         <div class="journey-step">
@@ -69,7 +71,7 @@
         </div>
       </div>
     </div>
-    <div class="shop-group">
+    <div class="shop-group" id="mind">
       <div class="shop-head"><img src="logos/mid-mind.jpg" alt=""><div><h2>Mindfulness Quotes</h2><p>Why do I do that?</p></div></div>
       <div class="shop-items">
         <div class="journey-step">
@@ -98,7 +100,7 @@
         </div>
       </div>
     </div>
-    <div class="shop-group">
+    <div class="shop-group" id="kea">
       <div class="shop-head"><img src="logos/mid-kea.jpg" alt=""><div><h2>Kea Humour</h2><p>The cheeky kea, on your phone</p></div></div>
       <div class="shop-items">
         <div class="journey-step soon"><img class="pic" src="images/kea-stickers.jpg" alt="" loading="lazy">
@@ -115,7 +117,7 @@
         </div>
       </div>
     </div>
-    <div class="shop-group">
+    <div class="shop-group" id="kiwi">
       <div class="shop-head"><img src="logos/mid-kiwi.jpg" alt=""><div><h2>Kiwi in Thai</h2><p>Getting Thai wrong, kindly</p></div></div>
       <div class="shop-items">
         <div class="journey-step"><img class="pic tall" src="images/kea-wallpaper-lucky.jpg" alt="" loading="lazy">
@@ -132,7 +134,7 @@
         </div>
       </div>
     </div>
-    <div class="shop-group">
+    <div class="shop-group" id="spoken">
       <div class="shop-head"><img src="logos/mid-spoken.jpg" alt=""><div><h2>Spoken And So It Is</h2><p>The story behind a word</p></div></div>
       <div class="shop-items">
         <div class="journey-step">
