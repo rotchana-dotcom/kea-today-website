@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Today</title>
+<meta name="robots" content="noindex">
+<style>
+html, body { margin: 0; background: #0c0e12; color: #fff; font-family: system-ui, sans-serif; }
+a { color: #00ff9c; }
+.btn-primary {
+  display: inline-block;
+  background: #00ff9c;
+  color: #0c0e12;
+  text-decoration: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.funnel-nav { padding: 16px 20px; border-bottom: 1px solid rgba(0,255,156,0.15); }
+.funnel-nav a { margin-right: 16px; }
+.growth-wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+.growth-kicker { color: #00ff9c; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 24px 0 32px; }
+.stat-box { background: #1e2026; border: 1px solid rgba(0, 255, 156, 0.2); border-radius: 14px; padding: 18px 16px; }
+.stat-box h3 { color: #b8bcc4; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; }
+.stat-box .num { font-size: 1.7rem; color: #ffffff; }
+.stat-box.money { border-color: rgba(0, 255, 156, 0.5); }
+.panel { background: #1e2026; border-radius: 16px; padding: 24px; margin-bottom: 18px; border-left: 4px solid #00ff9c; }
+.panel.warn { border-left-color: #ffb020; }
+.fault { font-family: ui-monospace, Consolas, monospace; color: #00ff9c; font-size: 0.85rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 8px; }
+.why-list { color: #b8bcc4; padding-left: 18px; line-height: 1.7; }
+.caption-box, .reply-script {
+  background: #0c0e12; border: 1px solid rgba(0, 255, 156, 0.25); border-radius: 10px;
+  padding: 14px 16px; color: #fff; white-space: pre-wrap; word-break: break-word; margin: 12px 0;
+}
+.reply-area {
+  width: 100%; min-height: 120px; padding: 12px 14px; border-radius: 8px;
+  border: 1px solid rgba(0, 255, 156, 0.3); background: #0c0e12; color: #fff; margin-bottom: 12px;
+}
+.track-list { display: grid; gap: 12px; }
+.track-card { background: #0c0e12; border-radius: 12px; padding: 14px; border: 1px solid rgba(0, 255, 156, 0.15); }
+.track-card p { color: #b8bcc4; margin: 8px 0 10px; white-space: pre-wrap; }
+.growth-form label { display: block; color: #b8bcc4; margin-bottom: 6px; }
+.growth-form input {
+  width: 100%; max-width: 360px; box-sizing: border-box; padding: 12px 14px; border-radius: 8px;
+  border: 1px solid rgba(0, 255, 156, 0.3); background: #0c0e12; color: #fff; margin-bottom: 16px;
+}
+.growth-form input.dob-typed { font-size: 20px; letter-spacing: 0.04em; margin-bottom: 4px; }
+.growth-form input.dob-typed.is-bad { border-color: #ffb020; }
+.dob-hint { color: #ffb020; font-size: 0.9rem; min-height: 1.3em; margin: 0 0 12px; }
+.dob-row { display: grid; grid-template-columns: 0.8fr 1.6fr 1fr; gap: 8px; max-width: 360px; margin-bottom: 16px; }
+.dob-row select {
+  width: 100%; min-width: 0; box-sizing: border-box; padding: 12px 8px; border-radius: 8px;
+  border: 1px solid rgba(0, 255, 156, 0.3); background: #0c0e12; color: #fff; font-size: 16px;
+}
+.reading-result { display: none; margin-top: 24px; }
+.reading-result.show { display: block; }
+.hero-description { color: #b8bcc4; }
+.reading-greeting { font-size: 1.05rem; margin-bottom: 16px; color: #fff; }
+.reading-section { font-size: 0.95rem; margin: 18px 0 8px; }
+.reading-section.good { color: #00ff9c; }
+.reading-section.caution { color: #ffb020; }
+.reading-result ul { color: #e8eaed; padding-left: 20px; line-height: 1.65; margin: 0 0 12px; }
+.reading-bridge { color: #b8bcc4; font-style: italic; margin-top: 16px; line-height: 1.6; }
+.deep-para { color: #e8eaed; line-height: 1.75; margin: 0 0 14px; }
+.reading-result ul li { margin-bottom: 12px; line-height: 1.65; }
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: #00ff9c;
+  text-decoration: none;
+  border: 1px solid rgba(0,255,156,0.45);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-lg { padding: 14px 22px; font-size: 1rem; }
+.lock-card .hero-actions .btn-lg { min-width: 240px; text-align: center; }
+.reading-tier-badge {
+  color: #00ff9c;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.tier-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 8px 0 20px; max-width: 720px; }
+.tier-card {
+  background: #0c0e12;
+  border: 2px solid rgba(0,255,156,0.2);
+  border-radius: 14px;
+  padding: 18px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.tier-card:hover { border-color: rgba(0,255,156,0.45); }
+.tier-card.selected { border-color: #00ff9c; box-shadow: 0 0 0 1px rgba(0,255,156,0.25); }
+.tier-card input { position: absolute; opacity: 0; pointer-events: none; }
+.tier-card h3 { margin: 0 0 6px; font-size: 1.05rem; color: #fff; }
+.tier-card .tier-price { color: #00ff9c; font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; }
+.tier-card ul { color: #b8bcc4; font-size: 0.85rem; padding-left: 18px; margin: 0; line-height: 1.55; }
+.tier-card ul li { margin-bottom: 4px; }
+.tier-card .tier-exclusive { color: #ffb020; font-size: 0.8rem; margin-top: 10px; font-weight: 600; }
+.matching-screen { display: none; text-align: center; padding: 48px 16px 24px; }
+.matching-screen.show { display: block; }
+.matching-pulse {
+  width: 18px; height: 18px; margin: 0 auto 18px; border-radius: 50%;
+  background: #00ff9c; box-shadow: 0 0 0 0 rgba(0,255,156,0.5);
+  animation: kea-pulse 1.4s ease-out infinite;
+}
+@keyframes kea-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0,255,156,0.55); }
+  70% { box-shadow: 0 0 0 16px rgba(0,255,156,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,255,156,0); }
+}
+.lock-card .blurred-lines { margin: 18px 0 8px; }
+.lock-card .blurred-lines span {
+  display: block; height: 12px; border-radius: 6px; margin-bottom: 10px;
+  background: linear-gradient(90deg, rgba(232,234,237,0.22), rgba(232,234,237,0.08));
+  filter: blur(3px); max-width: 100%;
+}
+.lock-card .blurred-lines span:nth-child(2) { width: 92%; }
+.lock-card .blurred-lines span:nth-child(3) { width: 78%; }
+.lock-card .blurred-lines span:nth-child(4) { width: 86%; }
+.reading-h1 { font-size: 1.7rem; line-height: 1.2; margin: 4px 0 6px; }
+.offer-list { display: grid; gap: 12px; margin: 16px 0 8px; max-width: 420px; }
+.offer-btn { display: block; text-align: left; }
+.offer-btn .offer-title { display: block; font-size: 1.05rem; }
+.offer-btn .offer-sub { display: block; font-size: 0.85rem; font-weight: 400; opacity: 0.85; margin-top: 2px; }
+.taste-block { text-align: left; margin: 18px 0 8px; }
+.taste-block h3 { color: #00ff9c; font-size: 0.95rem; margin: 16px 0 6px; }
+.taste-block h3.caution { color: #ffb020; }
+.taste-block p { color: #e8eaed; font-size: 1.05rem; line-height: 1.65; margin: 0; }
+
+/* The hidden attribute always hides, even on buttons styled with display (20 Nov 2026). */
+[hidden] { display: none !important; }
+
+/* The question box on the free reading (25 Dec 2026). */
+.growth-form textarea {
+  width: 100%; max-width: 480px; box-sizing: border-box; padding: 12px 14px; border-radius: 8px; display: block;
+  border: 1px solid rgba(0, 255, 156, 0.3); background: #0c0e12; color: #fff; margin-bottom: 10px; font: inherit; font-size: 18px; resize: vertical;
+}
+.ask-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.ask-chip { background: transparent; color: #00ff9c; border: 1px solid rgba(0, 255, 156, 0.4); border-radius: 999px; padding: 10px 14px; min-height: 44px; font: inherit; font-size: 0.95rem; cursor: pointer; }
+.hero-description.ask-note { font-size: 0.85rem; margin: 12px 0 0; }
+#ask-answer .asked { color: #b8bcc4; font-size: 0.95rem; }
+#ask-answer .ask-head { color: #fff; margin: 12px 0 8px; }
+#ask-answer .ask-care { margin-top: 14px; font-weight: 700; }
+#ask-answer button { margin-top: 20px; cursor: pointer; font: inherit; }
+/* Someone in trouble: only the answer, nothing to buy or sign up for. */
+.lock-card.only-answer > *:not(#ask-answer) { display: none !important; }
+</style>
+</head>
+<body>
+<div class="growth-wrap">
+  <p class="growth-kicker">Energy Today · free app</p>
+  <h1 id="headline" style="text-wrap:balance">Is today a good day for me?</h1>
+  <p id="status">Your score for today, free.</p>
+  <p style="margin:18px 0;"><a class="btn-primary" id="play-fallback" href="https://play.google.com/store/apps/details?id=com.kea.energytoday">Download Energy Today</a></p>
+  <p id="other-ways" hidden><a id="play-web" href="https://play.google.com/store/apps/details?id=com.kea.energytoday">Or open Google Play's web page</a><br><span id="search-line">Or open Google Play and search Energy Today</span></p>
+  <p><img id="shot" alt="" width="300" height="533" style="display:block;margin:0 auto;max-width:78%;height:auto;border-radius:18px;"></p>
+  <p id="fault" class="fault"></p>
+  <!-- 22 Dec 2026 (owner OK): "Follow along" channel list removed from this page, so nothing pulls people away from Play. -->
+</div>
+<script>
+// One small file on purpose: everything is inside, so a phone needs one trip. Logic kept equal to the old page
+// (kea-content-platform/server/funnel-static/go.html); change both together.
+(function () {
+  var names = "shop shop-th echoes-facebook echoes-instagram echoes-tiktok echoes-youtube facebook instagram kea-facebook kea-instagram kea-tiktok kea-youtube kiwi-facebook kiwi-instagram kiwi-tiktok kiwi-youtube mind-facebook mind-instagram mind-tiktok mind-youtube offer paid_reading paid_reading_th reading reading-app reading-th site-app site-echoes site-home site-kea site-kiwi site-mind site-thai spoken-facebook spoken-instagram spoken-tiktok spoken-youtube tiktok website youtube".split(" "), sources = {};
+  names.forEach(function (n) { sources[n] = 1; });
+  window.KEA_GROWTH = { playStoreUrl: "https://play.google.com/store/apps/details?id=com.kea.energytoday", sources: sources };
+  function visitorId() {
+    var id = "";
+    try { id = localStorage.getItem("kea_growth_vid") || ""; } catch (e) {}
+    if (!id) {
+      id = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      try { localStorage.setItem("kea_growth_vid", id); } catch (e) {}
+    }
+    return id;
+  }
+  var vid = visitorId();
+  window.KeaGrowth = {
+    record: function (type, extra) {
+      if (/[?&]dry=1/.test(location.search)) return;
+      var body = JSON.stringify({ type: type, src: extra.src, visitor: vid });
+      try { if (navigator.sendBeacon && navigator.sendBeacon("/api/tap", body)) return; } catch (e) {}
+      try { fetch("/api/tap", { method: "POST", body: body, keepalive: true }).catch(function () {}); } catch (e) {}
+    },
+    playReferrer: function (src, campaign) {
+      return "utm_source=" + encodeURIComponent(src || "direct") + "&utm_medium=funnel&utm_campaign=energy_today" +
+        (campaign ? "&utm_content=" + encodeURIComponent(campaign) : "");
+    },
+    playUrl: function (src, campaign) {
+      var cfg = window.KEA_GROWTH || {};
+      var base = cfg.playStoreUrl || "";
+      if (!base) return "";
+      return base + (base.indexOf("?") >= 0 ? "&" : "?") + "referrer=" + encodeURIComponent(this.playReferrer(src, campaign));
+    },
+    playIntentUrl: function (src, campaign) {
+      var cfg = window.KEA_GROWTH || {};
+      var m = /[?&]id=([^&]+)/.exec(cfg.playStoreUrl || "");
+      if (!m) return "";
+      return "intent://details?id=" + m[1] + "&referrer=" + encodeURIComponent(this.playReferrer(src, campaign)) +
+        "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+        encodeURIComponent(this.playUrl(src, campaign)) + ";end";
+    },
+    deviceKind: function (ua) {
+      ua = ua || navigator.userAgent || "";
+      if (/android/i.test(ua)) return "android";
+      if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
+      return "other";
+    }
+  };
+})();
+</script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var src = (q.get("src") || "website").toLowerCase();
+  var campaign = q.get("c") || "";
+  var dry = q.get("dry") === "1"; // testing: show where the tap would go, don't leave the page
+  // 29 Dec 2026 (owner): Mind's videos now lead to the free days of the course, so Mind's old profile link opens Mind's
+  // page. Only c=profile: old Facebook comments promise the app, and Mind's page links here for it (c=mind-page).
+  if (/^mind-(youtube|instagram|facebook|tiktok|website)$/.test(src) && campaign === "profile") {
+    var mindPage = "https://www.kea.today/mind?src=" + encodeURIComponent(src) + "&c=profile";
+    if (dry) { window.__goTarget = mindPage; document.getElementById("status").textContent = "[test] mind → " + mindPage; return; }
+    window.location.replace(mindPage);
+    return;
+  }
+  // 30 Dec 2026 (owner): the same for Spoken, its old profile link opens its word stories and book.
+  if (/^spoken-(youtube|instagram|facebook|tiktok|website)$/.test(src) && campaign === "profile") {
+    var wordsPage = "https://www.kea.today/words?src=" + encodeURIComponent(src) + "&c=profile";
+    if (dry) { window.__goTarget = wordsPage; document.getElementById("status").textContent = "[test] spoken → " + wordsPage; return; }
+    window.location.replace(wordsPage);
+    return;
+  }
+  var cfg = window.KEA_GROWTH || {};
+  if (!(cfg.sources && cfg.sources[src])) src = "website";
+  if (!cfg.playStoreUrl) {
+    document.getElementById("status").textContent = "Play Store URL is not set.";
+    return;
+  }
+  var touched = false;
+  ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function (t) {
+    window.addEventListener(t, function () { if (touched) return; touched = true; KeaGrowth.record("human", { src: src }); }, { capture: true, passive: true });
+  });
+  var kind = KeaGrowth.deviceKind();
+  var web = KeaGrowth.playUrl(src, campaign);
+  var button = document.getElementById("play-fallback");
+  var webLink = document.getElementById("play-web");
+  // 29 Dec 2026: the owner's phone, inside the Facebook app, stayed on this page. In-app browsers can refuse to open
+  // Google Play unless a finger asked for it, so there we ask for one tap instead of claiming "Opening Google Play…".
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|musical_ly|Bytedance|TikTok|trill|Line\/|; wv\)/i.test(navigator.userAgent || "");
+  var target;
+  // 22 Dec 2026: Thai phones (and the Thai website) see this page in Thai.
+  var thai = /^th/i.test(navigator.language || "") || /-th$|_th$|^site-thai$/.test(src);
+  // 30 Dec 2026 (owner): every page answers the want. The 20 baht reading (c=thai-20) says where to find it in the app.
+  var thai20 = thai && campaign === "thai-20";
+  var gain = thai20 ? "โหลดแอปฟรี เปิดแอป แล้วแตะการ์ดการอ่านด้านบนสุดของหน้าวันนี้"
+    : thai ? "คะแนนของคุณวันนี้ ฟรี" : "Your score for today, free.";
+  document.getElementById("shot").src = thai ? "/images/go-today-th.jpg" : "/images/go-today-en.jpg";
+  if (thai) {
+    document.documentElement.lang = "th";
+    
+    document.title = "ดาวน์โหลด Energy Today";
+    document.querySelector(".growth-kicker").textContent = "แอป Energy Today · ฟรี";
+    document.getElementById("headline").textContent = thai20 ? "การอ่านฉบับเต็มของคุณ 20 บาท อยู่ในแอป" : "วันนี้เป็นวันดีของฉันไหม";
+    button.textContent = "ดาวน์โหลด Energy Today ฟรี";
+  }
+
+  if (kind === "ios") {
+    // Energy Today is Android only: an iPhone gets the free reading instead of a dead end.
+    target = "https://app.kea.today/funnel/" + (thai ? "reading-th.html" : "reading.html") + "?src=" + encodeURIComponent(src) +
+      (campaign ? "&c=" + encodeURIComponent(campaign) : "") + "&from=app";
+    document.getElementById("headline").textContent = thai ? "Energy Today มีบน Android" : "Energy Today is on Android";
+    document.getElementById("status").textContent = thai
+      ? "บน iPhone รับการอ่านพลังงานฟรีของคุณแทน…"
+      : "On iPhone? Here's your free energy reading instead…";
+    button.textContent = thai ? "รับการอ่านพลังงานฟรี" : "Get my free reading";
+    button.href = target;
+    KeaGrowth.record("ios_to_reading", { src: src, campaign: campaign });
+  } else {
+    target = kind === "android" ? KeaGrowth.playIntentUrl(src, campaign) || web : web;
+    button.href = target;
+    KeaGrowth.record("play_tap", { src: src, campaign: campaign });
+    document.getElementById("status").textContent = gain + (thai ? " · กำลังเปิด Google Play…" : " Opening Google Play…");
+  }
+
+  function askForTap() {
+    document.getElementById("status").textContent = gain + (thai ? " · แตะปุ่มเพื่อเปิด Google Play" : " Tap the button to open Google Play.");
+    button.textContent = thai ? "เปิดใน Google Play" : "Open in Google Play";
+    webLink.textContent = thai ? "หรือเปิดหน้าเว็บของ Google Play" : "Or open Google Play's web page";
+    document.getElementById("search-line").textContent = thai
+      ? "หรือเปิด Google Play แล้วค้นหา Energy Today" : "Or open Google Play and search Energy Today";
+    document.getElementById("other-ways").hidden = false;
+  }
+  if (kind !== "ios") {
+    webLink.href = web;
+    if (kind === "android" && inApp) askForTap();
+  }
+
+  if (dry) {
+    window.__goTarget = target;
+    document.getElementById("status").textContent = "[test] " + kind + " → " + target;
+    return;
+  }
+  // Real people, stricter since 28 Dec 2026. Link-checking robots run this page too, and then load Google Play as a web
+  // page. On a real phone the Play APP comes up on top: this page is hidden but not left. So play_open counts only when
+  // the page was on screen, on a phone-sized Android, and it was hidden without being left. play_button = a finger on
+  // the button. Google Play's own visitor count stays the number to trust.
+  if (kind !== "ios") {
+    KeaGrowth.record("play_visitor", { src: src, campaign: campaign });
+    var opened = false, left = false, triedAt = 0;
+    var phone = kind === "android" && !navigator.webdriver && navigator.maxTouchPoints > 0 &&
+      Math.min(screen.width, screen.height) < 800 && document.visibilityState === "visible";
+    window.addEventListener("pagehide", function () { left = true; }, true);
+    document.addEventListener("visibilitychange", function () {
+      // Only just after we asked for Google Play: someone switching apps a minute later is not a store visit.
+      if (Date.now() - triedAt > 5000 || !phone || opened || left || document.visibilityState !== "hidden") return;
+      opened = true;
+      KeaGrowth.record("play_open", { src: src, campaign: campaign });
+    });
+    button.addEventListener("click", function (e) {
+      if (!e.isTrusted) return;
+      triedAt = Date.now();
+      KeaGrowth.record("play_button", { src: src, campaign: campaign });
+      // The tap did nothing: go to Google Play's web page, so there is never a dead end.
+      if (target !== web) setTimeout(function () {
+        if (!left && !opened && document.visibilityState === "visible") window.location.href = web;
+      }, 2500);
+    });
+    webLink.addEventListener("click", function (e) {
+      if (e.isTrusted) KeaGrowth.record("play_button", { src: src, campaign: campaign });
+    });
+  }
+
+  if (kind === "android" && inApp) return; // waits for the tap
+
+  setTimeout(function () {
+    triedAt = Date.now();
+    window.location.href = target;
+    // If the browser could not open the store (some in-app browsers), the page is still here: say so.
+    setTimeout(function () {
+      if (document.visibilityState === "visible") {
+        if (kind === "ios") document.getElementById("status").textContent = "";
+        else askForTap();
+      }
+    }, 2500);
+  }, 600);
+})();
+</script>
+</body>
+</html>
