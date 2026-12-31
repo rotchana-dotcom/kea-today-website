@@ -224,7 +224,7 @@ a { color: #00ff9c; }
     <div class="blurred-lines" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
     </div>
-    <p class="hero-description" id="letter-gap" style="margin-top:8px;color:#fff;">อยากได้การอ่านฉบับเต็มที่เขียนถึงคุณไหม? มีในแอป Energy Today ราคา 20 บาท เขียนเป็นภาษาไทยทั้งหมด</p>
+    <p class="hero-description" id="letter-gap" style="margin-top:8px;color:#fff;">อยากได้การอ่านฉบับเต็มที่เขียนถึงคุณไหม? 20 บาท เขียนเป็นภาษาไทยทั้งหมด อ่านบนเว็บได้เลย</p>
     <!-- Thai visitors: the ฿20 reading in the app replaces the USD Stripe letters (owner, 23 Dec 2026). Old parts kept hidden so the script still runs. -->
     <div class="growth-form" style="margin-top:16px;display:none;">
       <label for="email">จะให้ส่งจดหมายไปที่อีเมลไหน?</label>
@@ -233,9 +233,9 @@ a { color: #00ff9c; }
       <p id="email-fault" class="fault"></p>
     </div>
     <div class="offer-list">
-      <a class="btn-primary btn-lg offer-btn" id="thai20-cta" href="/go?src=reading-th&amp;c=thai-20">
+      <a class="btn-primary btn-lg offer-btn" id="thai20-cta" href="https://www.kea.today/readings?src=reading-th#energy">
         <span class="offer-title">การอ่านพลังงานฉบับเต็ม — 20 บาท</span>
-        <span class="offer-sub">ในแอป Energy Today บนมือถือ Android · เขียนเป็นภาษาไทย</span>
+        <span class="offer-sub">อ่านบนเว็บได้เลย ไม่ต้องโหลดแอป · เขียนเป็นภาษาไทย</span>
       </a>
       <a class="btn-secondary btn-lg offer-btn" id="unlock-cta" href="/paid-th?tier=extended" style="display:none;">
         <span class="offer-title" id="unlock-title">การอ่านพลังงานวันนี้ — $6.99 USD</span>
@@ -246,7 +246,7 @@ a { color: #00ff9c; }
         <span class="offer-sub">บทชีวิตของคุณ + สัปดาห์ข้างหน้า</span>
       </a>
     </div>
-    <p class="hero-description" style="font-size:0.85rem;">ชำระเงินผ่าน Google Play ในแอป</p>
+    <p class="hero-description" style="font-size:0.85rem;">จ่ายด้วยบัตรผ่าน Stripe อย่างปลอดภัย</p>
     <p class="hero-description" style="margin-top:20px;font-size:0.85rem;">
       <a id="app-cta" href="/go?src=reading-th">แอป Energy Today</a>
       · มีคนจริงอยู่เบื้องหลัง <a href="https://www.kea.today/story-th.html">เรื่องราวของฉัน</a>
@@ -718,7 +718,7 @@ window.KEA_GROWTH = {
     unlock.href = "/paid-th?tier=extended&src=" + encodeURIComponent(src);
     var fullBtn = document.getElementById("full-cta");
     fullBtn.href = "/paid-th?tier=full&src=" + encodeURIComponent(src);
-    document.getElementById("thai20-cta").href = "/go?src=" + encodeURIComponent(src) + "&c=thai-20";
+    document.getElementById("thai20-cta").href = "https://www.kea.today/readings?src=" + encodeURIComponent(src) + "#energy";
     if (wantTier === "full") {
       fullBtn.className = "btn-primary btn-lg offer-btn";
       unlock.className = "btn-secondary btn-lg offer-btn";
