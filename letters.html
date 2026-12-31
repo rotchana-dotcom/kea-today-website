@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiwi’s suitcase of letters - Kea Today</title>
+<meta name="description" content="A to Z to open and play. Your child is in the story with Kiwi the bird. Play six letters free.">
+<meta property="og:title" content="Kiwi’s suitcase of letters"><meta property="og:description" content="A to Z to open and play. Your child is in the story with Kiwi the bird. Play six letters free."><meta property="og:image" content="https://www.kea.today/images/kiwi-letters.jpg">
+<!-- Written by scripts/make-kiwi-letters-page.cjs in the platform folder. Change it there, not here. -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#2b2a1f;font:18px/1.6 "Noto Sans Thai","Leelawadee UI",Thonburi,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 20px 28px}.top{display:flex;justify-content:space-between;font-size:15px}a{color:#a8431f}h1{font-size:30px;line-height:1.35;margin:18px 0 8px;text-wrap:balance}.sub{margin:0 0 14px;color:#4d4636}
+.pic{display:block;width:100%;height:auto;border-radius:16px;border:3px solid #2b2a1f}.free{display:block;text-align:center;text-decoration:none;background:#ffd23f;color:#2b2a1f;border:3px solid #2b2a1f;border-radius:14px;font-weight:bold;font-size:22px;line-height:1.3;padding:14px;margin:16px 0 6px}.note{text-align:center;font-size:16px;color:#5d5646;margin:0}
+h2{font-size:23px;margin:26px 0 8px}ul{padding:0;list-style:none;margin:0}li{padding:5px 0 5px 30px;position:relative}li:before{content:"✓";position:absolute;left:4px;color:#2f6b2a;font-weight:bold}
+.pay{margin-top:24px;background:#fff;border:2px solid #ead9b3;border-radius:18px;padding:8px 20px 14px}.price{font-size:34px;font-weight:bold;color:#2f6b2a;text-align:center;margin:12px 0 8px}
+button{width:100%;border:0;border-radius:12px;background:#2f6b2a;color:#fff;font-family:inherit;font-weight:bold;font-size:20px;line-height:1.3;padding:17px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #2f8fd0;outline-offset:2px}.small{font-size:15px;color:#5d5646;margin:10px 0}footer{font-size:14px;text-align:center;color:#5d5646;padding:0 20px 30px}
+@media(min-width:860px){main{max-width:1120px;padding:24px 40px 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:0 56px;align-items:start}.top{grid-column:1/-1;font-size:17px}h1{font-size:42px;margin-top:26px}.sub{font-size:20px}.pay{padding:8px 28px 20px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="kiwi-thai.html">Kiwi in Thai</a></div>
+<div>
+<h1>Want your child to laugh all the way from A to Z?</h1>
+<p class="sub">Your child gives a name, picks a look and joins Kiwi in the story. Tap a letter three times and see who is hiding inside.</p>
+<img class="pic" src="images/kiwi-letters.jpg" alt="Two pictures from the book: a purple apple, and a child with a carrot on their head" width="1080" height="512">
+<a class="free" id="free" href="letters-try.html">▶ Play free now</a>
+<p class="note">Six letters free. No sign-up.</p>
+</div>
+<div>
+<h2>In the full book</h2>
+<ul><li>All 26 letters to open, with the 5 vowels in red</li><li>Is the apple purple or red? The wrong answers are the funny ones</li><li>A little story in every letter, and your child picks the ending</li><li>Your child’s own name and look in every picture</li><li>Catch-the-letter games, and Kiwi’s birthday party at the end</li><li>Pay once and play again and again. No adverts</li></ul>
+<section class="pay" id="book"><p class="price">US$2.99</p>
+<form method="post" id="buy" action="https://app.kea.today/api/book/buy?book=letters&amp;src=letters"><button type="submit">Get the full book</button></form>
+<p class="small">It opens in the browser on a phone, tablet or computer. No app to install. It is ready as soon as you pay, and we email you the link too.</p>
+<p class="small">The reading voice is your own device’s voice. A few devices don’t have one, so listen in the free letters first.</p>
+<p class="small">Your child’s name stays on your device. It is never sent to us.</p>
+<p class="small">For parents and guardians to buy. Pay safely by card through Stripe. Made with the help of AI.</p>
+<p class="small">By paying you agree to our <a href="terms.html">Terms</a>: all sales are final, and any problem must be reported within 14 days.</p></section>
+</div>
+</main>
+<footer>Kiwi in Thai · <a href="shop.html">Shop</a> · <a href="privacy-policy.html">Privacy</a><br>KEA TODAY LIMITED, Christchurch, New Zealand</footer>
+<script src="track-src.js"></script>
+<script>(function(){var s=new URLSearchParams(location.search).get("src");if(s){s=encodeURIComponent(s);document.getElementById("buy").action="https://app.kea.today/api/book/buy?book=letters&src="+s;document.getElementById("free").href="letters-try.html?src="+s}})();</script>
+</body>
+</html>
