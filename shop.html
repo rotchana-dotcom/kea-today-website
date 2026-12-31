@@ -46,16 +46,16 @@
       <div class="shop-head"><img src="logos/mid-echoes.jpg" alt=""><div><h2>Echoes &amp; Wisdom</h2><p>Your energy and timing</p></div></div>
       <div class="shop-items">
         <div class="journey-step">
-          <h3>Today’s reading</h3>
-          <p class="shop-price">$6.99 USD</p>
-          <p>Your energy for today, sent by email.</p>
-          <a href="/paid?tier=extended&amp;src=shop" class="btn-primary">Get today’s reading</a>
+          <h3>Your energy reading</h3>
+          <p class="shop-price">US$9.99</p>
+          <p>Is today a good day for you? Your best hours, the week ahead and your year.</p>
+          <a href="/your-reading?src=shop#energy" class="btn-primary">Get my energy reading</a>
         </div>
         <div class="journey-step">
-          <h3>Full personal letter</h3>
-          <p class="shop-price" id="full-price">$29 USD</p>
-          <p>The longer letter, written from your birth details. Sent by email.</p>
-          <a href="/paid?tier=full&amp;src=shop" class="btn-primary" id="full-btn">Get the full letter</a>
+          <h3>Your future reading</h3>
+          <p class="shop-price">US$9.99</p>
+          <p>What is coming in love, money and work, this year and this month.</p>
+          <a href="/your-reading?src=shop#future" class="btn-primary">Get my future reading</a>
         </div>
         <div class="journey-step"><img class="pic" src="images/lucky/hero.jpg" alt="" loading="lazy">
           <h3>Your own lucky wallpaper</h3>
@@ -189,7 +189,7 @@
         <h4>The path</h4>
         <ul>
           <li><a href="/reading">Discover yourself</a></li>
-          <li><a href="/paid?tier=full&amp;src=shop">Go deeper</a></li>
+          <li><a href="/your-reading?src=shop">Go deeper</a></li>
           <li><a href="energy-today-app.html">Energy Today app</a></li>
           <li><a href="story.html">My Story</a></li>
         </ul>
@@ -211,13 +211,5 @@
 </footer>
 <script src="track-src.js"></script>
 <script src="channels.js?v=5"></script>
-<script>
-/* New Year half price (owner, 22 Dec 2026): the price comes live from the server, so the shop changes and changes back by itself. */
-fetch("https://app.kea.today/api/funnel/config").then(function (r) { return r.json(); }).then(function (c) {
-  var p = c && c.prices; if (!p || !p.fullWasLabel) return;
-  document.getElementById("full-price").innerHTML = p.fullLabel + ' <s style="opacity:.6">' + p.fullWasLabel + '</s><br><strong>Half price until ' + p.saleUntil + '</strong>';
-  document.getElementById("full-btn").textContent = "Get the full letter, $" + p.fullUsd;
-}).catch(function () {});
-</script>
 </body>
 </html>
