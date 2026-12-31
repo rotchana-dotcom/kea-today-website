@@ -224,21 +224,21 @@ a { color: #00ff9c; }
     <div class="blurred-lines" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
     </div>
-    <p class="hero-description" id="letter-gap" style="margin-top:8px;color:#fff;">Prefer a written letter? Pick one. It is written for you and emailed after you pay on Stripe.</p>
-    <div class="growth-form" style="margin-top:16px;">
+    <p class="hero-description" id="letter-gap" style="margin-top:8px;color:#fff;">Want the rest? Pick one. It is written for you, and you read it here in about two minutes.</p>
+    <div class="growth-form" style="margin-top:16px;" hidden>
       <label for="email">Where should we send your letter?</label>
       <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
       <p class="hero-description" style="font-size:0.85rem;margin:-8px 0 0;">Only used to send the letter you choose. You can also type it on the next page.</p>
       <p id="email-fault" class="fault"></p>
     </div>
     <div class="offer-list">
-      <a class="btn-secondary btn-lg offer-btn" id="unlock-cta" href="/paid?tier=extended">
-        <span class="offer-title" id="unlock-title">Today's reading — $6.99 USD</span>
-        <span class="offer-sub">Your best hours today + 3 clear actions</span>
+      <a class="btn-primary btn-lg offer-btn" id="unlock-cta" href="https://www.kea.today/your-reading?src=reading#energy">
+        <span class="offer-title" id="unlock-title">Your energy reading — US$9.99</span>
+        <span class="offer-sub">Your best hours today, the week ahead and your year</span>
       </a>
-      <a class="btn-secondary btn-lg offer-btn" id="full-cta" href="/paid?tier=full&amp;src=reading">
-        <span class="offer-title" id="full-title">Full personal letter — $29 USD</span>
-        <span class="offer-sub">Your life chapter + the week ahead</span>
+      <a class="btn-secondary btn-lg offer-btn" id="full-cta" href="https://www.kea.today/your-reading?src=reading#future">
+        <span class="offer-title" id="full-title">Your future reading — US$9.99</span>
+        <span class="offer-sub">Love, money and work, this year and this month</span>
       </a>
     </div>
     <p class="hero-description" style="margin-top:20px;font-size:0.85rem;">
@@ -678,18 +678,6 @@ window.KEA_GROWTH = {
   KeaGrowth.record("visit", { exp: exp.id, src: src });
   KeaGrowth.record("form_view", { exp: exp.id, src: src, meta: formMeta() });
 
-  var prices = { extendedLabel: "$6.99 USD", fullLabel: "$29 USD" };
-  function showPrices() {
-    document.getElementById("unlock-title").textContent = "Today's reading — " + prices.extendedLabel;
-    document.getElementById("full-title").textContent = "Full personal letter — " + prices.fullLabel +
-      (prices.fullWasLabel ? " · half price until " + prices.saleUntil + " (usually " + prices.fullWasLabel + ")" : "");
-  }
-  fetch("https://app.kea.today/api/funnel/config").then(function (r) { return r.json(); }).then(function (c) {
-    if (c && c.prices) {
-      prices = c.prices;
-      showPrices();
-    }
-  }).catch(function () {});
 
   function saveLead(lead) {
     try { sessionStorage.setItem("kea_funnel_lead", JSON.stringify(lead)); } catch (e) {}
@@ -709,15 +697,10 @@ window.KEA_GROWTH = {
     document.getElementById("lock-working").textContent = data.working;
     document.getElementById("lock-watch").textContent = data.watch;
     document.getElementById("lock-action").textContent = data.action;
-    showPrices();
     var unlock = document.getElementById("unlock-cta");
-    unlock.href = "/paid?tier=extended&src=" + encodeURIComponent(src === "website" ? "reading" : src);
+    unlock.href = "https://www.kea.today/your-reading?src=" + encodeURIComponent(src === "website" ? "reading" : src) + "#energy";
     var fullBtn = document.getElementById("full-cta");
-    fullBtn.href = "/paid?tier=full&src=" + encodeURIComponent(src === "website" ? "reading" : src);
-    if (wantTier === "full") {
-      fullBtn.className = "btn-primary btn-lg offer-btn";
-      unlock.className = "btn-secondary btn-lg offer-btn";
-    }
+    fullBtn.href = "https://www.kea.today/your-reading?src=" + encodeURIComponent(src === "website" ? "reading" : src) + "#future";
     document.getElementById("result").classList.add("show");
     document.getElementById("reading-form").style.display = "none";
     document.getElementById("example").style.display = "none";
