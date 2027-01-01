@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>วันนี้: หัวเราะ อังกฤษหนึ่งประโยค และพักเงียบๆ | Kea Today</title>
+<meta name="description" content="สองนาที เปลี่ยนใหม่ทุกเช้า มุกจากนกเคีย ภาษาอังกฤษง่ายๆ หนึ่งประโยค และหนึ่งนาทีเงียบๆ ที่จุดโคมดวงต่อไปของคุณ ฟรี ไม่ต้องสมัคร">
+<meta property="og:title" content="สองนาทีดีๆ ของคุณ"><meta property="og:description" content="หัวเราะสักหน่อย อังกฤษง่ายๆ หนึ่งประโยค แล้วพักเงียบๆ หนึ่งนาที เปลี่ยนใหม่ทุกเช้า"><meta property="og:image" content="https://www.kea.today/images/today/share.jpg"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1022">
+<link rel="manifest" href="/today-th.webmanifest"><link rel="apple-touch-icon" href="/images/today/icon-192.png"><link rel="icon" href="/images/today/icon-192.png">
+<link rel="alternate" hreflang="en" href="https://www.kea.today/today">
+<link rel="stylesheet" href="today.css?v=1">
+</head>
+<body>
+<header><a href="/thai"><img src="logos/small-kea.jpg" alt="" width="36" height="36"><b>Kea Today</b></a><a class="lang" href="/today">EN</a></header>
+<main>
+<p class="date" id="date"></p>
+<h1 id="h1">สองนาทีดีๆ ของคุณ</h1>
+<p class="sub" id="sub">หัวเราะสักหน่อย อังกฤษง่ายๆ หนึ่งประโยค แล้วพักเงียบๆ หนึ่งนาที เปลี่ยนใหม่ทุกเช้า</p>
+<ol class="dots" id="dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+
+<section class="card laugh"><h2>มุกวันนี้</h2>
+<button class="shot" id="shot"><img id="pic" alt="" width="405" height="506"><span class="said"><small>นกเคียพูดว่า</small><b id="line"></b></span><span class="play">▶ ดูว่าทำไม</span></button>
+<button class="soft" id="share">ส่งให้เพื่อน</button></section>
+
+<section class="card word"><h2>อังกฤษวันละประโยค</h2><p class="ask">ประโยคนี้ ภาษาอังกฤษพูดว่าอะไร</p><p class="big" id="word"></p>
+<button class="go" id="show">ดูคำตอบ</button><div id="answer" hidden><p class="ans" id="ans"></p><p class="ans2" id="ans2"></p><button class="soft" id="hear">🔊 ฟังเสียง</button></div></section>
+
+<section class="card walk"><h2>หนึ่งนาทีเงียบๆ ของคุณ</h2><div id="scene"></div><p class="count" id="count"></p><p class="sub2">จุดโคมหนึ่งดวง วันละดวง โคมที่จุดแล้วจะสว่างอยู่อย่างนั้น ถึงจะขาดไปบางวัน</p>
+<button class="go" id="light">จุดโคมของวันนี้</button><p class="line" id="step" hidden></p></section>
+
+<p class="all" id="all" hidden>ครบสองนาทีของวันนี้แล้ว พรุ่งนี้เจอกัน</p>
+
+<section class="card tom" id="tom"><h2>พรุ่งนี้</h2><p>นกเคีย: <b id="tomk"></b></p><p>และประโยคนี้: <b id="tomw"></b></p>
+<div id="keep"><h3>อยากให้มารอทุกเช้าไหม</h3><form id="form" novalidate><input id="email" type="email" autocomplete="email" placeholder="อีเมลของคุณ" aria-label="อีเมลของคุณ"><button class="go">ส่งของพรุ่งนี้มาให้ฉัน</button></form>
+<p class="small" id="msg" role="status">อีเมลสั้นๆ เช้าละหนึ่งฉบับ หยุดได้ทุกเมื่อ แตะครั้งเดียว <a href="privacy-policy.html">ความเป็นส่วนตัว (อังกฤษ)</a></p></div>
+<button class="soft" id="add" hidden>เก็บไว้ในมือถือ</button><p class="small" id="ios" hidden>บน iPhone: แตะปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”</p></section>
+
+<section class="card moon"><h2>พระจันทร์คืนนี้</h2><div class="mrow"><svg id="moon" viewBox="-52 -52 104 104" width="84" height="84" aria-hidden="true"></svg><p id="moont"></p></div><a class="soft" href="/reading-th?src=today">วันนี้เหมาะกับฉันแค่ไหน</a></section>
+
+<section class="pick"><h2>ของเล็กๆ สำหรับคุณ</h2><a id="pick"></a></section>
+<p class="yest"><a id="yest"></a></p>
+</main>
+<footer>KEA TODAY LIMITED, Christchurch, New Zealand · <a href="mailto:kea@kea.today">kea@kea.today</a> · <a href="privacy-policy.html">ความเป็นส่วนตัว (อังกฤษ)</a></footer>
+<div id="calm" hidden role="dialog" aria-modal="true"><p class="st" id="cstep"></p><div class="orb"><i></i><b id="cword"></b></div><div class="bar"><i id="cbar"></i></div><button class="soft" id="cstop">หยุด</button></div>
+<script>window.KT={"file": "today-th", "other": "today", "otherName": "EN", "home": "/thai", "h1": "สองนาทีดีๆ ของคุณ", "sub": "หัวเราะสักหน่อย อังกฤษง่ายๆ หนึ่งประโยค แล้วพักเงียบๆ หนึ่งนาที เปลี่ยนใหม่ทุกเช้า", "laugh": "มุกวันนี้", "kea": "นกเคียพูดว่า", "play": "▶ ดูว่าทำไม", "share": "ส่งให้เพื่อน", "shared": "คัดลอกลิงก์แล้ว", "word": "อังกฤษวันละประโยค", "ask": "ประโยคนี้ ภาษาอังกฤษพูดว่าอะไร", "show": "ดูคำตอบ", "hear": "🔊 ฟังเสียง", "quiet": "หนึ่งนาทีเงียบๆ ของคุณ", "quietSub": "จุดโคมหนึ่งดวง วันละดวง โคมที่จุดแล้วจะสว่างอยู่อย่างนั้น ถึงจะขาดไปบางวัน", "light": "จุดโคมของวันนี้", "first": "ทางของคุณเริ่มตรงนี้", "count": "จุดแล้ว {n} ดวง", "done": "โคมของวันนี้สว่างแล้ว", "again": "หายใจอีกรอบ", "inn": "หายใจเข้า", "out": "หายใจออก", "stop": "หยุด", "ready": "นั่งสบายๆ", "step": "ก้าวที่ {n} จาก 600", "moon": "พระจันทร์คืนนี้", "grow": "กำลังเต็มขึ้น", "shrink": "กำลังเล็กลง", "full": "เต็มดวง", "new": "จันทร์ดับ", "lit": "สว่าง {p}%", "fit": "วันนี้เหมาะกับฉันแค่ไหน", "reading": "/reading-th?src=today", "tomT": "พรุ่งนี้", "tomKea": "นกเคีย:", "tomWord": "และประโยคนี้:", "keepT": "อยากให้มารอทุกเช้าไหม", "keepSub": "อีเมลสั้นๆ เช้าละหนึ่งฉบับ หยุดได้ทุกเมื่อ แตะครั้งเดียว", "email": "อีเมลของคุณ", "send": "ส่งของพรุ่งนี้มาให้ฉัน", "ok": "เรียบร้อย ของพรุ่งนี้จะมาตอนเช้า", "bad": "ช่วยตรวจอีเมลอีกครั้ง", "fail": "ยังไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่", "add": "เก็บไว้ในมือถือ", "ios": "บน iPhone: แตะปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”", "priv": "privacy-policy.html", "privT": "ความเป็นส่วนตัว (อังกฤษ)", "all": "ครบสองนาทีของวันนี้แล้ว พรุ่งนี้เจอกัน", "missed": "เมื่อวานไม่ได้มาใช่ไหม", "back": "กลับมาวันนี้", "pick": "ของเล็กๆ สำหรับคุณ", "nav": "วันนี้", "doors": {"kiwi": ["word", "อังกฤษวันละประโยค", "มีมุกจากนกเคีย และหนึ่งนาทีเงียบๆ ด้วย เปลี่ยนใหม่ทุกเช้า"], "kea": ["laugh", "มุกประจำวันของนกเคีย", "มีอังกฤษง่ายๆ หนึ่งประโยค และหนึ่งนาทีเงียบๆ ด้วย เปลี่ยนใหม่ทุกเช้า"], "echoes": ["walk", "ก้าวของวันนี้รอคุณอยู่", "หนึ่งนาทีเงียบๆ จุดโคมดวงต่อไปของคุณ เปลี่ยนใหม่ทุกเช้า"], "mind": ["walk", "หนึ่งนาทีเงียบๆ เพื่อคุณ", "หายใจ แล้วจุดโคมดวงต่อไปของคุณ เปลี่ยนใหม่ทุกเช้า"], "spoken": ["word", "อังกฤษวันละประโยค", "มีมุกจากนกเคีย และหนึ่งนาทีเงียบๆ ด้วย เปลี่ยนใหม่ทุกเช้า"]}, "match": {"kiwi": 1, "kea": 1, "echoes": 0, "mind": 0, "spoken": 1}, "picks": [["วอลเปเปอร์นำโชคของคุณ", "ดูพระจันทร์วันเกิดของคุณ ฟรี", "lucky-th.html", "images/lucky/hero.jpg"], ["กระเป๋าตัวอักษร A ถึง Z ของกีวี", "ให้ลูกลองเล่นฟรี 6 ตัว", "letters.html", "images/kiwi-letters.jpg"], ["ดูดวง หรืออ่านพลังงาน", "20 บาท อ่านบนเว็บได้เลย", "/readings", "images/kea-welcome-th.jpg"]], "lang": "th"};</script>
+<script src="track-src.js"></script>
+<script src="today.js?v=1"></script>
+</body>
+</html>

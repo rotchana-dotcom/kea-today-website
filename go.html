@@ -238,6 +238,14 @@ a { color: #00ff9c; }
     window.location.replace(wordsPage);
     return;
   }
+  // 1 Jan 2027, funnel rebuild: every old profile and page link opens that channel's own door.
+  var door = (src.match(/^(kea|kiwi|echoes|mind|spoken)-(youtube|instagram|facebook|tiktok)$/) || [])[1];
+  if (door && /^(profile|intro)$/.test(campaign)) {
+    var doorPage = "https://www.kea.today/" + { kea: "today", kiwi: "today-th", echoes: "today", mind: "mind", spoken: "words" }[door] + "?src=" + encodeURIComponent(src) + "&c=" + campaign;
+    if (dry) { window.__goTarget = doorPage; document.getElementById("status").textContent = "[test] door → " + doorPage; return; }
+    window.location.replace(doorPage);
+    return;
+  }
   var cfg = window.KEA_GROWTH || {};
   if (!(cfg.sources && cfg.sources[src])) src = "website";
   if (!cfg.playStoreUrl) {

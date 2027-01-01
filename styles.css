@@ -877,3 +877,7 @@ img {
   text-align: center;
   font-size: 0.95rem;
 }
+
+/* Today: first in every menu, full width on a phone */
+.nav-links .nav-today a{background:#ffc857;color:#1b1503;border-color:#ffc857}.nav-links .nav-today a:hover{color:#1b1503;background:#ffd884}
+@media (max-width: 899px){.nav-links .nav-today{grid-column:1/-1}}
