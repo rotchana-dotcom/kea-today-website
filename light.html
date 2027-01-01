@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Walk to the Light: one quiet minute | Kea Today</title>
+<meta name="description" content="A calm little walk. Breathe in, breathe out, let a thought float past, and light one lantern a day. No points, no timer, no losing. Free.">
+<meta property="og:title" content="Walk to the Light"><meta property="og:description" content="A calm little walk. Breathe in, breathe out, let a thought float past, and light one lantern a day. No points, no timer, no losing. Free."><meta property="og:image" content="https://www.kea.today/images/today/light.jpg"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1022">
+<link rel="icon" href="/images/today/icon-192.png"><link rel="apple-touch-icon" href="/images/today/icon-192.png">
+<link rel="alternate" hreflang="th" href="https://www.kea.today/light-th">
+<link rel="stylesheet" href="light.css?v=1">
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<button id="hold" aria-describedby="sub"><span id="btn">Hold</span></button>
+<header><a href="/today">← Today</a><i></i><button id="snd" aria-pressed="true">Sound on</button><a href="/light-th">ไทย</a></header>
+<div id="top"><h1>Walk to the Light</h1><p id="sub">Hold to breathe in. Let go to breathe out. Six breaths to your next lantern.</p></div>
+<p id="say" role="status"></p>
+<ol id="dots" aria-hidden="true"></ol>
+<section class="sheet" id="end" hidden><small id="esmall"></small><h2 id="etext"></h2><p id="ecount"></p><p id="ekea"></p>
+<a class="go" href="/today">Today’s laugh and word</a><button class="soft" id="path">See the whole path</button><button class="soft" id="again">Walk it once more</button><p style="margin:10px 0 0;font-size:.8rem">KEA TODAY LIMITED, Christchurch, New Zealand · <a href="privacy-policy.html">Privacy</a></p></section>
+<section class="sheet" id="map" hidden role="dialog" aria-modal="true" aria-label="Your path: 600 lanterns"><h2>Your path: 600 lanterns</h2><p id="mcount"></p><div id="rooms"></div><button class="go" id="close" style="margin-top:20px">Close</button></section>
+<script>window.KL={"lang": "en", "hold": "Hold", "inn": "Breathe in", "out": "Breathe out", "let": "Let go", "longer": "A little longer next time", "ready": "Whenever you’re ready", "on": "Sound on", "off": "Sound off", "step": "Step {n} of 600", "one": "Your first lantern is lit.", "count": "{n} lanterns lit.", "stay": "They stay lit, even if you miss a day.", "none": "No lanterns yet. Your first is one minute away.", "kea": "The kea said:", "lines": ["You walked. I’d have flown.", "Nice lantern. Is it edible?", "Slow. I like slow. Slow drops snacks.", "Same time tomorrow? I’ll be late."], "thoughts": ["Did I lock the door?", "So much to do tomorrow", "What did they mean by that?", "I forgot to reply", "What’s for dinner?", "Was I rude?", "Everyone else is ahead", "That song again", "Where are my keys?", "I should have said something", "What if it goes wrong?", "Am I too late?"]}</script>
+<script src="track-src.js"></script>
+<script src="light.js?v=1"></script>
+</body>
+</html>
