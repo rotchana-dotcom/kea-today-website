@@ -17,7 +17,7 @@
   var steps = []; fetch("data/the-600-steps" + (T.lang === "th" ? "-th" : "") + ".json").then(function (r) { return r.json(); }).then(function (d) { steps = d.steps; }).catch(function () {});
 
   // ---- the walk itself
-  var goal, x, tx, breaths, level, holding = false, held = 0, state, thought = null, sparks = [], burst = 0, tIdx = Math.floor(Math.random() * T.thoughts.length), opened = false;
+  var goal, x, tx, breaths, level, holding = false, held = 0, since = 0, state, thought = null, sparks = [], burst = 0, tIdx = Math.floor(Math.random() * T.thoughts.length), opened = false;
   function reset() {
     var n = me.lit.length; goal = (litToday() ? n - 1 : n) * GAP; x = tx = goal - GAP * 2 + 60; breaths = 0; level = 0; burst = 0; thought = null; state = "ready";
     $("dots").innerHTML = new Array(N + 1).join("<li></li>"); $("end").hidden = true; $("hold").hidden = false; $("dots").hidden = false; $("say").textContent = ""; $("top").classList.remove("off"); label(T.hold);
@@ -25,16 +25,17 @@
   function label(s) { $("btn").textContent = s; }
   function down() {
     if (holding || state === "arrive" || state === "end") return; if (!opened) { opened = true; count("open"); }
-    sound(); holding = true; held = 0; state = "walk"; $("hold").classList.add("in"); $("top").classList.add("off"); $("say").textContent = T.inn;
+    sound(); holding = true; held = 0; since = performance.now(); state = "walk"; $("hold").classList.add("in"); $("top").classList.add("off"); $("say").textContent = T.inn;
     if (breaths && breaths < N) { thought = { t: T.thoughts[tIdx++ % T.thoughts.length], a: 0, x: .86, y: .4, go: 0 }; }
     tone(true);
   }
   function up() {
-    if (!holding) return; holding = false; $("hold").classList.remove("in"); tone(false);
+    if (!holding) return; holding = false; held = (performance.now() - since) / 1000; $("hold").classList.remove("in"); tone(false, held >= 1.5);
     if (held < 1.5) { $("say").textContent = T.longer; label(T.hold); return; }
     breaths++; $("dots").children[breaths - 1].className = "on"; tx = goal - 34 - (GAP * 2 - 94) * (1 - breaths / N);
     $("say").textContent = T.out; label(T.hold); if (thought) thought.go = 1;
     for (var i = 0; i < 16; i++) sparks.push({ x: x + 18 + Math.random() * 20, y: -40 - Math.random() * 30, vx: 20 + Math.random() * 60, vy: -14 - Math.random() * 22, l: 1 });
+    if (breaths === N / 2) { var ch = $("cheer"); ch.textContent = T.half[me.lit.length % T.half.length]; ch.className = "on"; setTimeout(function () { ch.className = ""; }, 6500); }
     if (breaths === N) { state = "arrive"; $("hold").hidden = true; }
   }
   function arrive() {
@@ -54,16 +55,15 @@
   addEventListener("blur", up); document.addEventListener("visibilitychange", function () { if (document.hidden) { up(); if (ac) ac.suspend(); } else if (ac && !me.mute) ac.resume(); });
   $("again").onclick = function () { reset(); H.focus({ preventScroll: true }); };
 
-  // ---- sound: one soft chord that opens and closes with the breath
-  var ac = null, pad = null, filt = null;
+  // ---- sound (light-sound.js)
+  var ac = null, so = null, cr = 0;
   function sound() {
-    if (me.mute) return; if (ac) { ac.resume(); return; }
-    var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-    try { ac = new A(); pad = ac.createGain(); pad.gain.value = 0; filt = ac.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 300; filt.connect(pad); pad.connect(ac.destination);
-      [110, 164.8, 220.6, 277.2].forEach(function (f) { var o = ac.createOscillator(), g = ac.createGain(); o.type = "triangle"; o.frequency.value = f; g.gain.value = .2; o.connect(g); g.connect(filt); o.start(); }); } catch (e) { ac = null; }
+    if (me.mute) return; if (ac) { if (ac.state !== "running") ac.resume(); return; }
+    var A = window.AudioContext || window.webkitAudioContext; if (!A || !window.KeaSound) return;
+    try { ac = new A(); ac.resume(); so = window.KeaSound(ac); so.start(ac.currentTime); } catch (e) { ac = so = null; }
   }
-  function tone(inn) { if (!ac || me.mute) return; var t = ac.currentTime; pad.gain.cancelScheduledValues(t); pad.gain.setTargetAtTime(inn ? .16 : .035, t, inn ? 1.5 : 2); filt.frequency.cancelScheduledValues(t); filt.frequency.setTargetAtTime(inn ? 900 : 280, t, inn ? 1.8 : 2); }
-  function chime() { if (!ac || me.mute) return; [554.4, 659.3, 880, 1108.7].forEach(function (f, i) { var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .22; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .03); g.gain.exponentialRampToValueAtTime(.0005, t + 2.4); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 2.5); }); pad.gain.setTargetAtTime(0, ac.currentTime + 1, 2); }
+  function tone(inn, walks) { if (!so || me.mute) return; if (inn) so.inn(ac.currentTime); else so.out(ac.currentTime, walks); }
+  function chime() { if (so && !me.mute) so.light(ac.currentTime); }
   function mute() { $("snd").textContent = me.mute ? T.off : T.on; $("snd").setAttribute("aria-pressed", String(!me.mute)); }
   $("snd").onclick = function () { me.mute = me.mute ? 0 : 1; save(); mute(); if (ac) { if (me.mute) ac.suspend(); else ac.resume(); } }; mute();
 
@@ -100,10 +100,11 @@
   var last = 0;
   function frame(ms) {
     var tm = ms / 1000, dt = Math.min(.05, tm - last || 0); last = tm;
-    if (holding) { held += dt; if (held > 4.2) { $("say").textContent = T.out; label(T.let); } }
+    if (holding) { held = (performance.now() - since) / 1000; if (held > 4.2) { $("say").textContent = T.out; label(T.let); } }
     level += ((holding ? 1 : .28) - level) * dt * (holding ? .75 : .5); var ox = x; x += (tx - x) * Math.min(1, dt * .75); var moving = tx - x > 2.5;
     if (state === "walk" && !holding && breaths && !moving && $("say").textContent === T.out) { $("say").textContent = T.ready; label(T.hold); }
     if (state === "arrive" && !moving) arrive(); if (burst > 0) burst = Math.max(.0001, burst - dt * .22);
+    if (so && !me.mute && ac.state === "running" && tm > cr) { so.night(ac.currentTime); cr = tm + 1.1 + Math.random() * 2.6; }
     var all = me.lit.length, t = Math.min(1, Math.sqrt(all / 600) + .05 * breaths / N), gy = Hh * .68, fx = W * .36, sky = g.createLinearGradient(0, 0, 0, gy);
     sky.addColorStop(0, mix([8, 12, 30], [92, 140, 200], t)); sky.addColorStop(.65, mix([30, 32, 76], [180, 190, 220], t)); sky.addColorStop(1, mix([82, 60, 110], [255, 214, 160], t)); g.fillStyle = sky; g.fillRect(0, 0, W, Hh);
     for (var i = 0; i < 90; i++) { var q = (rnd(i) * W * 1.3 - x * .02) % W; if (q < 0) q += W; g.fillStyle = "rgba(255,255,255," + (.75 - .6 * t) * (calm ? .8 : .55 + .45 * Math.sin(tm * (.5 + rnd(i + 9)) + i)) + ")"; g.fillRect(q, rnd(i + 300) * gy * .72, i % 7 ? 1.5 : 2.4, i % 7 ? 1.5 : 2.4); }
