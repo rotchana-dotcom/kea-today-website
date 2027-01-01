@@ -22,7 +22,7 @@ window.KeaSound = function (ac) {
   return {
     start: function (t) { air.start(t); breeze(t, 480, .05, 1.5); },
     night: function (t) { cricket(t, 3 + Math.floor(Math.random() * 3), Math.random() * 2 - 1); },
-    inn: function (t) { var c = C[beat % C.length]; hush(t); breeze(t, 1250, .24, 1.3); pad(c[0], t, 7.5, .009); c[1].forEach(function (f, i) { bell(f, t + .05 + i * .78, .12 + i * .009, -.4 + i * .2); }); },
+    inn: function (t) { var c = C[beat % C.length]; hush(t); breeze(t, 1250, .2, 1.3); pad(c[0], t, 7.5, .009); c[1].forEach(function (f, i) { bell(f, t + .05 + i * .78, .12 + i * .009, -.4 + i * .2); }); },
     out: function (t, walks) { var c = C[beat % C.length]; hush(t); breeze(t, 420, .06, 1.5); c[1].slice(0, 4).reverse().forEach(function (f, i) { bell(f, t + .1 + i * .85, .105 - i * .012, .3 - i * .2); }); if (walks) { beat++; for (var i = 0; i < 6; i++) step(t + .25 + i * .63); } },
     light: function (t) { hush(t); breeze(t, 500, .04, 2); pad([261.6, 329.6, 392, 523.3], t, 8, .014); [523.3, 659.3, 784, 1046.5, 1318.5, 1568, 2093].forEach(function (f, i) { bell(f, t + i * .17, .13 - i * .007, -.5 + i * .16); }); bell(523.3, t + 1.7, .14, 0); bell(784, t + 1.72, .11, .2); bell(1046.5, t + 1.75, .09, -.2); beat = 0; }
   };
