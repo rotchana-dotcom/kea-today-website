@@ -88,6 +88,7 @@ function FRIEND(key, lang, me, save) {
   var said = {}, now;
   function clip(k) { return said[k] = said[k] || (function (a) { a.preload = "auto"; a.src = D.voice + k + ".mp3"; return a; })(new Audio()); }
   function hear(k) { if (!on) return; if (now) now.pause(); now = null; function no() { note(TUNE[W[k][3]], .8, .16); } if (k === "ask") return no(); now = clip(k); if (now.error) return no(); try { now.currentTime = 0; } catch (e) {} var p = now.play(); if (p) p.catch(function (e) { if (e.name !== "AbortError") no(); }); }
+  function tapped(k) { if (!on) { on = true; me.sound = 1; save(); snd(); } hear(k); } // asking for a word turns the sound back on; only the words that say themselves stay quiet
   function speaker(k) { return '<button class="hear" data-v="' + k + '" aria-label="' + esc(fill(T.hear, W[k][0])) + '">🔊 <b lang="th">' + W[k][0] + "</b></button>"; }
   function good() { note([12, 12, 12], .12, .09); setTimeout(function () { note([16, 16, 19], .22, .09); }, 110); }
   function oops() { note([2, 0, -9], .5, .09); }
@@ -132,7 +133,7 @@ function FRIEND(key, lang, me, save) {
   function squares() { return marks.map(function (m) { return m ? "🟩" : "🟨"; }).join(""); }
   function finish() {
     if (duo) return meet(marks.slice());
-    var s = marks.filter(Boolean).length; show("end"); $("score").textContent = s + "/5"; $("score").hidden = s < 2; ALBUM(T.album, Object.keys(W).filter(function (k) { return k !== "ask"; }).map(function (k) { var w = W[k]; return me.got[k] ? { i: w[4], big: 1, l: w[2], t: w[0] + "  " + w[1] + "\n" + w[2], tap: D.voice && function () { hear(k); } } : null; })); $("sq").textContent = squares(); $("sq").setAttribute("aria-label", s + "/5"); $("endpic").src = s >= 4 ? D.pics.party : s >= 2 ? D.pics.yes : D.pics.no; $("say").textContent = T.end[s < 2 ? 0 : s < 4 ? 1 : s < 5 ? 2 : 3];
+    var s = marks.filter(Boolean).length; show("end"); $("score").textContent = s + "/5"; $("score").hidden = s < 2; ALBUM(T.album, Object.keys(W).filter(function (k) { return k !== "ask"; }).map(function (k) { var w = W[k]; return me.got[k] ? { i: w[4], big: 1, l: w[2], t: w[0] + "  " + w[1] + "\n" + w[2], tap: D.voice && function () { tapped(k); } } : null; })); $("sq").textContent = squares(); $("sq").setAttribute("aria-label", s + "/5"); $("endpic").src = s >= 4 ? D.pics.party : s >= 2 ? D.pics.yes : D.pics.no; $("say").textContent = T.end[s < 2 ? 0 : s < 4 ? 1 : s < 5 ? 2 : 3];
     $("days").textContent = (me.days.length > 1 ? fill(T.days, me.days.length) : T.day1) + " · " + T.tom; $("share").textContent = F.t.send; if (s >= 4) { good(); }
   }
   /** The link carries five story numbers and, hidden, which went right; only what two friends did together is ever shown. */
@@ -146,8 +147,8 @@ function FRIEND(key, lang, me, save) {
   function snd() { $("snd").textContent = on ? "🔊" : "🔇"; $("snd").setAttribute("aria-pressed", on); }
   $("start").onclick = begin; $("next").onclick = next; $("share").onclick = function () { send(this); }; $("more").onclick = forFun; $("stop").onclick = function () { fun = false; list = five(day()); marks = me.today.m.slice(); finish(); }; $("snd").onclick = function () { on = !on; me.sound = on ? 1 : 0; save(); snd(); };
   $("hint").onclick = function () { if (TH || turn.r.quick) { [].forEach.call($("opts").querySelectorAll("em"), function (e) { e.hidden = false; }); } else { $("tiptext").textContent = turn.r.t; $("tip").hidden = false; [].forEach.call($("opts").querySelectorAll("i"), function (e) { e.hidden = false; }); } $("hint").hidden = true; };
-  $("opts").onclick = function (e) { var h = e.target.closest(".hum"), o = e.target.closest(".opt"); if (h) { if (D.voice) hear(h.getAttribute("data-v")); else note(TUNE[h.getAttribute("data-h")], .8, .16); h.classList.add("on"); setTimeout(function () { h.classList.remove("on"); }, 800); } else if (o) pick(o); };
-  $("res").addEventListener("click", function (e) { var b = e.target.closest(".hear"); if (b) { turn.heard = 1; hear(b.getAttribute("data-v")); } });
+  $("opts").onclick = function (e) { var h = e.target.closest(".hum"), o = e.target.closest(".opt"); if (h) { if (D.voice) tapped(h.getAttribute("data-v")); else note(TUNE[h.getAttribute("data-h")], .8, .16); h.classList.add("on"); setTimeout(function () { h.classList.remove("on"); }, 800); } else if (o) pick(o); };
+  $("res").addEventListener("click", function (e) { var b = e.target.closest(".hear"); if (b) { turn.heard = 1; tapped(b.getAttribute("data-v")); } });
   [].forEach.call(document.querySelectorAll("#end a"), function (a) { a.addEventListener("click", function () { count("shop"); }); });
   D.keep = Object.keys(D.pics).map(function (k) { var i = new Image(); i.src = D.pics[k]; return i; }); // fetched early, so no face is late on a slow phone
   snd(); if (me.today.d === day() && me.today.m && me.today.m.length === 5) { $("start").textContent = T.again; } F.hello();
