@@ -78,6 +78,7 @@
   $("hint").onclick = function () { if (TH) { [].forEach.call($("opts").querySelectorAll("em"), function (e) { e.hidden = false; }); } else { $("tiptext").textContent = turn.r.t; $("tip").hidden = false; [].forEach.call($("opts").querySelectorAll("i"), function (e) { e.hidden = false; }); } $("hint").hidden = true; };
   $("opts").onclick = function (e) { var h = e.target.closest(".hum"), o = e.target.closest(".opt"); if (h) { note(TUNE[h.getAttribute("data-h")], .8, .16); h.classList.add("on"); setTimeout(function () { h.classList.remove("on"); }, 800); } else if (o) pick(o); };
   [].forEach.call(document.querySelectorAll("#end a"), function (a) { a.addEventListener("click", function () { count("shop"); }); });
+  D.keep = Object.keys(D.pics).map(function (k) { var i = new Image(); i.src = D.pics[k]; return i; }); // fetched early, so no face is late on a slow phone
   snd(); if (me.today.d === day() && me.today.m && me.today.m.length === 5) { $("start").textContent = T.again; }
   window.WWtest = { five: five };
 })();
