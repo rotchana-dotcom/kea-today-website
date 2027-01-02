@@ -2,7 +2,7 @@
 (function () {
   var D = window.WW, T = D.t, W = D.w, R = D.r, TH = T.lang === "th", KEY = "wrong-word", $ = function (i) { return document.getElementById(i); }, me = {};
   try { me = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
-  me.days = Array.isArray(me.days) ? me.days : []; me.today = me.today || {};
+  me.days = Array.isArray(me.days) ? me.days : []; me.today = me.today || {}; me.got = me.got || {}; me.miss = me.miss || {};
   function save() { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} }
   function pad(n) { return ("0" + n).slice(-2); }
   function day(d) { d = d || new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -37,13 +37,13 @@
   // ---- the game
   var list, at, marks, fun, turn, row = 0;
   function show(id) { ["home", "play", "end"].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo(0, 0); }
-  function dots() { $("dots").hidden = fun; if (fun) { $("of").textContent = fill(T.row, row) + (me.best ? " · " + fill(T.best, me.best) : ""); return; } $("dots").innerHTML = list.map(function (_, i) { return '<li class="' + (marks[i] === 1 ? "y" : marks[i] === 0 ? "n" : i === at ? "on" : "") + '"></li>'; }).join(""); $("of").textContent = fill(T.of, at + 1); }
+  function dots() { $("dots").hidden = fun; if (fun) { $("of").textContent = row < 3 ? T.album + ": " + Object.keys(me.got).length : fill(T.row, row) + " · " + fill(T.best, me.best || row); return; } $("dots").innerHTML = list.map(function (_, i) { return '<li class="' + (marks[i] === 1 ? "y" : marks[i] === 0 ? "n" : i === at ? "on" : "") + '"></li>'; }).join(""); $("of").textContent = fill(T.of, at + 1); }
   function begin() { fun = false; var t = day(); if (me.today.d !== t) { me.today = { d: t, m: [] }; save(); count("open"); } list = five(t); marks = me.today.m.slice(); at = marks.length; if (at >= 5) return finish(); show("play"); ask(); }
   function forFun() { fun = true; list = []; marks = []; at = 0; row = 0; further(); show("play"); ask(); }
   /** A story and a quick one in turn; every story comes by before one comes back, today's five last. */
   function further() {
     var t = five(day()), all = R.map(function (_, i) { return i; }), last = list.slice(-6), ring = mix(all, Math.random).sort(function (a, b) { return (t.indexOf(a) >= 0) - (t.indexOf(b) >= 0); }); if (last.length) ring = ring.filter(function (i) { return last.indexOf(i) < 0; }).concat(ring.filter(function (i) { return last.indexOf(i) >= 0; }));
-    ring.forEach(function (i, n) { list.push(i); var r = R[ring[(n + 9) % ring.length]], k = [r.g, r.b, r.o].filter(function (x) { return x !== "ask"; }), g = k[Math.floor(Math.random() * k.length)], rest = [r.g, r.b, r.o].filter(function (x) { return x !== g; }); list.push({ g: g, b: rest[0], o: rest[1], quick: 1 }); });
+    ring.forEach(function (i, n) { list.push(i); var r = R[ring[(n + 9) % ring.length]], k = [r.g, r.b, r.o].filter(function (x) { return x !== "ask"; }), want = k.filter(function (x) { return me.miss[x]; }), fresh = k.filter(function (x) { return !me.got[x]; }), from = want.length ? want : fresh.length ? fresh : k, g = from[Math.floor(Math.random() * from.length)], rest = [r.g, r.b, r.o].filter(function (x) { return x !== g; }); list.push({ g: g, b: rest[0], o: rest[1], quick: 1 }); });
   }
   function ask() {
     var r = list[at].quick ? list[at] : R[list[at]], hard = !TH && me.days.length >= 4, keys = mix([r.g, r.b, r.o], fun ? Math.random : rnd(dayNumber(day()) * 31 + at * 977 + 5)); turn = { r: r, done: false };
@@ -57,7 +57,7 @@
   }
   function pick(b) {
     if (turn.done) return; turn.done = true; var r = turn.r, k = b.getAttribute("data-k"), ok = k === r.g, w = W[k], g = W[r.g];
-    marks.push(ok ? 1 : 0); if (fun) { row = ok ? row + 1 : 0; if (row > (me.best || 0)) { me.best = row; save(); } } if (!fun) { me.today.m = marks.slice(); if (marks.length === 5 && me.days.indexOf(day()) < 0) { me.days.push(day()); me.days = me.days.slice(-800); count("word"); } save(); }
+    marks.push(ok ? 1 : 0); if (ok) { me.got[r.g] = 1; delete me.miss[r.g]; } else me.miss[r.g] = 1; save(); if (fun) { row = ok ? row + 1 : 0; if (row > (me.best || 0)) { me.best = row; save(); } } if (!fun) { me.today.m = marks.slice(); if (marks.length === 5 && me.days.indexOf(day()) < 0) { me.days.push(day()); me.days = me.days.slice(-800); count("word"); } save(); }
     dots(); $("play").className = r.quick ? "quick done" : "done"; [].forEach.call($("opts").querySelectorAll(".opt"), function (o) { var q = o.getAttribute("data-k"); if (q === r.g) o.classList.add("good"); else if (o === b) o.classList.add("bad"); [].forEach.call(o.querySelectorAll("[hidden]"), function (e) { e.hidden = false; }); });
     $("hint").hidden = true; $("tip").hidden = true; $("note").textContent = ""; $("face").src = ok ? D.pics.yes : D.pics.no; $("face").className = "wob"; setTimeout(function () { $("face").className = ""; }, 700);
     ok ? good() : oops();
@@ -70,9 +70,9 @@
     $("res").innerHTML = h; $("res").className = "up"; $("res").hidden = false; $("next").textContent = at === 4 && !fun ? T.last : T.next; $("next").hidden = false; $("stop").hidden = !fun; $("res").focus({ preventScroll: true }); $("res").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   }
   function next() { at++; if (at >= 5 && !fun) finish(); else { if (at >= list.length) further(); window.scrollTo(0, 0); ask(); } }
-  function squares() { return marks.map(function (m) { return m ? "🟩" : "🟥"; }).join(""); }
+  function squares() { return marks.map(function (m) { return m ? "🟩" : "🟨"; }).join(""); }
   function finish() {
-    var s = marks.filter(Boolean).length; show("end"); $("score").textContent = s + "/5"; $("sq").textContent = squares(); $("sq").setAttribute("aria-label", s + "/5"); $("endpic").src = s >= 4 ? D.pics.party : s >= 2 ? D.pics.yes : D.pics.no; $("say").textContent = T.end[s < 2 ? 0 : s < 4 ? 1 : s < 5 ? 2 : 3];
+    var s = marks.filter(Boolean).length; show("end"); $("score").textContent = s + "/5"; $("score").hidden = s < 2; ALBUM(T.album, Object.keys(W).filter(function (k) { return k !== "ask"; }).map(function (k) { var w = W[k]; return me.got[k] ? { i: w[4], big: 1, l: w[2], t: w[0] + "  " + w[1] + "\n" + w[2] } : null; })); $("sq").textContent = squares(); $("sq").setAttribute("aria-label", s + "/5"); $("endpic").src = s >= 4 ? D.pics.party : s >= 2 ? D.pics.yes : D.pics.no; $("say").textContent = T.end[s < 2 ? 0 : s < 4 ? 1 : s < 5 ? 2 : 3];
     $("days").textContent = (me.days.length > 1 ? fill(T.days, me.days.length) : T.day1) + " · " + T.tom; $("share").textContent = T.share; if (s >= 4) { good(); }
   }
   function share() {
@@ -89,3 +89,11 @@
   snd(); if (me.today.d === day() && me.today.m && me.today.m.length === 5) { $("start").textContent = T.again; }
   window.WWtest = { five: five };
 })();
+/* A collection that only grows, the same in all five games. items: {i: picture or word, t: what it says} or null for not found yet. jar: take one out at a time. */
+function ALBUM(title, items, jar) {
+  var box = document.getElementById("album"), got = items.filter(Boolean); box.innerHTML = ""; box.hidden = !got.length; if (!got.length) return;
+  if (!document.getElementById("albcss")) { var c = document.createElement("style"); c.id = "albcss"; c.textContent = "#album{margin:18px 0 8px;text-align:center}#album h3{margin:0 0 8px;font-size:1.05rem;line-height:1.4}#album div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#album div button,#album div i{min-width:48px;min-height:48px;border:2px solid;border-radius:14px;background:none;font:inherit;font-weight:600;line-height:1.2;padding:4px 9px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:inherit}#album div i{opacity:.35;border-style:dashed}#album div svg{width:58px;height:58px}#album .big{font-size:1.5rem}#album button[aria-pressed=true]{outline:3px solid;outline-offset:2px}#album p{flex:0 0 100%;margin:6px 0;min-height:1.5em;text-wrap:balance;white-space:pre-line}"; document.head.appendChild(c); }
+  var h = document.createElement("h3"), d = document.createElement("div"), p = document.createElement("p"); h.textContent = title + " · " + got.length + "/" + items.length; p.setAttribute("role", "status"); box.appendChild(h); box.appendChild(d); box.appendChild(p);
+  if (jar) { var b = document.createElement("button"), last = -1; b.textContent = jar; b.onclick = function () { var n = Math.floor(Math.random() * got.length); if (n === last) n = (n + 1) % got.length; last = n; p.textContent = got[n].t; }; d.appendChild(b); return; }
+  items.forEach(function (x) { if (!x) { if (items.length <= 20) { var q = document.createElement("i"); q.textContent = "?"; d.appendChild(q); } return; } var b = document.createElement("button"); if (x.svg) b.innerHTML = x.svg; else b.textContent = x.i; if (x.big) b.className = "big"; b.setAttribute("aria-label", x.l || x.i); b.onclick = function () { [].forEach.call(d.children, function (e) { e.removeAttribute("aria-pressed"); }); b.setAttribute("aria-pressed", true); p.textContent = x.t; p.remove(); var e = b; while (e.nextElementSibling && Math.abs(e.nextElementSibling.offsetTop - b.offsetTop) < 14) e = e.nextElementSibling; e.after(p); }; d.appendChild(b); }); // it opens under the row you tapped
+}
