@@ -66,39 +66,43 @@ var DRAW = (function () {
 
 /* Your Own Sky: Echoes' daily lantern. Made by scripts/make-your-sky.cjs. Nobody can lose: every light you catch is a good one. */
 (function () {
-  var D = window.GD, T = D.t, K = KIT("your-sky", T, "/your-sky"), $ = K.$, me = K.me, NEED = 12, MOON = "#dfe8ff", GOLD = "#ffe08a", f = null, fun = false, feel = 0, got = [], seen = -1;
+  var D = window.GD, T = D.t, K = KIT("your-sky", T, "/your-sky"), $ = K.$, me = K.me, NEED = 12, MOON = "#dfe8ff", GOLD = "#ffe08a", f = null, long = false, feel = 0, got = [], seen = -1;
   me.sky = Array.isArray(me.sky) ? me.sky : [];
   function weekday() { return new Date().getDay(); }
   function mine() { return D.hex[me.born]; } function today() { return me.born === weekday() ? GOLD : D.hex[weekday()]; }
   function part(id) { ["born", "feel", "fly"].forEach(function (x) { $(x).hidden = x !== id; }); K.show("play"); }
   function fit(c) { var d = Math.min(2, window.devicePixelRatio || 1), b = c.getBoundingClientRect(); c.width = Math.round(b.width * d); c.height = Math.round(b.height * d); var g = c.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); return { g: g, W: b.width, H: b.height }; }
-  function line(k, n) { return T.feel[k][2 + n % 3]; }
+  function line(k, n) { return T.feel[k][2 + n % (T.feel[k].length - 2)]; }
   function when(d) { try { return new Date(d + "T12:00:00").toLocaleDateString(T.lang === "th" ? "th-TH" : "en-NZ", { weekday: "long", day: "numeric", month: "long" }); } catch (e) { return d; } }
 
   // ---- before the flight
   T.days7.forEach(function (n, i) { var b = document.createElement("button"); b.innerHTML = "<i></i>"; b.firstChild.style.setProperty("--c", D.hex[i]); b.appendChild(document.createTextNode(n)); b.onclick = function () { born(i); }; $("week").appendChild(b); });
-  T.feel.forEach(function (w, i) { var b = document.createElement("button"); b.innerHTML = "<span aria-hidden=true>" + w[0] + "</span>"; b.appendChild(document.createTextNode(w[1])); b.onclick = function () { feel = i; fly(); }; $("moods").appendChild(b); });
-  function born(i) { me.born = i; K.save(); K.step(3); part("feel"); }
+  T.feel.forEach(function (w, i) { var b = document.createElement("button"); b.innerHTML = "<span aria-hidden=true>" + w[0] + "</span>"; b.appendChild(document.createTextNode(w[1])); b.onclick = function () { feel = i; fly(false); }; $("moods").appendChild(b); });
+  function born(i) { me.born = i; K.save(); K.step(3); if (me.today.done) fly(true); else part("feel"); }
   $("date").onchange = function () { var p = this.value.split("-").map(Number); if (p.length === 3 && p[0] > 1900) born(new Date(p[0], p[1] - 1, p[2]).getDay()); };
 
   // ---- the flight
   function tell(s) { $("say").textContent = s; }
-  function fly() {
-    part("fly"); got = []; var z = fit($("air")), bag = [];
+  // The long flight: a new place every eight lights, and after the last one star after star. It ends when you come down.
+  function spot(n) { var l = T.places; return n < 1 ? ["", T.ground, ""] : n <= l.length ? l[n - 1] : ["✨", K.fill(T.star, n - l.length + 1), line(Math.floor(Math.random() * 8), Math.floor(Math.random() * 8))]; }
+  function rise() { f.at++; var s = spot(f.at); f.big.push({ e: s[0], x: f.W * (f.at % 2 ? .24 : .76), y: -50 }); $("left").textContent = s[1]; tell(s[2]); K.chord(); if (f.at > (me.high || 0)) { me.high = f.at; K.save(); } }
+  function fly(more) {
+    long = more; part("fly"); got = []; var z = fit($("air")), bag = [];
     [["k1", mine()], ["k2", today()], ["k3", MOON]].forEach(function (k) { $(k[0]).style.setProperty("--c", k[1]); });
-    f = { g: z.g, W: z.W, H: z.H, x: z.W / 2, to: z.W / 2, up: 0, l: [], next: .2, t: 0, last: performance.now(), s: Math.max(19, Math.min(30, z.W * .066)), auto: false, spark: [], end: 0, past: me.sky.slice(0, fun ? undefined : me.sky.length).slice(-10), bag: bag };
-    $("left").textContent = K.fill(T.lights, NEED); tell(me.born === weekday() ? T.same : T.how); $("drift").hidden = false; var mineF = f; requestAnimationFrame(function go(ms) { if (f !== mineF) return; frame(ms); requestAnimationFrame(go); });
+    f = { g: z.g, W: z.W, H: z.H, x: z.W / 2, to: z.W / 2, up: 0, l: [], next: .2, t: 0, last: performance.now(), s: Math.max(19, Math.min(30, z.W * .066)), auto: false, spark: [], end: 0, past: me.sky.slice(-10), bag: bag, at: window.GD.from || 0, big: [] };
+    $("left").textContent = long ? spot(f.at)[1] : K.fill(T.lights, NEED); $("down").hidden = !long; tell(me.born === weekday() ? T.same : T.how); $("drift").hidden = false; var mineF = f; requestAnimationFrame(function go(ms) { if (f !== mineF) return; frame(ms); requestAnimationFrame(go); });
   }
   function kind() { if (!f.bag.length) { f.bag = [0, 0, 1, 1, 2]; for (var i = 4; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = f.bag[i]; f.bag[i] = f.bag[j]; f.bag[j] = x; } } return f.bag.pop(); }
   function hue(k) { return k === 0 ? mine() : k === 1 ? today() : MOON; }
   function frame(ms) {
-    var dt = Math.min(.05, Math.max(0, (ms - f.last) / 1000)), g = f.g, W = f.W, H = f.H, y = H * .7, done = got.length >= NEED; f.last = ms; f.t += dt; f.up += dt * 46;
+    var dt = Math.min(.05, Math.max(0, (ms - f.last) / 1000)), g = f.g, W = f.W, H = f.H, y = H * .7, done = !long && got.length >= NEED; f.last = ms; f.t += dt; f.up += dt * 46;
     if (!done && (f.next -= dt) < 0) { f.next = .62 + Math.random() * .3; f.l.push({ x: 26 + Math.random() * (W - 52), y: -20, k: kind(), v: 78 + Math.random() * 34, a: Math.random() * 7 }); }
     if (f.auto && !done) { var near = null; f.l.forEach(function (p) { if (p.y < y + 10 && (!near || p.y > near.y)) near = p; }); if (near) f.to = near.x; }
     var old = f.x; f.x += (f.to - f.x) * Math.min(1, dt * 5.5); f.x = Math.max(f.s, Math.min(W - f.s, f.x)); var tilt = Math.max(-.35, Math.min(.35, (f.x - old) * .05));
     DRAW.night(g, W, H, f.up); if (f.up < 260) DRAW.hills(g, W, H, f.up * 1.2);
     // the days that are already up there go past
     f.past.forEach(function (d, i) { var py = f.up * .55 - 60 - i * 92; if (py > -60 && py < H + 60) { var px = W * (i % 2 ? .82 : .18); DRAW.lantern(g, px, py, 11, d.c, 0); g.globalAlpha = .8; g.fillStyle = "#dfe5ff"; g.font = "13px system-ui,'Leelawadee UI',sans-serif"; g.textAlign = "center"; g.fillText((T.feel[d.f] || [0, ""])[1], Math.max(50, Math.min(W - 50, px)), py + 32); g.globalAlpha = 1; } });
+    f.big = f.big.filter(function (p) { p.y += 64 * dt; g.fillStyle = "#fff"; g.font = "58px system-ui,sans-serif"; g.textAlign = "center"; g.fillText(p.e, p.x, p.y + 20); return p.y < H + 60; });
     f.l = f.l.filter(function (p) {
       p.y += p.v * dt; var dx = f.x - p.x, dy = y - p.y, r = Math.hypot(dx, dy); if (!done && r < f.s * 3) { p.x += dx * dt * 4.5; p.y += dy * dt * 4.5; }
       var c = hue(p.k); if (!done && r < f.s * 1.35) { take(p.k); for (var i = 0; i < 9; i++) f.spark.push({ x: p.x, y: p.y, a: Math.random() * 7, l: 1, c: c }); return false; }
@@ -106,10 +110,10 @@ var DRAW = (function () {
       return p.y < H + 30;
     });
     f.spark = f.spark.filter(function (p) { p.l -= dt * 1.7; if (p.l <= 0) return false; p.x += Math.cos(p.a) * 70 * dt; p.y += Math.sin(p.a) * 70 * dt; g.fillStyle = DRAW.rgba(p.c, p.l); g.beginPath(); g.arc(p.x, p.y, 2.4, 0, 7); g.fill(); return true; });
-    if (done) { f.end += dt; y -= f.end * f.end * H * .3; } DRAW.lantern(g, f.x, y + (K.calm ? 0 : Math.sin(f.t * 1.6) * 4), f.s * (1 + .18 * got.length / NEED), DRAW.mix(got.map(hue)), tilt, true);
+    if (done) { f.end += dt; y -= f.end * f.end * H * .3; } DRAW.lantern(g, f.x, y + (K.calm ? 0 : Math.sin(f.t * 1.6) * 4), f.s * (1 + .18 * Math.min(1, got.length / NEED)), DRAW.mix(got.slice(-NEED).map(hue)), tilt, true);
     if (done && f.end > 1.75) { f = null; land(); }
   }
-  function take(k) { got.push(k); K.step(k * 2 + got.length % 4); var n = NEED - got.length; $("left").textContent = K.fill(T.lights, n); if (got.length === 3) tell(f.past.length ? T.past : T.first); if (got.length === 6) tell(T.half); if (got.length === 10) tell(T.top); if (!n) { tell(""); $("drift").hidden = true; K.chord(); } }
+  function take(k) { got.push(k); K.step(k * 2 + got.length % 4); if (long) { if (got.length % 8 === 0) rise(); return; } var n = NEED - got.length; $("left").textContent = K.fill(T.lights, n); if (got.length === 3) tell(f.past.length ? T.past : T.first); if (got.length === 6) tell(T.half); if (got.length === 10) tell(T.top); if (!n) { tell(""); $("drift").hidden = true; K.chord(); } }
   function steer(e) { if (!f) return; f.auto = false; f.to = e.clientX - $("air").getBoundingClientRect().left; }
   $("air").addEventListener("pointerdown", function (e) { try { this.setPointerCapture(e.pointerId); } catch (x) {} steer(e); }); $("air").addEventListener("pointermove", steer);
   addEventListener("keydown", function (e) { if (!f || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return; e.preventDefault(); f.auto = false; f.to = Math.max(0, Math.min(f.W, f.to + (e.key === "ArrowLeft" ? -50 : 50))); });
@@ -118,15 +122,15 @@ var DRAW = (function () {
   // ---- what it became
   function land() {
     var n = [0, 0, 0]; got.forEach(function (k) { n[k]++; }); var c = DRAW.mix(got.map(hue)), m = n[2] >= 5 ? "moon" : n[0] - n[1] >= 2 ? "mine" : n[1] - n[0] >= 2 ? "today" : "even", turn = me.sky.filter(function (d) { return d.f === feel; }).length;
-    if (!fun) { me.today.done = 1; me.sky.push({ d: K.day(), f: feel, c: c, n: turn }); me.sky = me.sky.slice(-800); K.played(); }
-    K.show("res"); var z = fit($("big")); DRAW.lantern(z.g, z.W / 2, z.H / 2, 42, c, 0, true); $("mood").textContent = T.feel[feel][0] + " " + T.feel[feel][1]; $("line").textContent = line(feel, turn); $("mix").textContent = T.mix[m]; $("up").textContent = fun ? T.again : T.up; $("res").focus({ preventScroll: true });
+    { me.today.done = 1; me.sky.push({ d: K.day(), f: feel, c: c, n: turn }); me.sky = me.sky.slice(-800); K.played(); }
+    K.show("res"); var z = fit($("big")); DRAW.lantern(z.g, z.W / 2, z.H / 2, 42, c, 0, true); $("mood").textContent = T.feel[feel][0] + " " + T.feel[feel][1]; $("line").textContent = line(feel, turn); $("mix").textContent = T.mix[m]; $("up").textContent = T.up; $("res").focus({ preventScroll: true });
   }
   function remember(i) { seen = i; var z = fit($("stars")); DRAW.sky(z.g, z.W, z.H, me.sky, i); var d = me.sky[i]; $("mem").textContent = d ? when(d.d) + ": " + (T.feel[d.f] || ["", ""])[1] + ". " + line(d.f, d.n || 0) : ""; }
-  function finish() { f = null; $("many").textContent = me.sky.length === 1 ? T.n1 : K.fill(T.n, me.sky.length); $("days").textContent = K.daysText(); $("share").textContent = T.share; K.show("end"); remember(me.sky.length - 1); $("end").focus({ preventScroll: true }); }
-  function begin() { var t = K.day(); if (me.today.d !== t) { me.today = { d: t }; K.save(); K.count("open"); } if (me.today.done && me.sky.length) { finish(); return; } fun = false; part(me.born === undefined ? "born" : "feel"); }
+  function finish() { f = null; $("many").textContent = me.sky.length === 1 ? T.n1 : K.fill(T.n, me.sky.length); $("days").textContent = K.daysText(); $("share").textContent = T.share; $("high").textContent = me.high ? K.fill(T.high, spot(me.high)[1]) : ""; K.show("end"); remember(me.sky.length - 1); $("end").focus({ preventScroll: true }); }
+  function begin() { var t = K.day(); if (me.today.d !== t) { me.today = { d: t }; K.save(); K.count("open"); } if (me.today.done && me.sky.length) { finish(); return; } part(me.born === undefined ? "born" : "feel"); }
   $("stars").onclick = function (e) { var b = this.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, best = -1, r = 60; DRAW.places(me.sky.length, b.width, b.height).forEach(function (p, i) { var d = Math.hypot(p.x - x, p.y - y); if (d < r) { r = d; best = i; } }); if (best >= 0) { K.step(best % 9); remember(best); } };
   addEventListener("resize", function () { if (!$("end").hidden) remember(seen); });
-  $("start").onclick = begin; $("up").onclick = finish; $("more").onclick = function () { fun = true; part("feel"); }; $("other").onclick = function () { fun = true; part("born"); };
+  $("start").onclick = begin; $("up").onclick = finish; $("more").onclick = function () { fly(true); }; $("down").onclick = finish; $("other").onclick = function () { part("born"); };
   $("save").onclick = function () {
     var c = document.createElement("canvas"), g; c.width = 1080; c.height = 1350; g = c.getContext("2d"); DRAW.sky(g, 1080, 1350, me.sky, -1); g.fillStyle = "#dfe5ff"; g.textAlign = "center"; g.font = "600 34px system-ui,'Leelawadee UI',sans-serif"; g.fillText(T.sky + " · kea.today/your-sky", 540, 1322);
     c.toBlob(function (b) { var file = null; try { file = new File([b], "my-sky.png", { type: "image/png" }); } catch (e) {} if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; } var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "my-sky.png"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 9000); }, "image/png"); K.count("share");

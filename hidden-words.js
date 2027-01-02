@@ -55,19 +55,19 @@ var ENGINE = (function () {
 
 /* What's Hiding in the Word? Spoken's daily game. Made by scripts/make-hidden-words.cjs. */
 (function () {
-  var D = window.GD, T = D.t, K = KIT("hidden-words", T, "/hidden-words"), $ = K.$, me = K.me, E = ENGINE, W = T.words, names = Object.keys(T.boxes), q, n, miss, hits, fun = false, done = false;
+  var D = window.GD, T = D.t, K = KIT("hidden-words", T, "/hidden-words"), $ = K.$, me = K.me, E = ENGINE, W = T.words, names = Object.keys(T.boxes), q, n, miss, hits, fun = false, done = false, met = {};
   function pop(e, c) { e.classList.remove("pop", "no"); void e.offsetWidth; e.classList.add(c); }
   function keep() { if (!fun) { me.today.n = hits.length; me.today.hits = hits; K.save(); } }
-  function deal(seed) { q = fun ? E.pick(W, names, seed) : E.today(W, names, seed); }
+  function deal(seed) { q = fun ? E.pick(W, names, seed, met) : E.today(W, names, seed); }
   function word() {
-    var w = W[q.words[n][0]]; miss = 0; done = false; $("of").textContent = K.fill(T.of, n + 1); $("word").textContent = w.w; $("gloss").textContent = w.th; $("gloss").hidden = !w.th; $("say").textContent = T.ask; $("story").textContent = ""; $("story").hidden = true; $("next").hidden = true; $("boxes").hidden = false; pop($("entry"), "pop");
+    var w = W[q.words[n][0]]; miss = 0; done = false; $("of").textContent = fun ? K.fill(T.so, me.opened || 0) : K.fill(T.of, n + 1); $("stop").hidden = true; $("word").textContent = w.w; $("gloss").textContent = w.th; $("gloss").hidden = !w.th; $("say").textContent = T.ask; $("story").textContent = ""; $("story").hidden = true; $("next").hidden = true; $("boxes").hidden = false; pop($("entry"), "pop");
     [].forEach.call($("boxes").children, function (b, i) { var x = T.boxes[q.boxes[i]]; b.className = ""; b.disabled = false; b.innerHTML = ""; var s = document.createElement("span"); s.textContent = x[0]; s.setAttribute("aria-hidden", "true"); b.appendChild(s); b.appendChild(document.createTextNode(x[1])); });
   }
   function guess(i) {
     if (done) return; var b = $("boxes").children[i], w = q.words[n]; if (b.disabled) return;
     if (q.boxes[i] !== w[1]) { miss++; b.disabled = true; b.className = "not"; pop($("entry"), "no"); K.note(165, .3, .1, "triangle"); $("say").textContent = K.one(T.wrong, n + miss); return; }
-    done = true; hits.push(miss ? 0 : 1); keep(); b.className = "yes"; K.step(n + 2); setTimeout(function () { K.step(n + 4); }, 110); [].forEach.call($("boxes").children, function (x) { x.disabled = true; if (x !== b) x.className = "not"; });
-    $("say").textContent = K.one(miss ? T.later : T.right, n) + " " + T.boxes[w[1]][0]; $("story").textContent = W[w[0]].s; $("story").hidden = false; $("next").textContent = n === 7 ? T.last : T.next; $("next").hidden = false; $("next").focus({ preventScroll: true }); $("next").scrollIntoView({ block: "nearest" });
+    done = true; hits.push(miss ? 0 : 1); if (fun) { met[w[0]] = 1; if (Object.keys(met).length > W.length - 16) met = {}; me.opened = (me.opened || 0) + 1; K.save(); $("of").textContent = K.fill(T.so, me.opened); $("stop").hidden = false; } keep(); b.className = "yes"; K.step(n + 2); setTimeout(function () { K.step(n + 4); }, 110); [].forEach.call($("boxes").children, function (x) { x.disabled = true; if (x !== b) x.className = "not"; });
+    $("say").textContent = K.one(miss ? T.later : T.right, n) + " " + T.boxes[w[1]][0]; $("story").textContent = W[w[0]].s; $("story").hidden = false; $("next").textContent = n === 7 && !fun ? T.last : T.next; $("next").hidden = false; $("next").focus({ preventScroll: true }); $("next").scrollIntoView({ block: "nearest" });
   }
   function start(seed, had) { hits = had || []; n = hits.length; deal(seed); K.show("play"); word(); }
   function read(i) { var w = q.words[i], x = W[w[0]]; $("read").textContent = T.boxes[w[1]][0] + " " + x.w + (x.th ? " (" + x.th + ")" : "") + ": " + x.s; [].forEach.call($("list").children, function (b, k) { b.setAttribute("aria-pressed", k === i); }); }
@@ -77,8 +77,9 @@ var ENGINE = (function () {
   }
   function begin() { fun = false; var t = K.day(), s = K.dayNumber(t); if (me.today.d !== t || !Array.isArray(me.today.hits)) { me.today = { d: t, hits: [], n: 0 }; K.save(); K.count("open"); } if (me.today.hits.length >= 8) { hits = me.today.hits.slice(0, 8); deal(s); finish(); } else start(s, me.today.hits.slice()); }
   $("boxes").onclick = function (e) { var b = e.target.closest("button"); if (b) guess([].indexOf.call($("boxes").children, b)); };
-  $("start").onclick = begin; $("next").onclick = function () { if (n === 7) { if (!fun) K.played(); finish(); } else { n++; word(); window.scrollTo(0, 0); } };
-  $("more").onclick = function () { fun = true; start(100000 + Math.floor(Math.random() * 900000)); };
+  $("start").onclick = begin; $("next").onclick = function () { if (n === 7 && fun) { further(); window.scrollTo(0, 0); } else if (n === 7) { K.played(); finish(); } else { n++; word(); window.scrollTo(0, 0); } };
+  function further() { fun = true; start(100000 + Math.floor(Math.random() * 900000)); }
+  $("more").onclick = function () { met = {}; q.words.forEach(function (w) { met[w[0]] = 1; }); further(); }; $("stop").onclick = begin;
   $("share").onclick = function () { var h = hits.reduce(function (a, b) { return a + b; }, 0); K.share(T.title + " 📖\n" + K.fill(T.shareText, h) + "\n" + hits.map(function (x) { return x ? "🟩" : "🟨"; }).join("")); };
   if (me.today.d === K.day() && Array.isArray(me.today.hits)) $("start").textContent = me.today.hits.length >= 8 ? T.again : me.today.hits.length ? T.cont : T.start;
 })();

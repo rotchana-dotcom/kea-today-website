@@ -35,38 +35,45 @@
   function svg(k) { return '<svg viewBox="0 0 48 25" aria-hidden="true"><path d="' + LINE[k] + '" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'; }
 
   // ---- the game
-  var list, at, marks, fun, turn;
+  var list, at, marks, fun, turn, row = 0;
   function show(id) { ["home", "play", "end"].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo(0, 0); }
-  function dots() { $("dots").innerHTML = list.map(function (_, i) { return '<li class="' + (marks[i] === 1 ? "y" : marks[i] === 0 ? "n" : i === at ? "on" : "") + '"></li>'; }).join(""); $("of").textContent = fill(T.of, at + 1); }
+  function dots() { $("dots").hidden = fun; if (fun) { $("of").textContent = fill(T.row, row) + (me.best ? " · " + fill(T.best, me.best) : ""); return; } $("dots").innerHTML = list.map(function (_, i) { return '<li class="' + (marks[i] === 1 ? "y" : marks[i] === 0 ? "n" : i === at ? "on" : "") + '"></li>'; }).join(""); $("of").textContent = fill(T.of, at + 1); }
   function begin() { fun = false; var t = day(); if (me.today.d !== t) { me.today = { d: t, m: [] }; save(); count("open"); } list = five(t); marks = me.today.m.slice(); at = marks.length; if (at >= 5) return finish(); show("play"); ask(); }
-  function forFun() { fun = true; var t = five(day()); list = mix(R.map(function (_, i) { return i; }).filter(function (i) { return t.indexOf(i) < 0; }), Math.random).slice(0, 5); marks = []; at = 0; show("play"); ask(); }
+  function forFun() { fun = true; list = []; marks = []; at = 0; row = 0; further(); show("play"); ask(); }
+  /** A story and a quick one in turn; every story comes by before one comes back, today's five last. */
+  function further() {
+    var t = five(day()), all = R.map(function (_, i) { return i; }), last = list.slice(-6), ring = mix(all, Math.random).sort(function (a, b) { return (t.indexOf(a) >= 0) - (t.indexOf(b) >= 0); }); if (last.length) ring = ring.filter(function (i) { return last.indexOf(i) < 0; }).concat(ring.filter(function (i) { return last.indexOf(i) >= 0; }));
+    ring.forEach(function (i, n) { list.push(i); var r = R[ring[(n + 9) % ring.length]], k = [r.g, r.b, r.o].filter(function (x) { return x !== "ask"; }), g = k[Math.floor(Math.random() * k.length)], rest = [r.g, r.b, r.o].filter(function (x) { return x !== g; }); list.push({ g: g, b: rest[0], o: rest[1], quick: 1 }); });
+  }
   function ask() {
-    var r = R[list[at]], hard = !TH && me.days.length >= 4, keys = mix([r.g, r.b, r.o], fun ? Math.random : rnd(dayNumber(day()) * 31 + at * 977 + 5)); turn = { r: r, done: false };
-    dots(); $("play").className = ""; $("res").hidden = true; $("tip").hidden = true; $("next").hidden = true; $("hint").hidden = false; $("hint").disabled = false;
+    var r = list[at].quick ? list[at] : R[list[at]], hard = !TH && me.days.length >= 4, keys = mix([r.g, r.b, r.o], fun ? Math.random : rnd(dayNumber(day()) * 31 + at * 977 + 5)); turn = { r: r, done: false };
+    dots(); $("play").className = r.quick ? "quick" : ""; $("res").hidden = true; $("tip").hidden = true; $("next").hidden = $("stop").hidden = true; $("hint").hidden = false; $("hint").disabled = false;
     $("face").src = D.pics.ask;
-    if (TH) { $("small").textContent = T.say; $("line").textContent = "“" + r.l + "”"; $("pic").textContent = ""; $("q").textContent = T.q; }
+    if (r.quick) { $("small").textContent = T.quick; $("line").innerHTML = TH ? "<span lang=en>" + esc(W[r.g][2]) + "</span>" : '<span lang="th">' + W[r.g][0] + "</span><br><small>" + W[r.g][1] + "</small>"; $("pic").textContent = ""; $("q").textContent = ""; }
+    else if (TH) { $("small").textContent = T.say; $("line").textContent = "“" + r.l + "”"; $("pic").textContent = ""; $("q").textContent = T.q; }
     else { $("small").textContent = T.say; $("line").textContent = r.w; $("pic").textContent = W[r.g][4]; $("q").textContent = ""; }
-    $("note").textContent = TH ? "" : hard ? T.hard : T.humOn;
-    $("opts").innerHTML = keys.map(function (k) { var w = W[k]; return '<div class="row"><button class="opt" data-k="' + k + '">' + (TH ? "<b>" + esc(w[2]) + "</b><em hidden>" + w[4] + "</em>" : '<b lang="th">' + w[0] + "</b><i" + (hard ? " hidden" : "") + ">" + w[1] + "</i><em hidden>" + w[4] + "</em>") + "</button>" + (TH ? "" : '<button class="hum" data-h="' + w[3] + '" aria-label="' + esc(fill(T.hum, w[1])) + '">' + svg(w[3]) + "</button>") + "</div>"; }).join("");
+    $("note").textContent = TH || r.quick ? "" : hard ? T.hard : T.humOn;
+    $("opts").innerHTML = keys.map(function (k) { var w = W[k]; return '<div class="row"><button class="opt" data-k="' + k + '">' + (r.quick && TH ? '<b lang="th">' + w[0] + "</b><em hidden>" + w[4] + "</em>" : TH || r.quick ? "<b>" + esc(w[2]) + "</b><em hidden>" + w[4] + "</em>" : '<b lang="th">' + w[0] + "</b><i" + (hard ? " hidden" : "") + ">" + w[1] + "</i><em hidden>" + w[4] + "</em>") + "</button>" + (TH || r.quick ? "" : '<button class="hum" data-h="' + w[3] + '" aria-label="' + esc(fill(T.hum, w[1])) + '">' + svg(w[3]) + "</button>") + "</div>"; }).join("");
   }
   function pick(b) {
     if (turn.done) return; turn.done = true; var r = turn.r, k = b.getAttribute("data-k"), ok = k === r.g, w = W[k], g = W[r.g];
-    marks.push(ok ? 1 : 0); if (!fun) { me.today.m = marks.slice(); if (marks.length === 5 && me.days.indexOf(day()) < 0) { me.days.push(day()); me.days = me.days.slice(-800); count("word"); } save(); }
-    dots(); $("play").className = "done"; [].forEach.call($("opts").querySelectorAll(".opt"), function (o) { var q = o.getAttribute("data-k"); if (q === r.g) o.classList.add("good"); else if (o === b) o.classList.add("bad"); [].forEach.call(o.querySelectorAll("[hidden]"), function (e) { e.hidden = false; }); });
+    marks.push(ok ? 1 : 0); if (fun) { row = ok ? row + 1 : 0; if (row > (me.best || 0)) { me.best = row; save(); } } if (!fun) { me.today.m = marks.slice(); if (marks.length === 5 && me.days.indexOf(day()) < 0) { me.days.push(day()); me.days = me.days.slice(-800); count("word"); } save(); }
+    dots(); $("play").className = r.quick ? "quick done" : "done"; [].forEach.call($("opts").querySelectorAll(".opt"), function (o) { var q = o.getAttribute("data-k"); if (q === r.g) o.classList.add("good"); else if (o === b) o.classList.add("bad"); [].forEach.call(o.querySelectorAll("[hidden]"), function (e) { e.hidden = false; }); });
     $("hint").hidden = true; $("tip").hidden = true; $("note").textContent = ""; $("face").src = ok ? D.pics.yes : D.pics.no; $("face").className = "wob"; setTimeout(function () { $("face").className = ""; }, 700);
     ok ? good() : oops();
-    var h = '<div class="what"><span class="pop" aria-hidden="true">' + w[4] + "</span><div><h2>" + esc(ok ? T.yes[(list[at] + at) % T.yes.length] : TH ? (k === r.b ? T.lit : T.near) : T.near) + "</h2>" + (ok ? "" : "<p>" + esc(T.got) + " <b>" + esc(TH ? r.m[k] : w[2]) + "</b></p>") + "</div></div>";
-    h += '<div class="ans">' + (ok && !TH ? "" : "<span>" + esc(T.right) + "</span>") + '<b lang="th">' + g[0] + "</b><i>" + g[1] + "</i>" + svg(g[3]) + "<span>" + esc(g[2]) + "</span></div>";
+    var h = '<div class="what"><span class="pop" aria-hidden="true">' + w[4] + "</span><div><h2>" + esc(ok ? T.yes[(at * 3 + (me.best || 0)) % T.yes.length] : TH && !r.quick ? (k === r.b ? T.lit : T.near) : T.near) + "</h2>" + (ok ? "" : r.quick ? '<p><b lang="th">' + w[0] + "</b> = " + esc(w[2]) + "</p>" : "<p>" + esc(T.got) + " <b>" + esc(TH ? r.m[k] : w[2]) + "</b></p>") + "</div></div>";
+    h += '<div class="ans">' + (ok && (!TH || r.quick) ? "" : "<span>" + esc(r.quick ? T.answer : T.right) + "</span>") + '<b lang="th">' + g[0] + "</b><i>" + g[1] + "</i>" + svg(g[3]) + "<span>" + esc(g[2]) + "</span></div>";
+    if (!r.quick) {
     h += "<h3>" + esc(T.story) + (r.real ? '<span class="real">' + esc(T.real) + "</span>" : "") + "</h3><p>" + esc(r.s) + "</p>";
     h += '<div class="kea"><img src="' + D.pics[ok ? "keaYes" : "keaNo"] + '" alt=""><p>' + esc(r.k) + "</p></div>";
-    h += TH ? "<h3>" + esc(T.use) + '</h3><p><b lang="en">' + esc(r.u[0]) + "</b><br>" + esc(r.u[1]) + "<br>" + esc(r.u[2]) + "</p>" : '<p style="margin-top:12px">' + esc(r.t) + '</p><p style="margin-top:8px"><b lang="th">' + esc(r.u[0]) + "</b> <i>" + esc(r.u[1]) + "</i><br>" + esc(r.u[2]) + "</p>";
-    $("res").innerHTML = h; $("res").className = "up"; $("res").hidden = false; $("next").textContent = at === 4 ? T.last : T.next; $("next").hidden = false; $("res").focus({ preventScroll: true }); $("res").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    h += TH ? "<h3>" + esc(T.use) + '</h3><p><b lang="en">' + esc(r.u[0]) + "</b><br>" + esc(r.u[1]) + "<br>" + esc(r.u[2]) + "</p>" : '<p style="margin-top:12px">' + esc(r.t) + '</p><p style="margin-top:8px"><b lang="th">' + esc(r.u[0]) + "</b> <i>" + esc(r.u[1]) + "</i><br>" + esc(r.u[2]) + "</p>"; }
+    $("res").innerHTML = h; $("res").className = "up"; $("res").hidden = false; $("next").textContent = at === 4 && !fun ? T.last : T.next; $("next").hidden = false; $("stop").hidden = !fun; $("res").focus({ preventScroll: true }); $("res").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   }
-  function next() { at++; if (at >= 5) finish(); else { window.scrollTo(0, 0); ask(); } }
+  function next() { at++; if (at >= 5 && !fun) finish(); else { if (at >= list.length) further(); window.scrollTo(0, 0); ask(); } }
   function squares() { return marks.map(function (m) { return m ? "🟩" : "🟥"; }).join(""); }
   function finish() {
     var s = marks.filter(Boolean).length; show("end"); $("score").textContent = s + "/5"; $("sq").textContent = squares(); $("sq").setAttribute("aria-label", s + "/5"); $("endpic").src = s >= 4 ? D.pics.party : s >= 2 ? D.pics.yes : D.pics.no; $("say").textContent = T.end[s < 2 ? 0 : s < 4 ? 1 : s < 5 ? 2 : 3];
-    $("days").textContent = fun ? "" : (me.days.length > 1 ? fill(T.days, me.days.length) : T.day1) + " · " + T.tom; $("share").hidden = fun; $("share").textContent = T.share; if (s >= 4) { good(); }
+    $("days").textContent = (me.days.length > 1 ? fill(T.days, me.days.length) : T.day1) + " · " + T.tom; $("share").textContent = T.share; if (s >= 4) { good(); }
   }
   function share() {
     var text = T.title + " 🥝 " + marks.filter(Boolean).length + "/5\n" + squares(), url = "https://www.kea.today/wrong-word" + (TH ? "-th" : "") + "?src=share"; count("share");
@@ -74,8 +81,8 @@
     function ok() { $("share").textContent = T.copied; } try { navigator.clipboard.writeText(text + "\n" + url).then(ok, function () { window.prompt(T.share, text + " " + url); }); } catch (e) { window.prompt(T.share, text + " " + url); }
   }
   function snd() { $("snd").textContent = on ? "🔊" : "🔇"; $("snd").setAttribute("aria-pressed", on); }
-  $("start").onclick = begin; $("next").onclick = next; $("share").onclick = share; $("more").onclick = forFun; $("snd").onclick = function () { on = !on; me.sound = on ? 1 : 0; save(); snd(); };
-  $("hint").onclick = function () { if (TH) { [].forEach.call($("opts").querySelectorAll("em"), function (e) { e.hidden = false; }); } else { $("tiptext").textContent = turn.r.t; $("tip").hidden = false; [].forEach.call($("opts").querySelectorAll("i"), function (e) { e.hidden = false; }); } $("hint").hidden = true; };
+  $("start").onclick = begin; $("next").onclick = next; $("share").onclick = share; $("more").onclick = forFun; $("stop").onclick = function () { fun = false; list = five(day()); marks = me.today.m.slice(); finish(); }; $("snd").onclick = function () { on = !on; me.sound = on ? 1 : 0; save(); snd(); };
+  $("hint").onclick = function () { if (TH || turn.r.quick) { [].forEach.call($("opts").querySelectorAll("em"), function (e) { e.hidden = false; }); } else { $("tiptext").textContent = turn.r.t; $("tip").hidden = false; [].forEach.call($("opts").querySelectorAll("i"), function (e) { e.hidden = false; }); } $("hint").hidden = true; };
   $("opts").onclick = function (e) { var h = e.target.closest(".hum"), o = e.target.closest(".opt"); if (h) { note(TUNE[h.getAttribute("data-h")], .8, .16); h.classList.add("on"); setTimeout(function () { h.classList.remove("on"); }, 800); } else if (o) pick(o); };
   [].forEach.call(document.querySelectorAll("#end a"), function (a) { a.addEventListener("click", function () { count("shop"); }); });
   D.keep = Object.keys(D.pics).map(function (k) { var i = new Image(); i.src = D.pics[k]; return i; }); // fetched early, so no face is late on a slow phone

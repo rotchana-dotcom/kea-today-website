@@ -53,16 +53,23 @@ var ENGINE = (function () {
 
 /* Pull the Word That Hurts: Mind's daily game. Made by scripts/make-pull-word.cjs. */
 (function () {
-  var T = window.GD.t, K = KIT("pull-word", T, "/pull-word"), $ = K.$, me = K.me, E = ENGINE, g, own = false, busy = false, miss = 0, FALL = K.calm ? 0 : 560;
-  /** Three a day, the same for everybody; all 24 before one comes back. */
-  function which(seed, r) { return (seed % 8) * 3 + r; }
-  function keep() { if (!own) { me.today.g = { r: g.r, out: g.out }; K.save(); } }
+  var T = window.GD.t, K = KIT("pull-word", T, "/pull-word"), $ = K.$, me = K.me, E = ENGINE, g, own = false, long = false, run = 0, busy = false, miss = 0, FALL = K.calm ? 0 : 560;
+  /** Three a day, the same for everybody; all of them before one comes back. */
+  function which(seed, r) { return (seed * 3 + r) % T.thoughts.length; }
+  /** Keep playing: one word out at first, then two, three and four; always the one you have met least. */
+  function further() {
+    var need = run < 3 ? 1 : run < 7 ? 2 : run < 11 ? 3 : run % 4 === 3 ? 2 : run % 2 ? 3 : 4, met = me.met = me.met || {}, l = T.thoughts.map(function (t, i) { return i; }).filter(function (i) { return me.today.k.indexOf(i) < 0 && i !== (g && g.i); }), best = 1e9, pool = [];
+    function cost(i) { return (met[i] || 0) * 10 + Math.abs(T.thoughts[i].x.length - need); } l.forEach(function (i) { best = Math.min(best, cost(i)); }); pool = l.filter(function (i) { return cost(i) === best; }); var i = pool[Math.floor(Math.random() * pool.length)];
+    own = false; long = true; g = { i: i, t: T.thoughts[i], out: {} }; busy = false; total(); screen(false); K.show("play"); hang(); ask();
+  }
+  function total() { var n = me.total || 0; $("of").textContent = n === 1 ? T.total1 : K.fill(T.total, n); }
+  function keep() { if (!own && !long) { me.today.g = { r: g.r, out: g.out }; K.save(); } }
   function tell(s, oops) { $("say").textContent = s; $("say").className = oops ? "oops" : ""; }
   function left() { return g.t.x.filter(function (i) { return !g.out[i]; }).length; }
-  function ask() { var n = left(); tell(own ? T.ownHow : n < g.t.x.length ? T.one : n === 1 ? T.how : n === 2 ? T.how2 : T.how3); }
+  function ask() { var n = left(); tell(own ? T.ownHow : n < g.t.x.length ? T.one : n === 1 ? T.how : n === 2 ? T.how2 : n === 3 ? T.how3 : T.how4); }
   function hang() { $("rail").innerHTML = ""; $("rail").className = ""; g.t.w.forEach(function (w, i) { var b = document.createElement("button"); b.textContent = w.replace("_", ""); if (g.out[i]) b.className = "gone"; b.onclick = function () { pull(i); }; $("rail").appendChild(b); }); }
   function screen(form) { $("own").hidden = !form; ["say", "rail"].forEach(function (i) { $(i).hidden = form; }); $("tools").hidden = form || !own; $("hint").hidden = own; }
-  function start(r, out) { own = false; var i = which(K.dayNumber(K.day()), r); g = { r: r, i: i, t: T.thoughts[i], out: out || {} }; busy = false; $("of").textContent = K.fill(T.of, r + 1); screen(false); K.show("play"); hang(); ask(); keep(); if (!left()) win(); }
+  function start(r, out) { own = long = false; var i = which(K.dayNumber(K.day()), r); g = { r: r, i: i, t: T.thoughts[i], out: out || {} }; busy = false; $("of").textContent = K.fill(T.of, r + 1); screen(false); K.show("play"); hang(); ask(); keep(); if (!left()) win(); }
   function off(i, then) { var b = $("rail").children[i]; b.classList.remove("see", "back"); b.classList.add("fall"); K.note(own || g.t.x.indexOf(i) >= 0 ? 392 : 196, .3, .1, "triangle"); setTimeout(function () { b.classList.add("gone"); b.classList.remove("fall"); then(b); }, FALL); }
   function pull(i) {
     if (busy || g.out[i]) return; var mine = g;
@@ -70,22 +77,24 @@ var ENGINE = (function () {
     [].forEach.call($("rail").children, function (b) { b.classList.remove("see"); });
     if (g.t.x.indexOf(i) >= 0) { g.out[i] = 1; keep(); off(i, function () { if (g !== mine || g.won) return; if (left()) { K.step(4); ask(); return; } g.won = busy = true; $("rail").className = "won"; tell(""); K.chord(); setTimeout(function () { if (g === mine) win(); }, K.calm ? 300 : 1300); }); return; }
     // A wrong word: read what is left, have a laugh, and hang it back.
-    busy = true; off(i, function (b) { if (g !== mine) return; tell(g.t.r[i] || K.one(T.odd, miss++), true); setTimeout(function () { if (g !== mine) return; b.classList.remove("gone"); b.classList.add("back"); busy = false; }, K.calm ? 1200 : 1900); });
+    busy = true; off(i, function (b) { if (g !== mine) return; var gap = {}; for (var k in g.out) gap[k] = g.out[k]; gap[i] = 1; tell(g.t.r[i] || K.one(T.odd, miss++ + g.i).replace("{s}", E.say(g.t.w, gap, T.lang)), true); setTimeout(function () { if (g !== mine) return; b.classList.remove("gone"); b.classList.add("back"); busy = false; }, K.calm ? 1200 : 1900); });
   }
   function result(was, now, note) { $("old").textContent = was; $("line").textContent = now; $("what").textContent = note; K.show("res"); $("res").focus({ preventScroll: true }); }
   function win() {
+    me.total = (me.total || 0) + 1; me.met = me.met || {}; me.met[g.i] = (me.met[g.i] || 0) + 1;
+    if (long) { run++; K.save(); $("next").textContent = T.nextOne; $("back").textContent = T.stop; $("back").hidden = false; result(E.say(g.t.w, {}, T.lang), E.say(g.t.w, g.out, T.lang), g.t.n); return; }
     me.today.k[g.r] = g.i; me.today.g = null; if (g.r === 2) K.played(); K.save(); $("next").textContent = g.r === 2 ? T.last : T.next; $("back").hidden = true;
     result(E.say(g.t.w, {}, T.lang), E.say(g.t.w, g.out, T.lang), g.t.n);
   }
   function kind(i) { var t = T.thoughts[i], o = {}; t.x.forEach(function (x) { o[x] = 1; }); return E.say(t.w, o, T.lang); }
-  function finish() { own = false; $("lines").innerHTML = ""; me.today.k.forEach(function (k) { var b = document.createElement("blockquote"); b.textContent = kind(k); $("lines").appendChild(b); }); $("days").textContent = K.daysText(); $("share").textContent = T.share; K.show("end"); $("end").focus({ preventScroll: true }); }
+  function finish() { own = long = false; run = 0; $("lines").innerHTML = ""; me.today.k.forEach(function (k) { var b = document.createElement("blockquote"); b.textContent = kind(k); $("lines").appendChild(b); }); $("days").textContent = K.daysText(); $("share").textContent = T.share; K.show("end"); $("end").focus({ preventScroll: true }); }
   function begin() { var t = K.day(); if (me.today.d !== t || !Array.isArray(me.today.k)) { me.today = { d: t, k: [], g: null }; K.save(); K.count("open"); } var n = me.today.k.length, o = me.today.g; if (n >= 3) finish(); else start(n, o && o.r === n ? o.out : null); }
-  function form() { own = true; $("of").textContent = T.own; $("text").value = ""; screen(true); K.show("play"); }
+  function form() { own = true; long = false; $("of").textContent = T.own; $("text").value = ""; screen(true); K.show("play"); }
   $("hang").onclick = function () { var w = E.cut($("text").value.slice(0, 90)); if (w.length < 2) { $("text").focus(); return; } g = { t: { w: w, x: [], r: {} }, out: {}, order: [] }; busy = false; screen(false); hang(); ask(); $("undo").disabled = true; window.scrollTo(0, 0); };
   $("undo").onclick = function () { if (busy || !g.order.length) return; var i = g.order.pop(), b = $("rail").children[i]; g.out[i] = 0; b.className = "back"; $("undo").disabled = !g.order.length; };
-  $("done").onclick = function () { if (busy) return; var l = /[\u0e01-\u0e59]/.test(g.t.w.join("")) ? "th" : "en"; K.chord(); $("next").textContent = T.another; $("back").hidden = false; result(E.say(g.t.w, {}, l), E.say(g.t.w, g.out, l), T.ownNote); };
+  $("done").onclick = function () { if (busy) return; var l = /[\u0e01-\u0e59]/.test(g.t.w.join("")) ? "th" : "en"; K.chord(); $("next").textContent = T.another; $("back").textContent = T.again; $("back").hidden = false; result(E.say(g.t.w, {}, l), E.say(g.t.w, g.out, l), T.ownNote); };
   $("hint").onclick = function () { if (busy) return; for (var k = 0; k < g.t.x.length; k++) if (!g.out[g.t.x[k]]) { $("rail").children[g.t.x[k]].classList.add("see"); return; } };
-  $("start").onclick = begin; $("next").onclick = function () { if (own) form(); else if (me.today.k.length >= 3) finish(); else start(me.today.k.length); }; $("back").onclick = finish; $("more").onclick = form;
+  $("start").onclick = begin; $("next").onclick = function () { if (long) further(); else if (own) form(); else if (me.today.k.length >= 3) finish(); else start(me.today.k.length); }; $("back").onclick = finish; $("more").onclick = form; $("keep").onclick = function () { run = 0; further(); };
   $("share").onclick = function () { K.share(T.title + " 🧵\n" + T.shareText + "\n" + me.today.k.map(function (k) { return "· " + kind(k); }).join("\n")); };
   if (me.today.d === K.day() && me.today.k) { if (me.today.k.length >= 3) $("start").textContent = T.again; else if (me.today.k.length || me.today.g) $("start").textContent = T.cont; }
 })();

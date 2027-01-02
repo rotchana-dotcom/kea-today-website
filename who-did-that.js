@@ -1,6 +1,6 @@
 /* The rules of "Who Did That?!": things in crates, four to a crate. Used by the page and by the tests. */
 var ENGINE = (function () {
-  var CAP = 4, ROUNDS = [{ k: 3, e: 2 }, { k: 4, e: 2 }, { k: 5, e: 2 }], KINDS = 7;
+  var CAP = 4, ROUNDS = [{ k: 3, e: 2 }, { k: 4, e: 2 }, { k: 5, e: 2 }, { k: 6, e: 2 }], KINDS = 7;
   function rnd(s) { s = s >>> 0; return function () { s = (s + 0x6d2b79f5) >>> 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function mix(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   function copy(c) { return c.map(function (x) { return x.slice(); }); }
@@ -69,7 +69,7 @@ var ENGINE = (function () {
   function laugh(el) { [0, 1, 2, 3, 4, 5].forEach(function (i) { setTimeout(function () { beep(1250 - i * 70, 820 - i * 60, .1, .07, "sawtooth"); }, i * 125); }); if (el) { el.classList.remove("ha"); void el.offsetWidth; el.classList.add("ha"); } }
 
   // ---- the game. g = the round being played; it is kept after every move, so closing the page loses nothing.
-  var g, pick = -1, past = [], busy = false, fun = false, plan = [], tips = 0, pokes = 0, said = 0, nopes = 0;
+  var g, pick = -1, past = [], busy = false, fun = false, plan = [], tips = 0, pokes = 0, said = 0, nopes = 0, deep = 0;
   function show(id) { ["home", "play", "res", "end"].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo(0, 0); }
   function keep() { if (!fun) { me.today.g = g; save(); } }
   function kea(el, how) { el.innerHTML = D.kea[how]; }
@@ -86,7 +86,7 @@ var ENGINE = (function () {
       var b = el.children[i]; b.className = "crate" + (E.full(x) ? " full" : "") + (i === pick ? " on" : pick >= 0 && E.can(g.c, pick, i) ? " can" : ""); b.setAttribute("aria-pressed", i === pick); b.setAttribute("aria-label", name(x, i));
       b.innerHTML = x.map(function (k, j) { return D.things[k].replace('class="it"', 'class="it' + (i === pick && j >= x.length - top ? " up" : "") + '"'); }).join("");
     });
-    $("of").textContent = fun ? "" : fill(T.of, g.r + 1); $("moves").textContent = fill(T.moves, g.n); $("undo").disabled = !past.length; $("redo").disabled = !g.n;
+    $("of").textContent = fun ? fill(T.mess, (me.mess || 0) + 1) : fill(T.of, g.r + 1); $("moves").textContent = fill(T.moves, g.n); $("undo").disabled = !past.length; $("redo").disabled = !g.n;
   }
   function run(x) { var n = x.length ? 1 : 0; while (n < x.length && x[x.length - 1 - n] === x[x.length - 1]) n++; return n; }
   function box(i, j) { var c = $("crates").children[i]; return (c.querySelectorAll(".it")[j] || c).getBoundingClientRect(); }
@@ -125,7 +125,7 @@ var ENGINE = (function () {
     busy = false; var it = g.took === null ? g.c.filter(function (x) { return x.length; })[0][0] : g.took; if (!fun) { me.today.m[g.r] = g.n; me.today.k[g.r] = it; me.today.g = null; if (g.r === 2 && me.days.indexOf(day()) < 0) { me.days.push(day()); me.days = me.days.slice(-800); count("word"); } save(); }
     done(); show("res"); said = g.seed + g.r; var v = me.today.v = me.today.v || [];
     if (!fun) { while (me.today.k.slice(0, g.r).some(function (k, i) { return k === it && v[i] % 2 === said % 2; }) && said < g.seed + g.r + 1) said++; v[g.r] = said; save(); } // the same thing twice in a day: the other picture
-    $("gag").innerHTML = D.gags[it][said % 2]; $("gag").setAttribute("data-k", it); $("why").textContent = one(T.why[it], said); $("gag").firstChild.classList.add("pop"); setTimeout(function () { laugh(); }, 420); $("next").textContent = fun ? T.more : g.r === 2 ? T.last : T.next; $("back").hidden = !fun; $("res").focus({ preventScroll: true });
+    $("gag").innerHTML = D.gags[it][said % 2]; $("gag").setAttribute("data-k", it); $("why").textContent = one(T.why[it], said); $("gag").firstChild.classList.add("pop"); setTimeout(function () { laugh(); }, 420); if (fun) { me.mess = (me.mess || 0) + 1; save(); } $("next").textContent = fun ? T.another : g.r === 2 ? T.last : T.next; $("back").hidden = !fun; $("res").focus({ preventScroll: true });
   }
   function next() { if (fun) return again(); var r = me.today.m.length; if (r >= 3) finish(); else start(r, dayNumber(me.today.d)); }
   function sum() { return me.today.m.reduce(function (a, b) { return a + b; }, 0); }
@@ -133,8 +133,9 @@ var ENGINE = (function () {
     fun = false; show("end"); $("gone").innerHTML = me.today.k.map(function (k, i) { return '<button data-k="' + k + '" aria-label="' + T.things[k] + '">' + D.gags[k][(me.today.v || [])[i] % 2 || 0] + "</button>"; }).join(""); $("total").textContent = fill(T.total, sum()); $("days").textContent = (me.days.length > 1 ? fill(T.days, me.days.length) : T.day1) + " · " + T.tom;
     var t = T.true[dayNumber(me.today.d) % T.true.length]; $("label").textContent = t[0] ? T.real : T.fact; $("story").textContent = t[1]; $("share").textContent = T.share;
   }
-  function begin() { fun = false; var t = day(); if (me.today.d !== t) { me.today = { d: t, m: [], k: [], g: null }; save(); count("open"); } if (me.today.m.length >= 3) return finish(); if (me.today.g) { g = me.today.g; open(); } else start(me.today.m.length, dayNumber(t)); }
-  function again() { fun = true; start(1 + Math.floor(Math.random() * 2), 100000 + Math.floor(Math.random() * 900000)); }
+  function begin() { fun = false; deep = 0; var t = day(); if (me.today.d !== t) { me.today = { d: t, m: [], k: [], g: null }; save(); count("open"); } if (me.today.m.length >= 3) return finish(); if (me.today.g) { g = me.today.g; open(); } else start(me.today.m.length, dayNumber(t)); }
+  /** 4 kinds, 5, then 6, with an easier one now and then. */
+  function again() { fun = true; deep++; start(deep < 3 ? deep : deep % 4 === 0 ? 2 : 3, 100000 + Math.floor(Math.random() * 900000)); }
   function hint() {
     if (busy) return; if (!plan.length) plan = E.solve(g.c, 20000) || []; if (!plan.length) { say(T.knot, "laugh"); return; }
     pick = -1; draw(); plan[0].forEach(function (i) { $("crates").children[i].classList.add("see"); }); say(one(T.tip, tips++), "help");
@@ -145,7 +146,7 @@ var ENGINE = (function () {
     function ok() { $("share").textContent = T.copied; } try { navigator.clipboard.writeText(text + "\n" + url).then(ok, function () { window.prompt(T.share, text + " " + url); }); } catch (e) { window.prompt(T.share, text + " " + url); }
   }
   function snd() { $("snd").textContent = on ? "🔊" : "🔇"; $("snd").setAttribute("aria-pressed", on); }
-  $("start").onclick = begin; $("next").onclick = next; $("back").onclick = finish; $("more").onclick = again; $("share").onclick = share; $("hint").onclick = hint;
+  $("start").onclick = begin; $("next").onclick = next; $("back").onclick = finish; $("more").onclick = function () { deep = 0; again(); }; $("share").onclick = share; $("hint").onclick = hint;
   $("crates").onclick = function (e) { var b = e.target.closest(".crate"); if (b) tap(+b.getAttribute("data-i")); };
   // Poke the kea: it laughs, and says something else.
   $("bird").onclick = function () { if (busy) return; say(one(T.poke, pokes++), "laugh"); laugh($("bird").firstChild); };

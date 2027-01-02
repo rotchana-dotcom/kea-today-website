@@ -22,3 +22,4 @@ h1{font-size:clamp(2.1rem,10vw,3.2rem);line-height:1.15;margin:6px 0 8px;text-al
 footer{font-size:.8rem;text-align:center;padding:10px 16px max(16px,env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}.wob{animation:wob .6s}.up{animation:up .35s ease-out}@keyframes pop{from{transform:scale(0) rotate(-25deg)}}@keyframes wob{20%{transform:rotate(-9deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}}@keyframes up{from{transform:translateY(24px);opacity:0}}}
 @media (max-width:350px){.opt b{font-size:1.5rem}.hum{width:52px}.stage img{width:80px;height:80px}}
+.quick .stage{display:flex;flex-wrap:nowrap;align-items:center;gap:14px}.quick .stage>div{flex:1;min-width:0;text-align:left}.quick .pic{display:none}
