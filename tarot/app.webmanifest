@@ -1,0 +1,1 @@
+{"name": "Tarot & Fortune - Kea Today", "short_name": "Tarot", "start_url": "/tarot/", "scope": "/tarot/", "display": "standalone", "background_color": "#260B16", "theme_color": "#260B16", "icons": [{"src": "/tarot/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/tarot/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
