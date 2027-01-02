@@ -1,4 +1,26 @@
-<!DOCTYPE html><html  lang="en"><head><script>(function(){var P="app:planner:",L;try{L=window.localStorage;L.getItem("x")}catch(e){return}function K(){var a=[];for(var i=0;i<L.length;i++){var k=L.key(i);if(k&&k.indexOf(P)===0)a.push(k.slice(P.length))}return a}var W={getItem:function(k){return L.getItem(P+k)},setItem:function(k,v){L.setItem(P+k,String(v))},removeItem:function(k){L.removeItem(P+k)},clear:function(){K().forEach(function(k){L.removeItem(P+k)})},key:function(i){var a=K();return i<a.length?a[i]:null}};Object.defineProperty(W,"length",{get:function(){return K().length}});Object.defineProperty(window,"localStorage",{configurable:true,get:function(){return W}})})()</script><title>Business Planner - Kea Today</title><meta name="description" content="Tasks, customers, money and who owes you, for a small business. In English and Thai. 7 days free, no card."/><link rel="manifest" href="/planner/app.webmanifest"/><link rel="apple-touch-icon" href="/planner/icon-180.png"/><meta property="og:title" content="Business Planner - Kea Today"/><meta property="og:description" content="Tasks, customers, money and who owes you, for a small business. In English and Thai. 7 days free, no card."/><meta property="og:image" content="https://www.kea.today/planner/icon-512.png"/><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/><meta http-equiv="X-UA-Compatible" content="IE=edge"/><style id="expo-reset">#root,body,html{height:100%}body{overflow:hidden}#root{display:flex}</style><style id="react-native-stylesheet">[stylesheet-group="0"]{}
+<!DOCTYPE html><html  lang="en"><head><script>(function(){var P="app:planner:",L;try{L=window.localStorage;L.getItem("x")}catch(e){return}function K(){var a=[];for(var i=0;i<L.length;i++){var k=L.key(i);if(k&&k.indexOf(P)===0)a.push(k.slice(P.length))}return a}var W={getItem:function(k){return L.getItem(P+k)},setItem:function(k,v){L.setItem(P+k,String(v))},removeItem:function(k){L.removeItem(P+k)},clear:function(){K().forEach(function(k){L.removeItem(P+k)})},key:function(i){var a=K();return i<a.length?a[i]:null}};Object.defineProperty(W,"length",{get:function(){return K().length}});Object.defineProperty(window,"localStorage",{configurable:true,get:function(){return W}})})()</script><script>(function () {
+  var n = 0, th = /[?&]lang=th/.test(location.search) || (!/[?&]lang=en/.test(location.search) && /^th/i.test(navigator.language || ""));
+  function say(text, code) {
+    if (document.getElementById("nexus") || !document.body) return;
+    var b = document.createElement("button"), x = document.createElement("button"), d = document.createElement("div"); d.id = "nexus";
+    d.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;display:flex;gap:8px;font:600 16px/1.4 system-ui,sans-serif";
+    b.textContent = text + " [" + code + "]"; b.style.cssText = "flex:1;min-height:52px;padding:10px 14px;border:3px solid #22302f;border-radius:16px;background:#fff;color:#22302f;font:inherit"; b.onclick = function () { location.reload(); };
+    x.textContent = "\u00d7"; x.setAttribute("aria-label", th ? "ปิด" : "Close"); x.style.cssText = "width:52px;border:3px solid #22302f;border-radius:16px;background:#fff;color:#22302f;font:inherit"; x.onclick = function () { d.remove(); };
+    d.appendChild(b); d.appendChild(x); document.body.appendChild(d);
+  }
+  addEventListener("error", function (e) {
+    var t = e.target, m;
+    if (t && t.tagName === "SCRIPT") {
+      m = /^(.*\/entry-([0-9a-f]{8})[0-9a-f]*\.js)/.exec(t.src || ""); if (!m) return;
+      if (++n < 4) setTimeout(function () { var s = document.createElement("script"); s.src = m[1] + "?again=" + n; document.body.appendChild(s); }, n * 700);
+      else say(th ? "โหลดไม่สำเร็จ แตะตรงนี้เพื่อลองใหม่" : "It didn’t load. Tap here to try again.", "900.1.1.0 v" + m[2]);
+      return;
+    }
+    m = /-([0-9a-f]{8})[0-9a-f]{24}\.js/.exec(e.filename || ""); if (!m || /Minified React error #4\d\d|ydrat|ResizeObserver/.test(e.message || "")) return;
+    say(th ? "มีบางอย่างผิดพลาด แตะตรงนี้เพื่อเริ่มใหม่" : "Something went wrong. Tap here to start again.", "500.1." + (e.lineno || 0) + "." + (e.colno || 0) + " v" + m[1]);
+  }, true);
+})();
+</script><title>Business Planner - Kea Today</title><meta name="description" content="Tasks, customers, money and who owes you, for a small business. In English and Thai. 7 days free, no card."/><link rel="manifest" href="/planner/app.webmanifest"/><link rel="apple-touch-icon" href="/planner/icon-180.png"/><meta property="og:title" content="Business Planner - Kea Today"/><meta property="og:description" content="Tasks, customers, money and who owes you, for a small business. In English and Thai. 7 days free, no card."/><meta property="og:image" content="https://www.kea.today/planner/icon-512.png"/><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/><meta http-equiv="X-UA-Compatible" content="IE=edge"/><style id="expo-reset">#root,body,html{height:100%}body{overflow:hidden}#root{display:flex}</style><style id="react-native-stylesheet">[stylesheet-group="0"]{}
 body{margin:0;}
 button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0;}
 html{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(0,0,0,0);}
@@ -319,5 +341,5 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
 @keyframes r-1pzkwqh{0%{transform:translateY(100%);}100%{transform:translateY(0%);}}
 @keyframes r-imtty0{0%{opacity:0;}100%{opacity:1;}}
 @keyframes r-q67da2{0%{transform:translateX(-100%);}100%{transform:translateX(400%);}}
-@keyframes r-t2lo5v{0%{opacity:1;}100%{opacity:0;}}</style><script type="module">globalThis.__EXPO_ROUTER_HYDRATE__=true;</script><link rel="preload" href="/planner/_expo/static/css/web-ca856110e45e15bafec69df9970696e0.css" as="style"><link rel="stylesheet" href="/planner/_expo/static/css/web-ca856110e45e15bafec69df9970696e0.css"><link rel="icon" href="/planner/favicon.ico" /></head><body><div id="root"><div class="css-g5y9jx r-13awgt0"></div></div><script src="/planner/_expo/static/js/web/entry-a77cd59c8cfb1e6eb1f3fc61aad74aed.js" defer></script>
+@keyframes r-t2lo5v{0%{opacity:1;}100%{opacity:0;}}</style><script type="module">globalThis.__EXPO_ROUTER_HYDRATE__=true;</script><link rel="preload" href="/planner/_expo/static/css/web-ca856110e45e15bafec69df9970696e0.css" as="style"><link rel="stylesheet" href="/planner/_expo/static/css/web-ca856110e45e15bafec69df9970696e0.css"><link rel="icon" href="/planner/favicon.ico" /></head><body><div id="root"><div class="css-g5y9jx r-13awgt0"></div></div><script src="/planner/_expo/static/js/web/entry-ca0a9993495ff3678f401d76a22f1693.js" defer></script>
 </body></html>
