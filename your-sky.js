@@ -100,7 +100,7 @@ var DRAW = (function () {
   function fly(more) {
     long = more; part("fly"); got = []; var z = fit($("air")), bag = [];
     [["k1", mine()], ["k2", today()], ["k3", MOON]].forEach(function (k) { $(k[0]).style.setProperty("--c", k[1]); });
-    f = { g: z.g, W: z.W, H: z.H, x: z.W / 2, to: z.W / 2, up: 0, l: [], next: .2, t: 0, last: performance.now(), s: Math.max(19, Math.min(30, z.W * .066)), auto: false, spark: [], end: 0, past: me.sky.slice(-10), bag: bag, at: window.GD.from || 0, big: [], n: 0, storms: [], wait: window.GD.storm || 5.5, seen: 0, hurt: 0, hush: 0, zaps: 0 };
+    f = { g: z.g, W: z.W, H: z.H, x: z.W / 2, to: z.W / 2, y: z.H * .7, ty: z.H * .7, up: 0, l: [], next: .2, t: 0, last: performance.now(), s: Math.max(19, Math.min(30, z.W * .066)), auto: false, spark: [], end: 0, past: me.sky.slice(-10), bag: bag, at: window.GD.from || 0, big: [], n: 0, storms: [], wait: window.GD.storm || 5.5, seen: 0, hurt: 0, hush: 0, zaps: 0 };
     $("left").textContent = long ? spot(f.at)[1] : K.fill(T.lights, NEED); $("down").hidden = !long; tell(me.born === weekday() ? T.same : T.how); $("drift").hidden = false; var mineF = f; requestAnimationFrame(function go(ms) { if (f !== mineF) return; frame(ms); requestAnimationFrame(go); });
   }
   function kind() { if (!f.bag.length) { f.bag = [0, 0, 1, 1, 2]; for (var i = 4; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = f.bag[i]; f.bag[i] = f.bag[j]; f.bag[j] = x; } } return f.bag.pop(); }
@@ -109,23 +109,23 @@ var DRAW = (function () {
   function gather() { var space = long && f.at >= 7, x = Math.random() < .65 ? f.x : 40 + Math.random() * (f.W - 80); f.storms.push({ x: Math.max(40, Math.min(f.W - 40, x)), from: Math.random() < .5 ? -80 : f.W + 80, t: 0, space: space, r: Math.random() * 99, hit: false }); if (!f.seen++ || (space && !f.rocks)) { if (space) f.rocks = 1; tell(space ? T.rock : T.storm); f.hush = f.t + 2.6; } K.note(68, .7, .07, "sawtooth"); }
   var SLIDE = .9, WARN = 2.2, GONE = 2.55;
   function strike(p) { if (window.GD.aim) p.x = f.x; var far = Math.abs(f.x - p.x); K.note(52, .55, .15, "sawtooth"); K.note(900, .09, .05, "square"); p.struck = 1;
-    if (far < f.s * 1.25) { f.zaps++; $("air").setAttribute("data-zaps", f.zaps); f.hurt = 1; if (long) f.n = Math.max(0, f.n - 3); else { got.splice(-2); $("left").textContent = K.fill(T.lights, NEED - got.length); } for (var i = 0; i < 16; i++) f.spark.push({ x: f.x, y: f.H * .7, a: .4 + Math.random() * 2.3, l: 1.5, c: i % 2 ? GOLD : mine() }); tell(K.one(T.hit, f.zaps - 1)); f.hush = f.t + 2; }
+    if (far < f.s * 1.25) { f.zaps++; $("air").setAttribute("data-zaps", f.zaps); f.hurt = 1; if (long) f.n = Math.max(0, f.n - 3); else { got.splice(-2); $("left").textContent = K.fill(T.lights, NEED - got.length); } for (var i = 0; i < 16; i++) f.spark.push({ x: f.x, y: f.y, a: .4 + Math.random() * 2.3, l: 1.5, c: i % 2 ? GOLD : mine() }); tell(K.one(T.hit, f.zaps - 1)); f.hush = f.t + 2; }
     else if (far < f.s * 3.4 && f.t > f.hush) tell(K.one(T.miss, f.seen)); }
   function weather(dt, g) {
     if ((f.wait -= dt) < 0) { gather(); if (long && f.at >= 4 && f.at % 2 === 0) { gather(); } f.wait = (long ? Math.max(3.4, 6.5 - f.at * .25) : 6) + Math.random() * 1.5; }
     f.storms = f.storms.filter(function (p) {
       p.t += dt; var k = Math.min(1, p.t / SLIDE), x = p.from + (p.x - p.from) * (1 - Math.pow(1 - k, 3)), y = 44, anger = Math.max(0, Math.min(1, (p.t - SLIDE) / (WARN - SLIDE)));
       if (anger > 0 && p.t < WARN) { var q = g.createLinearGradient(0, y, 0, f.H); q.addColorStop(0, "rgba(255,226,130," + .34 * anger + ")"); q.addColorStop(1, "rgba(255,226,130," + .1 * anger + ")"); g.fillStyle = q; g.fillRect(p.x - f.s, y, f.s * 2, f.H - y); }
-      if (p.t >= WARN) { if (!p.struck && (!p.space || p.t > WARN + .62 * (GONE - WARN))) strike(p); if (p.space) { DRAW.rock(g, p.x, 24 + (f.H + 60) * (p.t - WARN) / (GONE - WARN), 19, p.r + p.t * 3, true); } else DRAW.bolt(g, p.x, y + 16, f.H, p.r, 1 - .6 * (p.t - WARN) / (GONE - WARN)); }
+      if (p.t >= WARN) { if (!p.struck && (!p.space || 24 + (f.H + 60) * (p.t - WARN) / (GONE - WARN) > f.y - 30)) strike(p); if (p.space) { DRAW.rock(g, p.x, 24 + (f.H + 60) * (p.t - WARN) / (GONE - WARN), 19, p.r + p.t * 3, true); } else DRAW.bolt(g, p.x, y + 16, f.H, p.r, 1 - .6 * (p.t - WARN) / (GONE - WARN)); }
       if (!p.space) DRAW.cloud(g, p.t > GONE ? x + (x > f.W / 2 ? 1 : -1) * (p.t - GONE) * 260 : x, y, 30, p.t > GONE ? 0 : anger); else if (p.t < WARN) { DRAW.glow(g, x, 24, 34, "#ffb26b", .4 + .5 * anger); DRAW.rock(g, x, 24, 19, p.r + p.t, false); }
       return p.t < GONE + .9;
     });
   }
   function frame(ms) {
-    var dt = Math.min(.05, Math.max(0, (ms - f.last) / 1000)), g = f.g, W = f.W, H = f.H, y = H * .7, done = !long && got.length >= NEED; f.last = ms; f.t += dt; f.up += dt * 46;
+    var dt = Math.min(.05, Math.max(0, (ms - f.last) / 1000)), g = f.g, W = f.W, H = f.H, y = f.y, done = !long && got.length >= NEED; f.last = ms; f.t += dt; f.up += dt * 46;
     if (!done && (f.next -= dt) < 0) { f.next = .62 + Math.random() * .3; f.l.push({ x: 26 + Math.random() * (W - 52), y: -20, k: kind(), v: 78 + Math.random() * 34, a: Math.random() * 7 }); }
-    if (f.auto && !done) { var near = null; f.l.forEach(function (p) { if (p.y < y + 10 && (!near || p.y > near.y)) near = p; }); if (near) f.to = near.x; f.storms.forEach(function (p) { if (p.t < GONE && Math.abs(f.to - p.x) < f.s * 2) { var side = f.x < p.x ? -1 : 1; if (p.x + side * f.s * 2.3 < f.s || p.x + side * f.s * 2.3 > W - f.s) side = -side; f.to = p.x + side * f.s * 2.3; } }); }
-    var old = f.x; f.x += (f.to - f.x) * Math.min(1, dt * 5.5); f.x = Math.max(f.s, Math.min(W - f.s, f.x)); var tilt = Math.max(-.35, Math.min(.35, (f.x - old) * .05));
+    if (f.auto && !done) { f.ty = H * .7; var near = null; f.l.forEach(function (p) { if (p.y < y + 10 && (!near || p.y > near.y)) near = p; }); if (near) f.to = near.x; f.storms.forEach(function (p) { if (p.t < GONE && Math.abs(f.to - p.x) < f.s * 2) { var side = f.x < p.x ? -1 : 1; if (p.x + side * f.s * 2.3 < f.s || p.x + side * f.s * 2.3 > W - f.s) side = -side; f.to = p.x + side * f.s * 2.3; } }); }
+    var old = f.x; f.x += (f.to - f.x) * Math.min(1, dt * 5.5); f.x = Math.max(f.s, Math.min(W - f.s, f.x)); f.y += (Math.max(H * .26, Math.min(H - f.s * 1.7, f.ty)) - f.y) * Math.min(1, dt * 5.5); var tilt = Math.max(-.35, Math.min(.35, (f.x - old) * .05));
     DRAW.night(g, W, H, f.up); if (f.up < 260) DRAW.hills(g, W, H, f.up * 1.2);
     // the days that are already up there go past
     f.past.forEach(function (d, i) { var py = f.up * .55 - 60 - i * 92; if (py > -60 && py < H + 60) { var px = W * (i % 2 ? .82 : .18); DRAW.lantern(g, px, py, 11, d.c, 0); g.globalAlpha = .8; g.fillStyle = "#dfe5ff"; g.font = "13px system-ui,'Leelawadee UI',sans-serif"; g.textAlign = "center"; g.fillText((T.feel[d.f] || [0, ""])[1], Math.max(50, Math.min(W - 50, px)), py + 32); g.globalAlpha = 1; } });
@@ -139,12 +139,12 @@ var DRAW = (function () {
     if (!done) weather(dt, g); f.hurt = Math.max(0, f.hurt - dt * .8);
     f.spark = f.spark.filter(function (p) { p.l -= dt * 1.7; if (p.l <= 0) return false; p.x += Math.cos(p.a) * 70 * dt; p.y += Math.sin(p.a) * 70 * dt; g.fillStyle = DRAW.rgba(p.c, p.l); g.beginPath(); g.arc(p.x, p.y, 2.4, 0, 7); g.fill(); return true; });
     if (done) { f.end += dt; y -= f.end * f.end * H * .3; } DRAW.lantern(g, f.x, y + (K.calm ? 0 : Math.sin(f.t * 1.6) * 4), f.s * (1 + .18 * Math.min(1, got.length / NEED)), f.hurt > .35 ? "#8f8aa0" : DRAW.mix(got.slice(-NEED).map(hue)), tilt + (K.calm ? 0 : Math.sin(f.t * 26) * .3 * f.hurt), f.hurt < .35);
-    if (done && f.end > 1.75) { f = null; land(); }
+    $("air").setAttribute("data-at", Math.round(f.x) + "," + Math.round(f.y)); if (done && f.end > 1.75) { f = null; land(); }
   }
   function take(k) { got.push(k); K.step(k * 2 + got.length % 4); if (long) { if (++f.n >= 8) { f.n = 0; rise(); } return; } var n = NEED - got.length; $("left").textContent = K.fill(T.lights, n); if (f.t > f.hush) { if (got.length === 3) tell(f.past.length ? T.past : T.first); if (got.length === 6) tell(T.half); if (got.length === 10) tell(T.top); } if (!n) { tell(""); $("drift").hidden = true; K.chord(); } }
-  function steer(e) { if (!f) return; f.auto = false; f.to = e.clientX - $("air").getBoundingClientRect().left; }
+  function steer(e) { if (!f) return; f.auto = false; var b = $("air").getBoundingClientRect(); f.to = e.clientX - b.left; f.ty = e.clientY - b.top - (e.pointerType === "touch" ? 52 : 0); }
   $("air").addEventListener("pointerdown", function (e) { try { this.setPointerCapture(e.pointerId); } catch (x) {} steer(e); }); $("air").addEventListener("pointermove", steer);
-  addEventListener("keydown", function (e) { if (!f || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return; e.preventDefault(); f.auto = false; f.to = Math.max(0, Math.min(f.W, f.to + (e.key === "ArrowLeft" ? -50 : 50))); });
+  addEventListener("keydown", function (e) { var go = { ArrowLeft: [-50, 0], ArrowRight: [50, 0], ArrowUp: [0, -50], ArrowDown: [0, 50] }[e.key]; if (!f || !go) return; e.preventDefault(); f.auto = false; f.to = Math.max(0, Math.min(f.W, f.to + go[0])); f.ty = Math.max(f.H * .26, Math.min(f.H, f.ty + go[1])); });
   $("drift").onclick = function () { if (f) f.auto = true; $("drift").hidden = true; };
 
   // ---- what it became
