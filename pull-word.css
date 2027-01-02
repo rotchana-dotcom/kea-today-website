@@ -10,6 +10,9 @@ h1{font:var(--title);line-height:1.2;text-align:center;text-wrap:balance}h2{line
 footer{font-size:.8rem;text-align:center;color:var(--dim);padding:10px 16px max(16px,env(safe-area-inset-bottom))}
 /* While you play, the company line steps aside so the game fits the screen. It is on the first and the last page. */
 body:has(#play:not([hidden])) footer{display:none}
+
+/* The button that says it out loud */
+#speak{min-width:52px;min-height:48px;border:1px solid var(--line);border-radius:99px;background:none;padding:4px 14px;font-size:1.3rem;line-height:1}#speak:active{transform:translateY(2px)}
 :root{--bg:#12151f;--card:#1c2130;--ink:#f3efe4;--dim:#b9bccb;--line:#3a4158;--go:#e8b65a;--onGo:#1a1408;--title:600 clamp(2.1rem,10vw,3.1rem) Georgia,"Noto Serif Thai","Leelawadee UI",serif}
 html{color-scheme:dark}#home .head{width:min(70vw,280px);margin:14px auto}#say{min-height:4.5em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.08rem;text-wrap:balance;margin:6px 0 0}
 #rail{position:relative;flex:1;min-height:270px;max-height:420px;border-top:6px solid #6b5334;border-radius:4px;margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:0 10px;padding:0 0 14px}

@@ -10,6 +10,9 @@ h1{font:var(--title);line-height:1.2;text-align:center;text-wrap:balance}h2{line
 footer{font-size:.8rem;text-align:center;color:var(--dim);padding:10px 16px max(16px,env(safe-area-inset-bottom))}
 /* While you play, the company line steps aside so the game fits the screen. It is on the first and the last page. */
 body:has(#play:not([hidden])) footer{display:none}
+
+/* The button that says it out loud */
+#speak{min-width:52px;min-height:48px;border:1px solid var(--line);border-radius:99px;background:none;padding:4px 14px;font-size:1.3rem;line-height:1}#speak:active{transform:translateY(2px)}
 :root{--bg:#0b1022;--card:#161d3c;--ink:#eef1ff;--dim:#b6bfe2;--line:#3a456f;--go:#ffc857;--onGo:#1a1530;--title:700 clamp(2.2rem,11vw,3.3rem) system-ui,"Segoe UI","Leelawadee UI",sans-serif}
 html{color-scheme:dark}body{background:linear-gradient(#0b1022,#1c2150 70%,#3a2f63)}#home .pic{width:min(76vw,300px);margin:16px auto}#play h2{text-align:center;font-size:1.5rem;margin:16px 0 4px}#play .why{text-align:center;color:var(--dim);font-size:1rem;text-wrap:balance}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.grid button{min-height:58px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-weight:600;padding:6px 10px;display:flex;align-items:center;gap:10px;text-align:left;line-height:1.25}.grid i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}.grid span{flex:none;font-size:1.6rem;line-height:1}#born .grid button:last-child{grid-column:1/-1;justify-content:center}

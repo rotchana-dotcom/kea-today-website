@@ -29,7 +29,13 @@ function KIT(KEY, T, PATH) {
     if (navigator.share) { navigator.share({ text: text, url: url }).catch(function () {}); return; }
     function ok() { $("share").textContent = T.copied; } try { navigator.clipboard.writeText(text + "\n" + url).then(ok, function () { window.prompt(T.share, text + " " + url); }); } catch (e) { window.prompt(T.share, text + " " + url); }
   };
-  function snd() { $("snd").textContent = me.sound === 0 ? "🔇" : "🔊"; $("snd").setAttribute("aria-pressed", me.sound !== 0); } $("snd").onclick = function () { me.sound = me.sound === 0 ? 1 : 0; K.save(); snd(); }; snd();
+  // A recorded voice, where a game has one (GD.voice, set by its builder). say: by itself, quiet when the sound is off. ask: somebody tapped for it, so the sound comes back on. speaker: the button for it.
+  var V = window.GD && window.GD.voice, now, want = "";
+  K.hush = function () { if (now) now.pause(); now = null; };
+  K.say = function (f) { K.hush(); if (!V || !f || me.sound === 0) return; now = new Audio(); now.src = V + f + ".mp3"; var p = now.play(); if (p) p.catch(function (e) { if (e.name !== "AbortError") K.note(330, .3, .08); }); };
+  K.ask = function (f) { if (me.sound === 0) { me.sound = 1; K.save(); snd(); } K.say(f); };
+  K.speaker = function (f) { var b = $("speak"); want = f; if (!b) return; b.hidden = !V || !f; b.onclick = function () { K.ask(want); }; };
+  function snd() { $("snd").textContent = me.sound === 0 ? "🔇" : "🔊"; $("snd").setAttribute("aria-pressed", me.sound !== 0); } $("snd").onclick = function () { me.sound = me.sound === 0 ? 1 : 0; if (!me.sound) K.hush(); K.save(); snd(); }; snd();
   [].forEach.call(document.querySelectorAll("#end a"), function (a) { a.addEventListener("click", function () { K.count("shop"); }); });
   return K;
 }
@@ -116,8 +122,9 @@ function FRIEND(key, lang, me, save) {
   function pop(e, c) { e.classList.remove("pop", "no"); void e.offsetWidth; e.classList.add(c); }
   function keep() { if (!fun && !pal) { me.today.n = hits.length; me.today.hits = hits; K.save(); } }
   function deal(seed) { q = fun ? E.further(W, names, seed, met) : E.today(W, names, seed); }
+  function file(i) { return W[i].w.toLowerCase().replace(/[^a-z]+/g, "-"); }
   function word() {
-    var w = W[q.words[n][0]]; miss = 0; done = false; $("of").textContent = fun ? K.fill(T.so, me.opened || 0) : K.fill(T.of, n + 1); $("stop").hidden = true; $("word").textContent = w.w; $("gloss").textContent = w.th; $("gloss").hidden = !w.th; $("say").textContent = T.ask; $("story").textContent = ""; $("story").hidden = true; $("next").hidden = true; $("boxes").hidden = false; pop($("entry"), "pop");
+    var w = W[q.words[n][0]]; miss = 0; done = false; $("of").textContent = fun ? K.fill(T.so, me.opened || 0) : K.fill(T.of, n + 1); $("stop").hidden = true; $("word").textContent = w.w; $("gloss").textContent = w.th; $("gloss").hidden = !w.th; $("say").textContent = T.ask; $("story").textContent = ""; $("story").hidden = true; $("next").hidden = true; $("boxes").hidden = false; pop($("entry"), "pop"); var f = file(q.words[n][0]), here = word.turn = {}; K.speaker(f); setTimeout(function () { if (word.turn === here && !$("play").hidden) K.say(f); }, 350);
     [].forEach.call($("boxes").children, function (b, i) { var x = T.boxes[q.boxes[i]]; b.className = ""; b.disabled = false; b.innerHTML = ""; var s = document.createElement("span"); s.textContent = x[0]; s.setAttribute("aria-hidden", "true"); b.appendChild(s); b.appendChild(document.createTextNode(x[1])); });
   }
   function guess(i) {
@@ -138,8 +145,8 @@ function FRIEND(key, lang, me, save) {
   function meet(h) { var d = duo; duo = null; pal = false; F.keep(d.id, h); F.together(h, d.m, function (x) { return d.id + "_" + F.bits(x); }, begin); }
   function finish() {
     if (duo) return meet(hits.slice());
-    var h = hits.reduce(function (a, b) { return a + b; }, 0); $("score").textContent = h ? K.fill(T.score, h) : ""; ALBUM(T.album, W.map(function (w) { return (me.shelf || {})[w.w] ? { i: w.w, t: (w.th ? w.th + "\n" : "") + w.s } : null; })); $("marks").innerHTML = hits.map(function (x) { return '<i class="' + (x ? "y" : "") + '"></i>'; }).join(""); $("list").innerHTML = "";
-    q.words.forEach(function (w, i) { var b = document.createElement("button"); b.textContent = W[w[0]].w; b.onclick = function () { read(i); }; $("list").appendChild(b); }); read(0); if (!fun) K.chord(); $("days").textContent = K.daysText(); $("share").textContent = F.t.send; $("share").hidden = fun; K.show("end"); $("end").focus({ preventScroll: true });
+    var h = hits.reduce(function (a, b) { return a + b; }, 0); $("score").textContent = h ? K.fill(T.score, h) : ""; ALBUM(T.album, W.map(function (w, i) { return (me.shelf || {})[w.w] ? { tap: function () { K.ask(file(i)); }, i: w.w, t: (w.th ? w.th + "\n" : "") + w.s } : null; })); $("marks").innerHTML = hits.map(function (x) { return '<i class="' + (x ? "y" : "") + '"></i>'; }).join(""); $("list").innerHTML = "";
+    q.words.forEach(function (w, i) { var b = document.createElement("button"); b.textContent = W[w[0]].w; b.onclick = function () { read(i); K.ask(file(w[0])); }; $("list").appendChild(b); }); read(0); if (!fun) K.chord(); $("days").textContent = K.daysText(); $("share").textContent = F.t.send; $("share").hidden = fun; K.show("end"); $("end").focus({ preventScroll: true });
   }
   function begin() { fun = pal = false; if (F.data && !duo && friend()) return; var t = K.day(), s = K.dayNumber(t); if (me.today.d !== t || !Array.isArray(me.today.hits)) { me.today = { d: t, hits: [], n: 0 }; K.save(); K.count("open"); } if (me.today.hits.length >= 8) { hits = me.today.hits.slice(0, 8); deal(s); finish(); } else start(s, me.today.hits.slice()); }
   $("boxes").onclick = function (e) { var b = e.target.closest("button"); if (b) guess([].indexOf.call($("boxes").children, b)); };
@@ -155,6 +162,6 @@ function ALBUM(title, items, jar) {
   var box = document.getElementById("album"), got = items.filter(Boolean); box.innerHTML = ""; box.hidden = !got.length; if (!got.length) return;
   if (!document.getElementById("albcss")) { var c = document.createElement("style"); c.id = "albcss"; c.textContent = "#album{margin:18px 0 8px;text-align:center}#album h3{margin:0 0 8px;font-size:1.05rem;line-height:1.4}#album div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#album div button,#album div i{min-width:48px;min-height:48px;border:2px solid;border-radius:14px;background:none;font:inherit;font-weight:600;line-height:1.2;padding:4px 9px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:inherit}#album div i{opacity:.35;border-style:dashed}#album div svg{width:58px;height:58px}#album .big{font-size:1.5rem}#album button[aria-pressed=true]{outline:3px solid;outline-offset:2px}#album p{flex:0 0 100%;margin:6px 0;min-height:1.5em;text-wrap:balance;white-space:pre-line}"; document.head.appendChild(c); }
   var h = document.createElement("h3"), d = document.createElement("div"), p = document.createElement("p"); h.textContent = title + " · " + got.length + "/" + items.length; p.setAttribute("role", "status"); box.appendChild(h); box.appendChild(d); box.appendChild(p);
-  if (jar) { var b = document.createElement("button"), last = -1; b.textContent = jar; b.onclick = function () { var n = Math.floor(Math.random() * got.length); if (n === last) n = (n + 1) % got.length; last = n; p.textContent = got[n].t; }; d.appendChild(b); return; }
+  if (jar) { var b = document.createElement("button"), last = -1; b.textContent = jar; b.onclick = function () { var n = Math.floor(Math.random() * got.length); if (n === last) n = (n + 1) % got.length; last = n; p.textContent = got[n].t; if (got[n].tap) got[n].tap(); }; d.appendChild(b); return; }
   items.forEach(function (x) { if (!x) { if (items.length <= 20) { var q = document.createElement("i"); q.textContent = "?"; d.appendChild(q); } return; } var b = document.createElement("button"); if (x.svg) b.innerHTML = x.svg; else b.textContent = x.i; if (x.big) b.className = "big"; b.setAttribute("aria-label", x.l || x.i); b.onclick = function () { if (x.tap) x.tap(); [].forEach.call(d.children, function (e) { e.removeAttribute("aria-pressed"); }); b.setAttribute("aria-pressed", true); p.textContent = x.t; p.remove(); var e = b; while (e.nextElementSibling && Math.abs(e.nextElementSibling.offsetTop - b.offsetTop) < 14) e = e.nextElementSibling; e.after(p); }; d.appendChild(b); }); // it opens under the row you tapped
 }

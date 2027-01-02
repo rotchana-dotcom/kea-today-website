@@ -29,7 +29,13 @@ function KIT(KEY, T, PATH) {
     if (navigator.share) { navigator.share({ text: text, url: url }).catch(function () {}); return; }
     function ok() { $("share").textContent = T.copied; } try { navigator.clipboard.writeText(text + "\n" + url).then(ok, function () { window.prompt(T.share, text + " " + url); }); } catch (e) { window.prompt(T.share, text + " " + url); }
   };
-  function snd() { $("snd").textContent = me.sound === 0 ? "🔇" : "🔊"; $("snd").setAttribute("aria-pressed", me.sound !== 0); } $("snd").onclick = function () { me.sound = me.sound === 0 ? 1 : 0; K.save(); snd(); }; snd();
+  // A recorded voice, where a game has one (GD.voice, set by its builder). say: by itself, quiet when the sound is off. ask: somebody tapped for it, so the sound comes back on. speaker: the button for it.
+  var V = window.GD && window.GD.voice, now, want = "";
+  K.hush = function () { if (now) now.pause(); now = null; };
+  K.say = function (f) { K.hush(); if (!V || !f || me.sound === 0) return; now = new Audio(); now.src = V + f + ".mp3"; var p = now.play(); if (p) p.catch(function (e) { if (e.name !== "AbortError") K.note(330, .3, .08); }); };
+  K.ask = function (f) { if (me.sound === 0) { me.sound = 1; K.save(); snd(); } K.say(f); };
+  K.speaker = function (f) { var b = $("speak"); want = f; if (!b) return; b.hidden = !V || !f; b.onclick = function () { K.ask(want); }; };
+  function snd() { $("snd").textContent = me.sound === 0 ? "🔇" : "🔊"; $("snd").setAttribute("aria-pressed", me.sound !== 0); } $("snd").onclick = function () { me.sound = me.sound === 0 ? 1 : 0; if (!me.sound) K.hush(); K.save(); snd(); }; snd();
   [].forEach.call(document.querySelectorAll("#end a"), function (a) { a.addEventListener("click", function () { K.count("shop"); }); });
   return K;
 }
@@ -134,16 +140,16 @@ function FRIEND(key, lang, me, save) {
     // A wrong word: read what is left, have a laugh, and hang it back.
     busy = true; off(i, function (b) { if (g !== mine) return; var gap = {}; for (var k in g.out) gap[k] = g.out[k]; gap[i] = 1; tell(g.t.r[i] || K.one(T.odd, miss++ + g.i).replace("{s}", E.say(g.t.w, gap, T.lang)), true); setTimeout(function () { if (g !== mine) return; b.classList.remove("gone"); b.classList.add("back"); busy = false; }, K.calm ? 1200 : 1900); });
   }
-  function result(was, now, note) { $("old").textContent = was; $("line").textContent = now; $("what").textContent = note; K.show("res"); $("res").focus({ preventScroll: true }); }
+  function result(was, now, note, i) { var v = i >= 0 ? String(i) : ""; K.speaker(v); setTimeout(function () { if (v && g.i === i && !$("res").hidden) K.say(v); }, 500); $("old").textContent = was; $("line").textContent = now; $("what").textContent = note; K.show("res"); $("res").focus({ preventScroll: true }); }
   function win() {
     me.total = (me.total || 0) + 1; me.met = me.met || {}; me.met[g.i] = (me.met[g.i] || 0) + 1;
-    if (pal) { pal = long = false; K.save(); F.over(); F.count("word"); F.page(F.t.score, "“" + E.say(g.t.w, g.out, T.lang) + "”\n\n" + g.t.n, [[F.t.reply, function () { choose(begin); }, true], [F.t.go, F.close(begin)]]); return; }
-    if (long) { run++; K.save(); $("next").textContent = T.nextOne; $("back").textContent = T.stop; $("back").hidden = false; result(E.say(g.t.w, {}, T.lang), E.say(g.t.w, g.out, T.lang), g.t.n); return; }
+    if (pal) { pal = long = false; K.save(); F.over(); F.count("word"); K.say(String(g.i)); F.page(F.t.score, "“" + E.say(g.t.w, g.out, T.lang) + "”\n\n" + g.t.n, [[F.t.reply, function () { choose(begin); }, true], [F.t.go, F.close(begin)]]); return; }
+    if (long) { run++; K.save(); $("next").textContent = T.nextOne; $("back").textContent = T.stop; $("back").hidden = false; result(E.say(g.t.w, {}, T.lang), E.say(g.t.w, g.out, T.lang), g.t.n, g.i); return; }
     me.today.k[g.r] = g.i; me.today.g = null; if (g.r === 2) K.played(); K.save(); $("next").textContent = g.r === 2 ? T.last : T.next; $("back").hidden = true;
-    result(E.say(g.t.w, {}, T.lang), E.say(g.t.w, g.out, T.lang), g.t.n);
+    result(E.say(g.t.w, {}, T.lang), E.say(g.t.w, g.out, T.lang), g.t.n, g.i);
   }
   function kind(i) { var t = T.thoughts[i], o = {}; t.x.forEach(function (x) { o[x] = 1; }); return E.say(t.w, o, T.lang); }
-  function finish() { own = long = false; run = 0; ALBUM(T.album, T.thoughts.map(function (t, i) { var o = {}; t.x.forEach(function (k) { o[k] = 1; }); return (me.met || {})[i] ? { i: "", t: E.say(t.w, o, T.lang) + "\n" + t.n } : null; }), T.out); $("lines").innerHTML = ""; me.today.k.forEach(function (k) { var b = document.createElement("blockquote"); b.textContent = kind(k); $("lines").appendChild(b); }); $("days").textContent = K.daysText(); $("share").textContent = F.t.send; K.show("end"); $("end").focus({ preventScroll: true }); }
+  function finish() { own = long = false; run = 0; ALBUM(T.album, T.thoughts.map(function (t, i) { var o = {}; t.x.forEach(function (k) { o[k] = 1; }); return (me.met || {})[i] ? { tap: function () { K.ask(String(i)); }, i: "", t: E.say(t.w, o, T.lang) + "\n" + t.n } : null; }), T.out); $("lines").innerHTML = ""; me.today.k.forEach(function (k) { var b = document.createElement("blockquote"); b.textContent = kind(k); $("lines").appendChild(b); }); $("days").textContent = K.daysText(); $("share").textContent = F.t.send; K.show("end"); $("end").focus({ preventScroll: true }); }
   // Only these can be given: what is left is warm, and the hard thought before it is no insult ("I made a mistake" is not a present).
   var GIFTS = [0, 3, 9, 12, 15, 17, 20, 21, 27, 30, 33, 39, 42, 51, 57, 63, 66, 69, 72, 75, 78, 81];
   /** Three kind sentences to choose from, today's first; only its number goes along in the link. */
@@ -158,7 +164,7 @@ function FRIEND(key, lang, me, save) {
   $("undo").onclick = function () { if (busy || !g.order.length) return; var i = g.order.pop(), b = $("rail").children[i]; g.out[i] = 0; b.className = "back"; $("undo").disabled = !g.order.length; };
   $("done").onclick = function () { if (busy) return; var l = /[\u0e01-\u0e59]/.test(g.t.w.join("")) ? "th" : "en"; K.chord(); $("next").textContent = T.another; $("back").textContent = T.again; $("back").hidden = false; result(E.say(g.t.w, {}, l), E.say(g.t.w, g.out, l), T.ownNote); };
   $("hint").onclick = function () { if (busy) return; for (var k = 0; k < g.t.x.length; k++) if (!g.out[g.t.x[k]]) { $("rail").children[g.t.x[k]].classList.add("see"); return; } };
-  $("start").onclick = begin; $("next").onclick = function () { if (long) further(); else if (own) form(); else if (me.today.k.length >= 3) finish(); else start(me.today.k.length); }; $("back").onclick = finish; $("more").onclick = form; $("keep").onclick = function () { run = 0; further(); };
+  $("start").onclick = begin; $("next").onclick = function () { K.hush(); if (long) further(); else if (own) form(); else if (me.today.k.length >= 3) finish(); else start(me.today.k.length); }; $("back").onclick = finish; $("more").onclick = form; $("keep").onclick = function () { run = 0; further(); };
   $("share").onclick = function () { choose(finish); };
   if (me.today.d === K.day() && me.today.k) { if (me.today.k.length >= 3) $("start").textContent = T.again; else if (me.today.k.length || me.today.g) $("start").textContent = T.cont; } F.hello();
 })();
@@ -168,6 +174,6 @@ function ALBUM(title, items, jar) {
   var box = document.getElementById("album"), got = items.filter(Boolean); box.innerHTML = ""; box.hidden = !got.length; if (!got.length) return;
   if (!document.getElementById("albcss")) { var c = document.createElement("style"); c.id = "albcss"; c.textContent = "#album{margin:18px 0 8px;text-align:center}#album h3{margin:0 0 8px;font-size:1.05rem;line-height:1.4}#album div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#album div button,#album div i{min-width:48px;min-height:48px;border:2px solid;border-radius:14px;background:none;font:inherit;font-weight:600;line-height:1.2;padding:4px 9px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:inherit}#album div i{opacity:.35;border-style:dashed}#album div svg{width:58px;height:58px}#album .big{font-size:1.5rem}#album button[aria-pressed=true]{outline:3px solid;outline-offset:2px}#album p{flex:0 0 100%;margin:6px 0;min-height:1.5em;text-wrap:balance;white-space:pre-line}"; document.head.appendChild(c); }
   var h = document.createElement("h3"), d = document.createElement("div"), p = document.createElement("p"); h.textContent = title + " · " + got.length + "/" + items.length; p.setAttribute("role", "status"); box.appendChild(h); box.appendChild(d); box.appendChild(p);
-  if (jar) { var b = document.createElement("button"), last = -1; b.textContent = jar; b.onclick = function () { var n = Math.floor(Math.random() * got.length); if (n === last) n = (n + 1) % got.length; last = n; p.textContent = got[n].t; }; d.appendChild(b); return; }
+  if (jar) { var b = document.createElement("button"), last = -1; b.textContent = jar; b.onclick = function () { var n = Math.floor(Math.random() * got.length); if (n === last) n = (n + 1) % got.length; last = n; p.textContent = got[n].t; if (got[n].tap) got[n].tap(); }; d.appendChild(b); return; }
   items.forEach(function (x) { if (!x) { if (items.length <= 20) { var q = document.createElement("i"); q.textContent = "?"; d.appendChild(q); } return; } var b = document.createElement("button"); if (x.svg) b.innerHTML = x.svg; else b.textContent = x.i; if (x.big) b.className = "big"; b.setAttribute("aria-label", x.l || x.i); b.onclick = function () { if (x.tap) x.tap(); [].forEach.call(d.children, function (e) { e.removeAttribute("aria-pressed"); }); b.setAttribute("aria-pressed", true); p.textContent = x.t; p.remove(); var e = b; while (e.nextElementSibling && Math.abs(e.nextElementSibling.offsetTop - b.offsetTop) < 14) e = e.nextElementSibling; e.after(p); }; d.appendChild(b); }); // it opens under the row you tapped
 }
