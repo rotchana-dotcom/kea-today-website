@@ -1,0 +1,83 @@
+/* Wrong Word! Kiwi's daily five. No adverts, no timer. Made by scripts/make-wrong-word.cjs. Nothing leaves the phone but a count of plays. */
+(function () {
+  var D = window.WW, T = D.t, W = D.w, R = D.r, TH = T.lang === "th", KEY = "wrong-word", $ = function (i) { return document.getElementById(i); }, me = {};
+  try { me = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+  me.days = Array.isArray(me.days) ? me.days : []; me.today = me.today || {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} }
+  function pad(n) { return ("0" + n).slice(-2); }
+  function day(d) { d = d || new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fill(s, n) { return s.replace("{n}", n).replace("{w}", n); }
+  function rnd(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+  function mix(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  // Everybody gets the same five on the same day. The words go round like one long ring, mixed afresh each time round, so none comes back soon.
+  function dayNumber(s) { return Math.round((Date.parse(s + "T12:00:00Z") - Date.parse("2027-01-02T12:00:00Z")) / 864e5); }
+  function five(s) {
+    var n = Math.max(0, dayNumber(s)), all = R.map(function (_, i) { return i; }), out = [];
+    for (var k = 0; k < 5; k++) { var at = n * 5 + k, lap = Math.floor(at / R.length), ring = lap ? mix(all, rnd(lap * 7919)) : all, x = ring[at % R.length]; for (var g = 1; out.indexOf(x) >= 0; g++) x = ring[(at + g * 5) % R.length]; out.push(x); }
+    return out;
+  }
+  function count(type) {
+    var v = ""; try { v = localStorage.getItem("kea_growth_vid") || ""; } catch (e) {}
+    try { fetch("https://app.kea.today/api/today/hit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: type, src: "wrong-word", visitor: v, lang: T.lang, days: me.days.length }), keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+
+  // ---- the kea hums how the voice moves: flat, low, drop, high, rise. Only the tune, never a made-up voice.
+  var ctx, LINE = { flat: "M3 12H45", low: "M3 18C18 18 30 20 45 21", high: "M3 7C18 7 30 5 45 3", fall: "M3 6C18 1 27 5 45 22", rise: "M3 15C15 25 26 21 45 2" }, TUNE = { flat: [0, 0, -.5], low: [-3, -4.5, -5.5], fall: [5, 6, -5], high: [3, 4, 6], rise: [-3, -5.5, 5] }, on = me.sound !== 0;
+  function audio() { if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); } if (ctx.state === "suspended") ctx.resume(); return ctx; }
+  function note(pts, len, vol, type) {
+    var c = on && audio(); if (!c) return; var t = c.currentTime + .02, o = c.createOscillator(), g = c.createGain(); o.type = type || "triangle";
+    var curve = new Float32Array(40); for (var i = 0; i < 40; i++) { var u = i / 39, p = u < .5 ? pts[0] + (pts[1] - pts[0]) * (1 - Math.cos(Math.PI * u * 2)) / 2 : pts[1] + (pts[2] - pts[1]) * (1 - Math.cos(Math.PI * (u * 2 - 1))) / 2; curve[i] = 235 * Math.pow(2, p / 12); }
+    o.frequency.setValueCurveAtTime(curve, t, len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .05); g.gain.setValueAtTime(vol, t + len * .7); g.gain.linearRampToValueAtTime(0, t + len); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + len + .05);
+  }
+  function good() { note([12, 12, 12], .12, .09); setTimeout(function () { note([16, 16, 19], .22, .09); }, 110); }
+  function oops() { note([2, 0, -9], .5, .09); }
+  function svg(k) { return '<svg viewBox="0 0 48 25" aria-hidden="true"><path d="' + LINE[k] + '" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'; }
+
+  // ---- the game
+  var list, at, marks, fun, turn;
+  function show(id) { ["home", "play", "end"].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo(0, 0); }
+  function dots() { $("dots").innerHTML = list.map(function (_, i) { return '<li class="' + (marks[i] === 1 ? "y" : marks[i] === 0 ? "n" : i === at ? "on" : "") + '"></li>'; }).join(""); $("of").textContent = fill(T.of, at + 1); }
+  function begin() { fun = false; var t = day(); if (me.today.d !== t) { me.today = { d: t, m: [] }; save(); count("open"); } list = five(t); marks = me.today.m.slice(); at = marks.length; if (at >= 5) return finish(); show("play"); ask(); }
+  function forFun() { fun = true; var t = five(day()); list = mix(R.map(function (_, i) { return i; }).filter(function (i) { return t.indexOf(i) < 0; }), Math.random).slice(0, 5); marks = []; at = 0; show("play"); ask(); }
+  function ask() {
+    var r = R[list[at]], hard = !TH && me.days.length >= 4, keys = mix([r.g, r.b, r.o], fun ? Math.random : rnd(dayNumber(day()) * 31 + at * 977 + 5)); turn = { r: r, done: false };
+    dots(); $("play").className = ""; $("res").hidden = true; $("tip").hidden = true; $("next").hidden = true; $("hint").hidden = false; $("hint").disabled = false;
+    $("face").src = D.pics.ask;
+    if (TH) { $("small").textContent = T.say; $("line").textContent = "“" + r.l + "”"; $("pic").textContent = ""; $("q").textContent = T.q; }
+    else { $("small").textContent = T.say; $("line").textContent = r.w; $("pic").textContent = W[r.g][4]; $("q").textContent = ""; }
+    $("note").textContent = TH ? "" : hard ? T.hard : T.humOn;
+    $("opts").innerHTML = keys.map(function (k) { var w = W[k]; return '<div class="row"><button class="opt" data-k="' + k + '">' + (TH ? "<b>" + esc(w[2]) + "</b><em hidden>" + w[4] + "</em>" : '<b lang="th">' + w[0] + "</b><i" + (hard ? " hidden" : "") + ">" + w[1] + "</i><em hidden>" + w[4] + "</em>") + "</button>" + (TH ? "" : '<button class="hum" data-h="' + w[3] + '" aria-label="' + esc(fill(T.hum, w[1])) + '">' + svg(w[3]) + "</button>") + "</div>"; }).join("");
+  }
+  function pick(b) {
+    if (turn.done) return; turn.done = true; var r = turn.r, k = b.getAttribute("data-k"), ok = k === r.g, w = W[k], g = W[r.g];
+    marks.push(ok ? 1 : 0); if (!fun) { me.today.m = marks.slice(); if (marks.length === 5 && me.days.indexOf(day()) < 0) { me.days.push(day()); me.days = me.days.slice(-800); count("word"); } save(); }
+    dots(); $("play").className = "done"; [].forEach.call($("opts").querySelectorAll(".opt"), function (o) { var q = o.getAttribute("data-k"); if (q === r.g) o.classList.add("good"); else if (o === b) o.classList.add("bad"); [].forEach.call(o.querySelectorAll("[hidden]"), function (e) { e.hidden = false; }); });
+    $("hint").hidden = true; $("tip").hidden = true; $("note").textContent = ""; $("face").src = ok ? D.pics.yes : D.pics.no; $("face").className = "wob"; setTimeout(function () { $("face").className = ""; }, 700);
+    ok ? good() : oops();
+    var h = '<div class="what"><span class="pop" aria-hidden="true">' + w[4] + "</span><div><h2>" + esc(ok ? T.yes[(list[at] + at) % T.yes.length] : TH ? (k === r.b ? T.lit : T.near) : T.near) + "</h2>" + (ok ? "" : "<p>" + esc(T.got) + " <b>" + esc(TH ? r.m[k] : w[2]) + "</b></p>") + "</div></div>";
+    h += '<div class="ans">' + (ok && !TH ? "" : "<span>" + esc(T.right) + "</span>") + '<b lang="th">' + g[0] + "</b><i>" + g[1] + "</i>" + svg(g[3]) + "<span>" + esc(g[2]) + "</span></div>";
+    h += "<h3>" + esc(T.story) + (r.real ? '<span class="real">' + esc(T.real) + "</span>" : "") + "</h3><p>" + esc(r.s) + "</p>";
+    h += '<div class="kea"><img src="' + D.pics[ok ? "keaYes" : "keaNo"] + '" alt=""><p>' + esc(r.k) + "</p></div>";
+    h += TH ? "<h3>" + esc(T.use) + '</h3><p><b lang="en">' + esc(r.u[0]) + "</b><br>" + esc(r.u[1]) + "<br>" + esc(r.u[2]) + "</p>" : '<p style="margin-top:12px">' + esc(r.t) + '</p><p style="margin-top:8px"><b lang="th">' + esc(r.u[0]) + "</b> <i>" + esc(r.u[1]) + "</i><br>" + esc(r.u[2]) + "</p>";
+    $("res").innerHTML = h; $("res").className = "up"; $("res").hidden = false; $("next").textContent = at === 4 ? T.last : T.next; $("next").hidden = false; $("res").focus({ preventScroll: true }); $("res").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  }
+  function next() { at++; if (at >= 5) finish(); else { window.scrollTo(0, 0); ask(); } }
+  function squares() { return marks.map(function (m) { return m ? "🟩" : "🟥"; }).join(""); }
+  function finish() {
+    var s = marks.filter(Boolean).length; show("end"); $("score").textContent = s + "/5"; $("sq").textContent = squares(); $("sq").setAttribute("aria-label", s + "/5"); $("endpic").src = s >= 4 ? D.pics.party : s >= 2 ? D.pics.yes : D.pics.no; $("say").textContent = T.end[s < 2 ? 0 : s < 4 ? 1 : s < 5 ? 2 : 3];
+    $("days").textContent = fun ? "" : (me.days.length > 1 ? fill(T.days, me.days.length) : T.day1) + " · " + T.tom; $("share").hidden = fun; $("share").textContent = T.share; if (s >= 4) { good(); }
+  }
+  function share() {
+    var text = T.title + " 🥝 " + marks.filter(Boolean).length + "/5\n" + squares(), url = "https://www.kea.today/wrong-word" + (TH ? "-th" : "") + "?src=share"; count("share");
+    if (navigator.share) { navigator.share({ text: text, url: url }).catch(function () {}); return; }
+    function ok() { $("share").textContent = T.copied; } try { navigator.clipboard.writeText(text + "\n" + url).then(ok, function () { window.prompt(T.share, text + " " + url); }); } catch (e) { window.prompt(T.share, text + " " + url); }
+  }
+  function snd() { $("snd").textContent = on ? "🔊" : "🔇"; $("snd").setAttribute("aria-pressed", on); }
+  $("start").onclick = begin; $("next").onclick = next; $("share").onclick = share; $("more").onclick = forFun; $("snd").onclick = function () { on = !on; me.sound = on ? 1 : 0; save(); snd(); };
+  $("hint").onclick = function () { if (TH) { [].forEach.call($("opts").querySelectorAll("em"), function (e) { e.hidden = false; }); } else { $("tiptext").textContent = turn.r.t; $("tip").hidden = false; [].forEach.call($("opts").querySelectorAll("i"), function (e) { e.hidden = false; }); } $("hint").hidden = true; };
+  $("opts").onclick = function (e) { var h = e.target.closest(".hum"), o = e.target.closest(".opt"); if (h) { note(TUNE[h.getAttribute("data-h")], .8, .16); h.classList.add("on"); setTimeout(function () { h.classList.remove("on"); }, 800); } else if (o) pick(o); };
+  [].forEach.call(document.querySelectorAll("#end a"), function (a) { a.addEventListener("click", function () { count("shop"); }); });
+  snd(); if (me.today.d === day() && me.today.m && me.today.m.length === 5) { $("start").textContent = T.again; }
+  window.WWtest = { five: five };
+})();

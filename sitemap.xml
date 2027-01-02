@@ -40,6 +40,8 @@
 <url><loc>https://www.kea.today/terms</loc></url>
 <url><loc>https://www.kea.today/today</loc></url>
 <url><loc>https://www.kea.today/today-th</loc></url>
+  <url><loc>https://www.kea.today/wrong-word</loc></url>
+  <url><loc>https://www.kea.today/wrong-word-th</loc></url>
   <url><loc>https://www.kea.today/light</loc></url>
   <url><loc>https://www.kea.today/light-th</loc></url>
 </urlset>
