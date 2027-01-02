@@ -30,3 +30,5 @@ footer{font-size:.8rem;text-align:center;padding:10px 16px max(16px,env(safe-are
 .done:not(.quick) #res .what span{font-size:3.1rem}.done:not(.quick) #res .ans{margin:8px 0;padding:6px 12px}.done:not(.quick) #res .ans b{font-size:1.6rem;line-height:1.4}.done:not(.quick) .both{margin:0 0 4px}.done:not(.quick) #res h3{margin-top:8px}
 .deep{margin-top:10px;border-top:2px solid #e4d6b4}.deep summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:#8a3f1c;cursor:pointer;list-style:none}.deep summary::-webkit-details-marker{display:none}.deep summary::after{content:"+";font-size:1.5rem;line-height:1}.deep[open] summary::after{content:"–"}.deep p+p{margin-top:8px}
 .done:not(.quick) #res .ans span:last-child{display:inline;margin-left:12px}.done:not(.quick) #res .what h2{font-size:1.12rem}.done:not(.quick) #res .kea{margin-top:8px}.done:not(.quick) #res .kea p{padding:6px 12px}.done:not(.quick) .deep{margin-top:8px}
+/* While you play, the company line steps aside so the game fits the screen. It is on the first and the last page. */
+body:has(#play:not([hidden])) footer{display:none}
