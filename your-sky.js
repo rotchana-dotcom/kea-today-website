@@ -44,15 +44,35 @@ var DRAW = (function () {
   function mix(l) { if (!l.length) return "#ffdf9a"; var s = [0, 0, 0]; l.forEach(function (h) { rgb(h).forEach(function (v, i) { s[i] += lin(v); }); }); var m = Math.max.apply(null, s); return hexOf(s.map(function (v) { return gam(.08 + .92 * v / m); })); }
   function rnd(i) { var v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }
   function rgba(h, a) { return "rgba(" + rgb(h).join(",") + "," + a + ")"; }
-  function glow(g, x, y, r, h, a) { var q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, rgba(h, a)); q.addColorStop(1, rgba(h, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
+  // Everything that moves is painted once and used again: mixing new glows 60 times a second made the page grow by 2 MB a second (found 2 Jan 2027, memory.cjs).
+  var kept = {}, count = 0;
+  function once(key, w, h, paint) { if (kept[key]) return kept[key]; if (++count > 160) { kept = {}; count = 1; } var c = document.createElement("canvas"); c.width = w; c.height = h; paint(c.getContext("2d")); return kept[key] = c; }
+  function glow(g, x, y, r, h, a) { var s = once("glow" + h, 128, 128, function (k) { var q = k.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, rgba(h, 1)); q.addColorStop(1, rgba(h, 0)); k.fillStyle = q; k.fillRect(0, 0, 128, 128); }), was = g.globalAlpha; g.globalAlpha = was * a; g.drawImage(s, x - r, y - r, r * 2, r * 2); g.globalAlpha = was; }
+  /** One falling light: round = yours, star = today, moon. */
+  function light(g, x, y, k, h) {
+    g.drawImage(once("light" + k + h, 104, 104, function (q) {
+      q.scale(2, 2); q.translate(26, 26); glow(q, 0, 0, 25, h, .65); q.fillStyle = "#fff"; q.beginPath(); q.arc(0, 0, 3.6, 0, 7); q.fill(); q.fillStyle = rgba(h, .95); q.beginPath();
+      if (k === 0) q.arc(0, 0, 9.5, 0, 7); else if (k === 1) { for (var i = 0; i < 10; i++) { var r = i % 2 ? 5.4 : 12, a = i * Math.PI / 5 - Math.PI / 2; q.lineTo(r * Math.cos(a), r * Math.sin(a)); } } else { q.arc(0, 0, 10, .6, 5.1); q.arc(5.5, -3, 8, 4.5, 1.1, true); } q.fill();
+    }), x - 26, y - 26, 52, 52);
+  }
+  /** The strip where it is about to strike. */
+  function strip(g, x, y, w, h, a) { var s = once("strip", 2, 128, function (k) { var q = k.createLinearGradient(0, 0, 0, 128); q.addColorStop(0, "rgba(255,226,130,.34)"); q.addColorStop(1, "rgba(255,226,130,.1)"); k.fillStyle = q; k.fillRect(0, 0, 2, 128); }); g.globalAlpha = a; g.drawImage(s, x, y, w, h); g.globalAlpha = 1; }
   /** A paper sky lantern, s = its half width. */
   function lantern(g, x, y, s, h, tilt, lit) {
-    glow(g, x, y, s * 3.4, h, lit ? .55 : .3); g.save(); g.translate(x, y); g.rotate(tilt || 0); var q = g.createLinearGradient(0, -s * 1.3, 0, s * 1.3); q.addColorStop(0, h); q.addColorStop(.62, h); q.addColorStop(1, "#fff6d8");
+    glow(g, x, y, s * 3.4, h, lit ? .55 : .3); g.save(); g.translate(x, y); g.rotate(tilt || 0);
+    if (s < 44) { var k = s / 60; g.drawImage(once("body" + h, 160, 200, function (q) { q.translate(80, 104); body(q, 60, h); }), -80 * k, -104 * k, 160 * k, 200 * k); } else body(g, s, h); g.restore();
+  }
+  function body(g, s, h) {
+    var q = g.createLinearGradient(0, -s * 1.3, 0, s * 1.3); q.addColorStop(0, h); q.addColorStop(.62, h); q.addColorStop(1, "#fff6d8");
     g.fillStyle = q; g.beginPath(); g.moveTo(-s * .62, s * 1.2); g.bezierCurveTo(-s * .95, s * .3, -s * 1.15, -s * .7, -s * .8, -s * 1.05); g.quadraticCurveTo(0, -s * 1.62, s * .8, -s * 1.05); g.bezierCurveTo(s * 1.15, -s * .7, s * .95, s * .3, s * .62, s * 1.2); g.closePath(); g.fill();
     g.strokeStyle = "rgba(60,30,20,.28)"; g.lineWidth = Math.max(.6, s * .05); g.beginPath(); g.moveTo(-s * .3, s * 1.2); g.quadraticCurveTo(-s * .5, -s * .2, -s * .3, -s * 1.28); g.moveTo(s * .3, s * 1.2); g.quadraticCurveTo(s * .5, -s * .2, s * .3, -s * 1.28); g.stroke();
-    g.fillStyle = "#5a3418"; g.fillRect(-s * .64, s * 1.14, s * 1.28, s * .14); g.fillStyle = "#fff3b0"; g.beginPath(); g.ellipse(0, s * .98, s * .17, s * .3, 0, 0, 7); g.fill(); g.restore();
+    g.fillStyle = "#5a3418"; g.fillRect(-s * .64, s * 1.14, s * 1.28, s * .14); g.fillStyle = "#fff3b0"; g.beginPath(); g.ellipse(0, s * .98, s * .17, s * .3, 0, 0, 7); g.fill();
   }
-  function night(g, W, H, from) { var q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, "#070a1c"); q.addColorStop(.6, "#1a1c4a"); q.addColorStop(1, "#47336b"); g.fillStyle = q; g.fillRect(0, 0, W, H); for (var i = 0; i < 130; i++) { var y = (rnd(i + 200) * H + (from || 0) * (.2 + .3 * rnd(i))) % H; g.fillStyle = "rgba(255,255,255," + (.2 + .6 * rnd(i + 40)) + ")"; var z = (i % 9 ? 1.2 : 2.2) * Math.max(1, W / 500); g.fillRect(rnd(i) * W, y, z, z); } }
+  function night(g, W, H, from) {
+    g.drawImage(once("sky", 2, 256, function (k) { var q = k.createLinearGradient(0, 0, 0, 256); q.addColorStop(0, "#070a1c"); q.addColorStop(.6, "#1a1c4a"); q.addColorStop(1, "#47336b"); k.fillStyle = q; k.fillRect(0, 0, 2, 256); }), 0, 0, W, H);
+    for (var n = 0; n < 3; n++) { // three sheets of stars, each at its own pace
+      var s = once("stars" + n + "," + Math.round(W) + "," + Math.round(H), Math.round(W * 2), Math.round(H * 2), function (k) { k.scale(2, 2); for (var i = n; i < 130; i += 3) { k.fillStyle = "rgba(255,255,255," + (.2 + .6 * rnd(i + 40)) + ")"; var z = (i % 9 ? 1.2 : 2.2) * Math.max(1, W / 500); k.fillRect(rnd(i) * W, rnd(i + 200) * H, z, z); } }), y = (from || 0) * (.2 + .13 * n) % H; g.drawImage(s, 0, y, W, H); if (y > 0) g.drawImage(s, 0, y - H, W, H); }
+  }
   function hills(g, W, H, down) { [["#232450", .9, 3], ["#12142f", .955, 5]].forEach(function (k, n) { g.fillStyle = k[0]; g.beginPath(); g.moveTo(0, H + 2); for (var x = 0; x <= W + 8; x += 8) g.lineTo(x, H * k[1] + (down || 0) * (n + 1) * .6 - H * .035 * (Math.sin(x / W * k[2] + n * 2) + .5 * Math.sin(x / W * k[2] * 2.3 + 1))); g.lineTo(W + 8, H + 2); g.fill(); }); }
   /** Where the days hang: spread out evenly, smaller when there are many. */
   function places(n, W, H) {
@@ -69,10 +89,10 @@ var DRAW = (function () {
   function bolt(g, x, y, to, seed, a) { var l = [[x, y]], n = 9; for (var i = 1; i <= n; i++) l.push([x + (i === n ? 0 : (rnd(seed + i) - .5) * 34), y + (to - y) * i / n]); [[12, "rgba(255,226,120," + .35 * a + ")"], [4.5, "rgba(255,250,225," + a + ")"]].forEach(function (k) { g.lineWidth = k[0]; g.strokeStyle = k[1]; g.lineJoin = "round"; g.beginPath(); l.forEach(function (p) { g.lineTo(p[0], p[1]); }); g.stroke(); }); }
   /** A lumpy space rock, with a tail of fire when it falls. */
   function rock(g, x, y, r, turn, fall) {
-    if (fall) { [[1.15, 9, "255,120,50", .75], [.6, 6, "255,225,140", .9]].forEach(function (k) { var q = g.createLinearGradient(0, y, 0, y - r * k[1]); q.addColorStop(0, "rgba(" + k[2] + "," + k[3] + ")"); q.addColorStop(1, "rgba(" + k[2] + ",0)"); g.fillStyle = q; g.beginPath(); g.moveTo(x - r * k[0], y); g.quadraticCurveTo(x - r * k[0] * .7, y - r * 3, x, y - r * k[1]); g.quadraticCurveTo(x + r * k[0] * .7, y - r * 3, x + r * k[0], y); g.arc(x, y, r * k[0], 0, Math.PI); g.fill(); }); }
+    if (fall) g.drawImage(once("tail" + r, Math.ceil(r * 5), Math.ceil(r * 21), function (g) { g.scale(2, 2); var x = r * 1.25, y = r * 9.1; [[1.15, 9, "255,120,50", .75], [.6, 6, "255,225,140", .9]].forEach(function (k) { var q = g.createLinearGradient(0, y, 0, y - r * k[1]); q.addColorStop(0, "rgba(" + k[2] + "," + k[3] + ")"); q.addColorStop(1, "rgba(" + k[2] + ",0)"); g.fillStyle = q; g.beginPath(); g.moveTo(x - r * k[0], y); g.quadraticCurveTo(x - r * k[0] * .7, y - r * 3, x, y - r * k[1]); g.quadraticCurveTo(x + r * k[0] * .7, y - r * 3, x + r * k[0], y); g.arc(x, y, r * k[0], 0, Math.PI); g.fill(); }); }), x - r * 1.25, y - r * 9.1, Math.ceil(r * 5) / 2, Math.ceil(r * 21) / 2);
     g.save(); g.translate(x, y); g.rotate(turn); g.fillStyle = "#8c7a78"; g.beginPath(); [1, .86, 1.08, .8, 1.02, .9, 1.1, .84].forEach(function (k, i) { g.lineTo(Math.cos(i * Math.PI / 4) * r * k, Math.sin(i * Math.PI / 4) * r * k); }); g.closePath(); g.fill(); g.fillStyle = "#5f5152"; [[-.35, -.25, .27], [.35, .2, .2], [-.1, .5, .15], [.3, -.45, .13]].forEach(function (c) { g.beginPath(); g.arc(c[0] * r, c[1] * r, c[2] * r, 0, 7); g.fill(); }); g.restore();
   }
-  return { rock: rock, cloud: cloud, bolt: bolt, mix: mix, rnd: rnd, glow: glow, lantern: lantern, night: night, hills: hills, places: places, sky: sky, rgba: rgba };
+  return { rock: rock, light: light, strip: strip, cloud: cloud, bolt: bolt, mix: mix, rnd: rnd, glow: glow, lantern: lantern, night: night, hills: hills, places: places, sky: sky, rgba: rgba };
 })();
 
 /* Your Own Sky: Echoes' daily lantern. Made by scripts/make-your-sky.cjs. Nobody can lose: every light you catch is a good one. */
@@ -109,13 +129,13 @@ var DRAW = (function () {
   function gather() { var space = long && f.at >= 7, x = Math.random() < .65 ? f.x : 40 + Math.random() * (f.W - 80); f.storms.push({ x: Math.max(40, Math.min(f.W - 40, x)), from: Math.random() < .5 ? -80 : f.W + 80, t: 0, space: space, r: Math.random() * 99, hit: false }); if (!f.seen++ || (space && !f.rocks)) { if (space) f.rocks = 1; tell(space ? T.rock : T.storm); f.hush = f.t + 2.6; } K.note(68, .7, .07, "sawtooth"); }
   var SLIDE = .9, WARN = 2.2, GONE = 2.55;
   function strike(p) { if (window.GD.aim) p.x = f.x; var far = Math.abs(f.x - p.x); K.note(52, .55, .15, "sawtooth"); K.note(900, .09, .05, "square"); p.struck = 1;
-    if (far < f.s * 1.25) { f.zaps++; $("air").setAttribute("data-zaps", f.zaps); f.hurt = 1; if (long) f.n = Math.max(0, f.n - 3); else { got.splice(-2); $("left").textContent = K.fill(T.lights, NEED - got.length); } for (var i = 0; i < 16; i++) f.spark.push({ x: f.x, y: f.y, a: .4 + Math.random() * 2.3, l: 1.5, c: i % 2 ? GOLD : mine() }); tell(K.one(T.hit, f.zaps - 1)); f.hush = f.t + 2; }
+    if (far < f.s * 1.25) { f.zaps++; window.GD.zaps = f.zaps; f.hurt = 1; if (long) f.n = Math.max(0, f.n - 3); else { got.splice(-2); $("left").textContent = K.fill(T.lights, NEED - got.length); } for (var i = 0; i < 16; i++) f.spark.push({ x: f.x, y: f.y, a: .4 + Math.random() * 2.3, l: 1.5, c: i % 2 ? GOLD : mine() }); tell(K.one(T.hit, f.zaps - 1)); f.hush = f.t + 2; }
     else if (far < f.s * 3.4 && f.t > f.hush) tell(K.one(T.miss, f.seen)); }
   function weather(dt, g) {
     if ((f.wait -= dt) < 0) { gather(); if (long && f.at >= 4 && f.at % 2 === 0) { gather(); } f.wait = (long ? Math.max(3.4, 6.5 - f.at * .25) : 6) + Math.random() * 1.5; }
     f.storms = f.storms.filter(function (p) {
       p.t += dt; var k = Math.min(1, p.t / SLIDE), x = p.from + (p.x - p.from) * (1 - Math.pow(1 - k, 3)), y = 44, anger = Math.max(0, Math.min(1, (p.t - SLIDE) / (WARN - SLIDE)));
-      if (anger > 0 && p.t < WARN) { var q = g.createLinearGradient(0, y, 0, f.H); q.addColorStop(0, "rgba(255,226,130," + .34 * anger + ")"); q.addColorStop(1, "rgba(255,226,130," + .1 * anger + ")"); g.fillStyle = q; g.fillRect(p.x - f.s, y, f.s * 2, f.H - y); }
+      if (anger > 0 && p.t < WARN) DRAW.strip(g, p.x - f.s, y, f.s * 2, f.H - y, anger);
       if (p.t >= WARN) { if (!p.struck && (!p.space || 24 + (f.H + 60) * (p.t - WARN) / (GONE - WARN) > f.y - 30)) strike(p); if (p.space) { DRAW.rock(g, p.x, 24 + (f.H + 60) * (p.t - WARN) / (GONE - WARN), 19, p.r + p.t * 3, true); } else DRAW.bolt(g, p.x, y + 16, f.H, p.r, 1 - .6 * (p.t - WARN) / (GONE - WARN)); }
       if (!p.space) DRAW.cloud(g, p.t > GONE ? x + (x > f.W / 2 ? 1 : -1) * (p.t - GONE) * 260 : x, y, 30, p.t > GONE ? 0 : anger); else if (p.t < WARN) { DRAW.glow(g, x, 24, 34, "#ffb26b", .4 + .5 * anger); DRAW.rock(g, x, 24, 19, p.r + p.t, false); }
       return p.t < GONE + .9;
@@ -133,13 +153,13 @@ var DRAW = (function () {
     f.l = f.l.filter(function (p) {
       p.y += p.v * dt; var dx = f.x - p.x, dy = y - p.y, r = Math.hypot(dx, dy); if (!done && r < f.s * 3) { p.x += dx * dt * 4.5; p.y += dy * dt * 4.5; }
       var c = hue(p.k); if (!done && r < f.s * 1.35) { take(p.k); for (var i = 0; i < 9; i++) f.spark.push({ x: p.x, y: p.y, a: Math.random() * 7, l: 1, c: c }); return false; }
-      DRAW.glow(g, p.x, p.y, 25, c, .65); g.fillStyle = "#fff"; g.beginPath(); g.arc(p.x, p.y, 3.6, 0, 7); g.fill(); g.fillStyle = DRAW.rgba(c, .95); g.beginPath(); if (p.k === 0) g.arc(p.x, p.y, 9.5, 0, 7); else if (p.k === 1) { for (i = 0; i < 10; i++) { var q = i % 2 ? 5.4 : 12, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(p.x + q * Math.cos(a), p.y + q * Math.sin(a)); } } else { g.arc(p.x, p.y, 10, .6, 5.1); g.arc(p.x + 5.5, p.y - 3, 8, 4.5, 1.1, true); } g.fill();
+      DRAW.light(g, p.x, p.y, p.k, c);
       return p.y < H + 30;
     });
     if (!done) weather(dt, g); f.hurt = Math.max(0, f.hurt - dt * .8);
     f.spark = f.spark.filter(function (p) { p.l -= dt * 1.7; if (p.l <= 0) return false; p.x += Math.cos(p.a) * 70 * dt; p.y += Math.sin(p.a) * 70 * dt; g.fillStyle = DRAW.rgba(p.c, p.l); g.beginPath(); g.arc(p.x, p.y, 2.4, 0, 7); g.fill(); return true; });
     if (done) { f.end += dt; y -= f.end * f.end * H * .3; } DRAW.lantern(g, f.x, y + (K.calm ? 0 : Math.sin(f.t * 1.6) * 4), f.s * (1 + .18 * Math.min(1, got.length / NEED)), f.hurt > .35 ? "#8f8aa0" : DRAW.mix(got.slice(-NEED).map(hue)), tilt + (K.calm ? 0 : Math.sin(f.t * 26) * .3 * f.hurt), f.hurt < .35);
-    $("air").setAttribute("data-at", Math.round(f.x) + "," + Math.round(f.y)); if (done && f.end > 1.75) { f = null; land(); }
+    window.GD.at = f.x + "," + f.y; if (done && f.end > 1.75) { f = null; land(); }
   }
   function take(k) { got.push(k); K.step(k * 2 + got.length % 4); if (long) { if (++f.n >= 8) { f.n = 0; rise(); } return; } var n = NEED - got.length; $("left").textContent = K.fill(T.lights, n); if (f.t > f.hush) { if (got.length === 3) tell(f.past.length ? T.past : T.first); if (got.length === 6) tell(T.half); if (got.length === 10) tell(T.top); } if (!n) { tell(""); $("drift").hidden = true; K.chord(); } }
   function steer(e) { if (!f) return; f.auto = false; var b = $("air").getBoundingClientRect(); f.to = e.clientX - b.left; f.ty = e.clientY - b.top - (e.pointerType === "touch" ? 52 : 0); }
