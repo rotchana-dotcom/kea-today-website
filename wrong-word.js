@@ -125,8 +125,8 @@ function FRIEND(key, lang, me, save) {
     if (!r.quick) {
     h += "<h3>" + esc(T.story) + (r.real ? '<span class="real">' + esc(T.real) + "</span>" : "") + "</h3><p>" + esc(r.s) + "</p>";
     h += '<div class="kea"><img src="' + D.pics[ok ? "keaYes" : "keaNo"] + '" alt=""><p>' + esc(r.k) + "</p></div>";
-    h += TH ? "<h3>" + esc(T.use) + '</h3><p><b lang="en">' + esc(r.u[0]) + "</b><br>" + esc(r.u[1]) + "<br>" + esc(r.u[2]) + "</p>" : '<p style="margin-top:12px">' + esc(r.t) + '</p><p style="margin-top:8px"><b lang="th">' + esc(r.u[0]) + "</b> <i>" + esc(r.u[1]) + "</i><br>" + esc(r.u[2]) + "</p>"; }
-    $("res").innerHTML = h; $("res").className = "up"; $("res").hidden = false; $("next").textContent = at === 4 && !fun ? T.last : T.next; $("next").hidden = false; $("stop").hidden = !fun; $("res").focus({ preventScroll: true }); $("res").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    h += '<details class="deep"><summary>' + esc(T.use) + "</summary>" + (TH ? '<p><b lang="en">' + esc(r.u[0]) + "</b><br>" + esc(r.u[1]) + "<br>" + esc(r.u[2]) + "</p>" : "<p>" + esc(r.t) + '</p><p style="margin-top:8px"><b lang="th">' + esc(r.u[0]) + "</b> <i>" + esc(r.u[1]) + "</i><br>" + esc(r.u[2]) + "</p>") + "</details>"; }
+    $("res").innerHTML = h; $("res").className = "up"; $("res").hidden = false; $("next").textContent = at === 4 && !fun ? T.last : T.next; $("next").hidden = false; $("stop").hidden = !fun; $("res").focus({ preventScroll: true }); if (!r.quick) window.scrollTo(0, 0); else $("res").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   }
   function next() { at++; if (at >= 5 && !fun) finish(); else { if (at >= list.length) further(); window.scrollTo(0, 0); ask(); } }
   function squares() { return marks.map(function (m) { return m ? "🟩" : "🟨"; }).join(""); }
