@@ -89,7 +89,7 @@ function FRIEND(key, lang, me, save) {
   function clip(k) { return said[k] = said[k] || (function (a) { a.preload = "auto"; a.src = D.voice + k + ".mp3"; return a; })(new Audio()); }
   function hear(k) { if (!on) return; if (now) now.pause(); now = null; function no() { note(TUNE[W[k][3]], .8, .16); } if (k === "ask") return no(); now = clip(k); if (now.error) return no(); try { now.currentTime = 0; } catch (e) {} var p = now.play(); if (p) p.catch(function (e) { if (e.name !== "AbortError") no(); }); }
   function tapped(k) { if (!on) { on = true; me.sound = 1; save(); snd(); } hear(k); } // asking for a word turns the sound back on; only the words that say themselves stay quiet
-  function speaker(k) { return '<button class="hear" data-v="' + k + '" aria-label="' + esc(fill(T.hear, W[k][0])) + '">🔊 <b lang="th">' + W[k][0] + "</b></button>"; }
+  function speaker(k) { return '<button class="hear" data-v="' + k + '" aria-label="' + esc(fill(T.hear, W[k][0])) + '"><span aria-hidden="true">🔊</span><b lang="th">' + W[k][0] + '</b><span class="tone">' + svg(W[k][3]) + "<small>" + esc(T.tone[W[k][3]]) + "</small></span></button>"; }
   function good() { note([12, 12, 12], .12, .09); setTimeout(function () { note([16, 16, 19], .22, .09); }, 110); }
   function oops() { note([2, 0, -9], .5, .09); }
   function svg(k) { return '<svg viewBox="0 0 48 25" aria-hidden="true"><path d="' + LINE[k] + '" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'; }
