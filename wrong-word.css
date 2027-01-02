@@ -23,3 +23,5 @@ footer{font-size:.8rem;text-align:center;padding:10px 16px max(16px,env(safe-are
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}.wob{animation:wob .6s}.up{animation:up .35s ease-out}@keyframes pop{from{transform:scale(0) rotate(-25deg)}}@keyframes wob{20%{transform:rotate(-9deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}}@keyframes up{from{transform:translateY(24px);opacity:0}}}
 @media (max-width:350px){.opt b{font-size:1.5rem}.hum{width:52px}.stage img{width:80px;height:80px}}
 .quick .stage{display:flex;flex-wrap:nowrap;align-items:center;gap:14px}.quick .stage>div{flex:1;min-width:0;text-align:left}.quick .pic{display:none}
+
+.card{background:#fbf4e4;border:3px solid #2c211a;border-radius:22px;padding:22px 16px}

@@ -1,8 +1,62 @@
+/* Challenge a friend, the same in all five games. The link carries the round, never a name and never who got what wrong: two friends only see what they did together. */
+var FRIEND_WORDS = {
+  "wrong-word": {
+    en: { send: "Challenge a friend", text: "Kiwi got all five of these wrong. I had a go. Can the two of us sort it out?", hello: "A friend needs a hand with Kiwi. Same five words, the two of you together.", start: "Help my friend", back: "Your friend had a go too. See what you caught together.", see: "See it", score: "Together: {n} of 5", all: "All five, between you. Kiwi has nothing to say. That is new.", some: "Two heads are better than one Kiwi.", few: "Kiwi is not alone any more", fewP: "Those were hard ones. Kiwi is just happy to have company.", reply: "Tell my friend", replyText: "We caught {n} of Kiwi’s 5 words together. Kiwi says thank you, in the wrong tone.", replyFew: "I had a go at helping Kiwi too. Have a look.", go: "On to today’s five" },
+    th: { send: "ชวนเพื่อนมาช่วย Kiwi", text: "Kiwi พูดผิดหมดเลยทั้ง 5 ข้อ ฉันลองช่วยแล้ว มาช่วยกันอีกแรงไหม", hello: "เพื่อนชวนคุณมาช่วย Kiwi ห้าข้อเดียวกัน ช่วยกันสองคน", start: "ไปช่วยเพื่อน", back: "เพื่อนของคุณลองช่วยแล้วเหมือนกัน มาดูว่าสองคนช่วยกันได้กี่ข้อ", see: "ดูเลย", score: "ช่วยกันได้ {n} จาก 5 ข้อ", all: "ครบห้าข้อเลย Kiwi พูดไม่ออก ซึ่งไม่เคยเกิดขึ้นมาก่อน", some: "สองหัวดีกว่าหัวเดียว โดยเฉพาะหัวของ Kiwi", few: "Kiwi มีเพื่อนแล้ว", fewP: "ชุดนี้ยากจริง แต่ Kiwi ดีใจที่มีคนมาอยู่เป็นเพื่อน", reply: "บอกเพื่อน", replyText: "เราช่วย Kiwi ได้ {n} จาก 5 ข้อ Kiwi ฝากขอบคุณ แต่ออกเสียงผิดอีกแล้ว", replyFew: "ฉันลองช่วย Kiwi แล้วเหมือนกัน มาดูสิ", go: "ไปเล่น 5 ข้อของวันนี้" } },
+  "hidden-words": {
+    en: { send: "Challenge a friend", text: "Eight everyday words, and each one is hiding something old. I have opened them. What do you think is inside?", hello: "A friend left eight words for you. Open them, and see how many you two get together.", start: "Open my friend’s words", back: "Your friend has opened them too. See what you found together.", see: "See it", score: "Together: {n} of 8 at the first try", all: "Every single one. The dictionary is a little nervous.", some: "Two people, one old book, and quite a lot of secrets.", few: "These words hide well", fewP: "They have had a few hundred years to practise.", reply: "Tell my friend", replyText: "Together we guessed {n} of the 8 words at the first try. The dictionary is a little nervous.", replyFew: "I have opened your words too. They hide well. Have a look.", go: "On to today’s words" },
+    th: { send: "ชวนเพื่อนมาทายคำ", text: "คำอังกฤษแปดคำที่เราได้ยินทุกวัน แต่ละคำมีความหมายเก่าซ่อนอยู่ ฉันเปิดดูแล้ว คุณว่าข้างในมีอะไร", hello: "เพื่อนฝากแปดคำไว้ให้คุณ ลองเปิดดู แล้วมาดูว่าสองคนช่วยกันทายได้กี่คำ", start: "เปิดคำที่เพื่อนฝากไว้", back: "เพื่อนของคุณเปิดครบแล้วเหมือนกัน มาดูว่าสองคนทายได้กี่คำ", see: "ดูเลย", score: "ช่วยกันทายถูกครั้งแรก {n} จาก 8 คำ", all: "ครบทุกคำเลย พจนานุกรมเริ่มกลัวแล้ว", some: "คนสองคน หนังสือเก่าหนึ่งเล่ม กับความลับอีกเยอะ", few: "คำพวกนี้ซ่อนเก่งจริงๆ", fewP: "ก็มันฝึกซ่อนมาหลายร้อยปีแล้ว", reply: "บอกเพื่อน", replyText: "เราช่วยกันทายถูกตั้งแต่ครั้งแรก {n} จาก 8 คำ พจนานุกรมเริ่มกลัวแล้ว", replyFew: "ฉันเปิดคำที่คุณฝากไว้แล้วนะ ซ่อนเก่งจริงๆ มาดูสิ", go: "ไปเปิดคำของวันนี้" } },
+  "who-did-that": {
+    en: { send: "Send the kea to a friend", text: "I have sent a kea to your camp. Sorry. (Not very.)", hello: "A friend has sent this kea to your camp. It started without you.", start: "Save my camp", cry: "Your friend sent me!", of: "Friend’s kea", next: "Now what?", score: "All tidy. The kea is bored again.", many: "Mess number {n} between you two", some: "It is looking in the direction of your friend’s camp.", reply: "Send the kea back", replyText: "Your kea is on its way home. It has had new ideas.", go: "On to today’s camp" },
+    th: { send: "ส่งนกเคียไปแกล้งเพื่อน", text: "ฉันส่งนกเคียไปที่แคมป์ของคุณแล้ว ขอโทษนะ (แต่ขำอยู่)", hello: "เพื่อนส่งนกเคียตัวนี้มาที่แคมป์ของคุณ มันเริ่มรื้อไปแล้วด้วย", start: "ไปช่วยแคมป์ของฉัน", cry: "เพื่อนคุณส่งฉันมา!", of: "เพื่อนส่งมา", next: "แล้วยังไงต่อ", score: "เรียบร้อยแล้ว นกเคียเริ่มเบื่ออีกแล้ว", many: "เละรอบที่ {n} ระหว่างคุณกับเพื่อน", some: "ตอนนี้มันกำลังมองไปทางแคมป์ของเพื่อนคุณ", reply: "ส่งนกเคียกลับไป", replyText: "นกเคียของคุณกำลังบินกลับบ้าน มันมีแผนใหม่แล้วด้วย", go: "ไปแคมป์ของวันนี้" } },
+  "pull-word": {
+    en: { send: "Hide a kind sentence for a friend", which: "Which one would your friend like?", others: "Show me others", close: "Not now", text: "I hid a kind sentence in here for you. Take out what hurts, and there it is.", hello: "A friend hid a kind sentence in here for you. Take out what hurts, and there it is.", start: "Find it", of: "From your friend", score: "Your friend picked this for you", some: "", reply: "Hide one for my friend", go: "On to today’s thoughts" },
+    th: { send: "ซ่อนประโยคดีๆ ให้เพื่อน", which: "เพื่อนน่าจะชอบประโยคไหน", others: "ขอดูประโยคอื่น", close: "ไว้ก่อน", text: "ฉันซ่อนประโยคดีๆ ไว้ในนี้ให้คุณ ดึงคำที่เจ็บออก แล้วจะเห็นเอง", hello: "เพื่อนซ่อนประโยคดีๆ ไว้ในนี้ให้คุณ ดึงคำที่เจ็บออก แล้วจะเห็นเอง", start: "ไปหาดู", of: "จากเพื่อนของคุณ", score: "เพื่อนเลือกประโยคนี้ให้คุณ", some: "", reply: "ซ่อนให้เพื่อนบ้าง", go: "ไปดูความคิดของวันนี้" } },
+  "your-sky": {
+    en: { send: "Send my lantern to a friend", text: "My lantern is up in the sky. Come and fly yours beside it.", hello: "A friend’s lantern is up there, waiting for yours.", start: "Fly beside it", back: "Your friend has flown up beside you.", see: "Look up", pal: "your friend", score: "Two lanterns, one sky", some: "Your friend’s, and yours beside it.", reply: "Send mine to my friend", replyText: "My lantern is up there beside yours now. Look up.", go: "To my own sky" },
+    th: { send: "ส่งโคมของฉันไปหาเพื่อน", text: "โคมของฉันลอยอยู่บนฟ้าแล้ว มาลอยของคุณข้างๆ กันไหม", hello: "โคมของเพื่อนลอยอยู่บนฟ้า กำลังรอโคมของคุณ", start: "ลอยไปข้างๆ กัน", back: "เพื่อนของคุณลอยขึ้นมาอยู่ข้างๆ แล้ว", see: "มองขึ้นไป", pal: "เพื่อน", score: "โคมสองดวง ฟ้าเดียวกัน", some: "ดวงหนึ่งของเพื่อน อีกดวงของคุณ อยู่ข้างกัน", reply: "ส่งโคมของฉันไปให้เพื่อน", replyText: "โคมของฉันลอยอยู่ข้างๆ โคมของคุณแล้ว มองขึ้นไปสิ", go: "ไปดูท้องฟ้าของฉัน" } }
+};
+function FRIEND(key, lang, me, save) {
+  var t = FRIEND_WORDS[key][lang], F = { t: t, data: null, reply: false }, $ = function (i) { return document.getElementById(i); }, COPIED = lang === "th" ? "คัดลอกแล้ว ไปวางส่งให้เพื่อนได้เลย" : "Copied. Now paste it to your friend.";
+  function sum(s) { for (var n = 7, i = 0; i < s.length; i++) n = (n * 33 + s.charCodeAt(i)) % 1291; return n.toString(36); }
+  // f = [r]data-two odd letters and a check: r is an answer coming back. A link that was cut or changed is left alone, and the normal page opens.
+  try { var m = /^(r?)([0-9a-z._]{1,90})-([0-9a-z]{2})([0-9a-z]{1,3})$/.exec(new URLSearchParams(location.search).get("f") || ""); if (m && m[4] === sum(m[1] + m[2] + m[3]) && (me.sent || []).indexOf(m[1] + m[2] + m[3]) < 0) { F.data = m[2]; F.reply = !!m[1]; } } catch (e) {}
+  F.count = function (type) { var v = ""; try { v = localStorage.getItem("kea_growth_vid") || ""; } catch (e) {} try { fetch("https://app.kea.today/api/today/hit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: type, src: type === "share" ? key : key + "-friend", visitor: v, lang: lang, days: (me.days || []).length }), keepalive: true }).catch(function () {}); } catch (e) {} };
+  F.send = function (button, text, data, reply) {
+    var odd = Math.floor(36 + Math.random() * 1259).toString(36), f = (reply ? "r" : "") + data, url = "https://www.kea.today/" + key + (lang === "th" ? "-th" : "") + "?src=share&f=" + f + "-" + odd + sum(f + odd); f += odd; me.sent = (me.sent || []).filter(function (x) { return x !== f; }).concat(f).slice(-40); save(); F.count("share");
+    if (navigator.share) { navigator.share({ text: text, url: url }).catch(function () {}); return; }
+    function ok() { button.textContent = COPIED; } function ask() { window.prompt(t.send, text + " " + url); } try { navigator.clipboard.writeText(text + "\n" + url).then(ok, ask); } catch (e) { ask(); }
+  };
+  /** Said on the first page, before the start button. */
+  F.hello = function () {
+    if (!F.data) return; var c = document.createElement("style"); c.textContent = "#hello{border:2px dashed;border-radius:18px;padding:12px 16px;margin:14px 0 2px;text-align:center;font-weight:600;text-wrap:balance}"; document.head.appendChild(c); var p = document.createElement("p"); p.id = "hello"; p.textContent = F.reply && t.back ? t.back : t.hello; $("start").parentNode.insertBefore(p, $("start")); [].forEach.call(document.querySelectorAll("#home .sub"), function (e) { e.hidden = true; }); $("start").textContent = F.reply && t.see ? t.see : t.start;
+    [].forEach.call(document.querySelectorAll("header a[lang]"), function (a) { a.href = a.getAttribute("href") + location.search; });
+  };
+  /** The round is over: the link has done its work, so loading the page again opens the normal game. */
+  F.over = function () { F.data = null; var h = $("hello"); if (h) h.remove(); try { history.replaceState(null, "", location.pathname); } catch (e) {} };
+  /** One page of its own: a heading, a line, maybe a picture, and buttons [words, what it does, main one]. */
+  F.page = function (h, line, buttons, pic) {
+    var s = $("duo"); if (!s) { s = document.createElement("section"); s.id = "duo"; s.tabIndex = -1; document.querySelector("main").appendChild(s); var c = document.createElement("style"); c.textContent = "#duo{text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center;outline:0}#duo h2{font-size:1.5rem;margin:0}#duo .line{margin-top:10px;text-wrap:balance;white-space:pre-line}#duo canvas{width:100%;height:190px;display:block;margin:0 0 12px;border-radius:16px}"; document.head.appendChild(c); }
+    s.innerHTML = ""; var box = document.createElement("div"), a = document.createElement("h2"), p = document.createElement("p"); box.className = "card"; a.textContent = h; p.textContent = line; p.className = "line"; if (pic) box.appendChild(pic); box.appendChild(a); if (line) box.appendChild(p); s.appendChild(box);
+    buttons.filter(Boolean).forEach(function (x) { var b = document.createElement("button"); b.className = x[2] ? "go" : "soft"; b.textContent = x[0]; b.onclick = function () { x[1](b); }; s.appendChild(b); });
+    [].forEach.call(document.querySelectorAll("main>section"), function (e) { e.hidden = e !== s; }); window.scrollTo(0, 0); s.focus({ preventScroll: true });
+  };
+  F.close = function (then) { return function () { $("duo").hidden = true; then(); }; };
+  /** Two people, the same questions: what at least one of them had right. Who had what is never shown. */
+  F.together = function (mine, yours, data, go) {
+    var n = mine.filter(function (x, i) { return x || yours[i]; }).length, few = n < 2, back = F.reply; F.over(); F.count("word");
+    F.page(few ? t.few : t.score.replace("{n}", n), few ? t.fewP : n === mine.length ? t.all : t.some, [back ? null : [t.reply, function (b) { F.send(b, few ? t.replyFew : t.replyText.replace("{n}", n), data(mine), true); }, true], [t.go, F.close(go), back]]);
+  };
+  F.bits = function (m) { return parseInt("1" + m.map(function (x) { return x ? 1 : 0; }).join(""), 2).toString(36); }; F.marks = function (s, n) { var b = parseInt(s, 36).toString(2).slice(1).split("").map(Number); return b.length === n ? b : null; };
+  /** What you answered in rounds you sent, so an answer that comes back tomorrow still opens. */
+  F.keep = function (id, m) { me.rounds = me.rounds || {}; me.rounds[id] = m; var k = Object.keys(me.rounds); while (k.length > 20) delete me.rounds[k.shift()]; save(); };
+  if ($("share")) $("share").textContent = t.send; return F;
+}
 /* Wrong Word! Kiwi's daily five. No adverts, no timer. Made by scripts/make-wrong-word.cjs. Nothing leaves the phone but a count of plays. */
 (function () {
   var D = window.WW, T = D.t, W = D.w, R = D.r, TH = T.lang === "th", KEY = "wrong-word", $ = function (i) { return document.getElementById(i); }, me = {};
   try { me = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
-  me.days = Array.isArray(me.days) ? me.days : []; me.today = me.today || {}; me.got = me.got || {}; me.miss = me.miss || {};
+  me.days = Array.isArray(me.days) ? me.days : []; me.today = me.today || {}; me.got = me.got || {}; me.miss = me.miss || {}; var F = FRIEND(KEY, T.lang, me, save), duo = null, pal = false;
   function save() { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} }
   function pad(n) { return ("0" + n).slice(-2); }
   function day(d) { d = d || new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -38,8 +92,8 @@
   var list, at, marks, fun, turn, row = 0;
   function show(id) { ["home", "play", "end"].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo(0, 0); }
   function dots() { $("dots").hidden = fun; if (fun) { $("of").textContent = row < 3 ? T.album + ": " + Object.keys(me.got).length : fill(T.row, row) + " · " + fill(T.best, me.best || row); return; } $("dots").innerHTML = list.map(function (_, i) { return '<li class="' + (marks[i] === 1 ? "y" : marks[i] === 0 ? "n" : i === at ? "on" : "") + '"></li>'; }).join(""); $("of").textContent = fill(T.of, at + 1); }
-  function begin() { fun = false; var t = day(); if (me.today.d !== t) { me.today = { d: t, m: [] }; save(); count("open"); } list = five(t); marks = me.today.m.slice(); at = marks.length; if (at >= 5) return finish(); show("play"); ask(); }
-  function forFun() { fun = true; list = []; marks = []; at = 0; row = 0; further(); show("play"); ask(); }
+  function begin() { fun = pal = false; if (F.data && !duo && friend()) return; var t = day(); if (me.today.d !== t) { me.today = { d: t, m: [] }; save(); count("open"); } list = five(t); marks = me.today.m.slice(); at = marks.length; if (at >= 5) return finish(); show("play"); ask(); }
+  function forFun() { fun = true; pal = false; list = []; marks = []; at = 0; row = 0; further(); show("play"); ask(); }
   /** A story and a quick one in turn; every story comes by before one comes back, today's five last. */
   function further() {
     var t = five(day()), all = R.map(function (_, i) { return i; }), last = list.slice(-6), ring = mix(all, Math.random).sort(function (a, b) { return (t.indexOf(a) >= 0) - (t.indexOf(b) >= 0); }); if (last.length) ring = ring.filter(function (i) { return last.indexOf(i) < 0; }).concat(ring.filter(function (i) { return last.indexOf(i) >= 0; }));
@@ -57,7 +111,7 @@
   }
   function pick(b) {
     if (turn.done) return; turn.done = true; var r = turn.r, k = b.getAttribute("data-k"), ok = k === r.g, w = W[k], g = W[r.g];
-    marks.push(ok ? 1 : 0); if (ok) { me.got[r.g] = 1; delete me.miss[r.g]; } else me.miss[r.g] = 1; save(); if (fun) { row = ok ? row + 1 : 0; if (row > (me.best || 0)) { me.best = row; save(); } } if (!fun) { me.today.m = marks.slice(); if (marks.length === 5 && me.days.indexOf(day()) < 0) { me.days.push(day()); me.days = me.days.slice(-800); count("word"); } save(); }
+    marks.push(ok ? 1 : 0); if (ok) { me.got[r.g] = 1; delete me.miss[r.g]; } else me.miss[r.g] = 1; save(); if (fun) { row = ok ? row + 1 : 0; if (row > (me.best || 0)) { me.best = row; save(); } } if (!fun && !pal) { me.today.m = marks.slice(); if (marks.length === 5 && me.days.indexOf(day()) < 0) { me.days.push(day()); me.days = me.days.slice(-800); count("word"); } save(); }
     dots(); $("play").className = r.quick ? "quick done" : "done"; [].forEach.call($("opts").querySelectorAll(".opt"), function (o) { var q = o.getAttribute("data-k"); if (q === r.g) o.classList.add("good"); else if (o === b) o.classList.add("bad"); [].forEach.call(o.querySelectorAll("[hidden]"), function (e) { e.hidden = false; }); });
     $("hint").hidden = true; $("tip").hidden = true; $("note").textContent = ""; $("face").src = ok ? D.pics.yes : D.pics.no; $("face").className = "wob"; setTimeout(function () { $("face").className = ""; }, 700);
     ok ? good() : oops();
@@ -72,21 +126,25 @@
   function next() { at++; if (at >= 5 && !fun) finish(); else { if (at >= list.length) further(); window.scrollTo(0, 0); ask(); } }
   function squares() { return marks.map(function (m) { return m ? "🟩" : "🟨"; }).join(""); }
   function finish() {
+    if (duo) return meet(marks.slice());
     var s = marks.filter(Boolean).length; show("end"); $("score").textContent = s + "/5"; $("score").hidden = s < 2; ALBUM(T.album, Object.keys(W).filter(function (k) { return k !== "ask"; }).map(function (k) { var w = W[k]; return me.got[k] ? { i: w[4], big: 1, l: w[2], t: w[0] + "  " + w[1] + "\n" + w[2] } : null; })); $("sq").textContent = squares(); $("sq").setAttribute("aria-label", s + "/5"); $("endpic").src = s >= 4 ? D.pics.party : s >= 2 ? D.pics.yes : D.pics.no; $("say").textContent = T.end[s < 2 ? 0 : s < 4 ? 1 : s < 5 ? 2 : 3];
-    $("days").textContent = (me.days.length > 1 ? fill(T.days, me.days.length) : T.day1) + " · " + T.tom; $("share").textContent = T.share; if (s >= 4) { good(); }
+    $("days").textContent = (me.days.length > 1 ? fill(T.days, me.days.length) : T.day1) + " · " + T.tom; $("share").textContent = F.t.send; if (s >= 4) { good(); }
   }
-  function share() {
-    var text = T.title + " 🥝 " + marks.filter(Boolean).length + "/5\n" + squares(), url = "https://www.kea.today/wrong-word" + (TH ? "-th" : "") + "?src=share"; count("share");
-    if (navigator.share) { navigator.share({ text: text, url: url }).catch(function () {}); return; }
-    function ok() { $("share").textContent = T.copied; } try { navigator.clipboard.writeText(text + "\n" + url).then(ok, function () { window.prompt(T.share, text + " " + url); }); } catch (e) { window.prompt(T.share, text + " " + url); }
+  /** The link carries five story numbers and, hidden, which went right; only what two friends did together is ever shown. */
+  function send(b) { var l = five(day()); F.keep(l.join("."), me.today.m); F.send(b, F.t.text, l.join(".") + "_" + F.bits(me.today.m)); }
+  function friend() {
+    var d = F.data.split("_"), l = d[0].split(".").map(Number), m = F.marks(d[1] || "", 5), t = day(), same = l.join() === five(t).join(), had = same && me.today.d === t && me.today.m.length === 5 ? me.today.m : (me.rounds || {})[d[0]]; if (l.length !== 5 || !m || l.some(function (i) { return !R[i]; })) { F.over(); return false; }
+    duo = { id: d[0], m: m }; if (had) { meet(had); return true; } F.count("open"); if (same) return false;
+    pal = true; fun = false; list = l; marks = []; at = 0; show("play"); ask(); return true;
   }
+  function meet(m) { var d = duo; duo = null; pal = false; F.keep(d.id, m); F.together(m, d.m, function (x) { return d.id + "_" + F.bits(x); }, begin); }
   function snd() { $("snd").textContent = on ? "🔊" : "🔇"; $("snd").setAttribute("aria-pressed", on); }
-  $("start").onclick = begin; $("next").onclick = next; $("share").onclick = share; $("more").onclick = forFun; $("stop").onclick = function () { fun = false; list = five(day()); marks = me.today.m.slice(); finish(); }; $("snd").onclick = function () { on = !on; me.sound = on ? 1 : 0; save(); snd(); };
+  $("start").onclick = begin; $("next").onclick = next; $("share").onclick = function () { send(this); }; $("more").onclick = forFun; $("stop").onclick = function () { fun = false; list = five(day()); marks = me.today.m.slice(); finish(); }; $("snd").onclick = function () { on = !on; me.sound = on ? 1 : 0; save(); snd(); };
   $("hint").onclick = function () { if (TH || turn.r.quick) { [].forEach.call($("opts").querySelectorAll("em"), function (e) { e.hidden = false; }); } else { $("tiptext").textContent = turn.r.t; $("tip").hidden = false; [].forEach.call($("opts").querySelectorAll("i"), function (e) { e.hidden = false; }); } $("hint").hidden = true; };
   $("opts").onclick = function (e) { var h = e.target.closest(".hum"), o = e.target.closest(".opt"); if (h) { note(TUNE[h.getAttribute("data-h")], .8, .16); h.classList.add("on"); setTimeout(function () { h.classList.remove("on"); }, 800); } else if (o) pick(o); };
   [].forEach.call(document.querySelectorAll("#end a"), function (a) { a.addEventListener("click", function () { count("shop"); }); });
   D.keep = Object.keys(D.pics).map(function (k) { var i = new Image(); i.src = D.pics[k]; return i; }); // fetched early, so no face is late on a slow phone
-  snd(); if (me.today.d === day() && me.today.m && me.today.m.length === 5) { $("start").textContent = T.again; }
+  snd(); if (me.today.d === day() && me.today.m && me.today.m.length === 5) { $("start").textContent = T.again; } F.hello();
   window.WWtest = { five: five };
 })();
 /* A collection that only grows, the same in all five games. items: {i: picture or word, t: what it says} or null for not found yet. jar: take one out at a time. */
