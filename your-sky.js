@@ -61,7 +61,18 @@ var DRAW = (function () {
     return all.slice(0, n).map(function (p, i) { return { x: (p[0] + .5 + (rnd(i + 90) - .5) * .34) * cw, y: H * .05 + (p[1] + .5 + (rnd(i + 190) - .5) * .26) * ch, s: s * (.82 + .3 * rnd(i + 290)) }; });
   }
   function sky(g, W, H, l, on) { night(g, W, H); hills(g, W, H); places(l.length, W, H).forEach(function (p, i) { if (i === on) { g.strokeStyle = "#fff"; g.lineWidth = Math.max(2, W / 250); g.beginPath(); g.arc(p.x, p.y, p.s * 1.9, 0, 7); g.stroke(); } lantern(g, p.x, p.y, p.s, l[i].c, (rnd(i + 5) - .5) * .25, i === l.length - 1); }); }
-  return { mix: mix, rnd: rnd, glow: glow, lantern: lantern, night: night, hills: hills, places: places, sky: sky, rgba: rgba };
+  /** A dark cloud, anger 0 to 1: it lights up from inside just before it strikes. */
+  function cloud(g, x, y, s, anger) {
+    if (anger > 0) glow(g, x, y + s * .3, s * 2.6, "#ffe9a0", .5 * anger); g.fillStyle = anger > .75 ? "#8d93b8" : "#5d6389"; g.beginPath(); [[-1.05, .1, .55], [-.45, -.3, .68], [.3, -.38, .75], [1, .05, .58], [0, .2, .7]].forEach(function (c) { g.moveTo(x + (c[0] + c[2]) * s, y + c[1] * s); g.arc(x + c[0] * s, y + c[1] * s, c[2] * s, 0, 7); }); g.fill();
+    g.fillStyle = "#1a1c3a"; [-.35, .35].forEach(function (k) { g.beginPath(); g.ellipse(x + k * s, y - .02 * s, s * .09, s * .13, 0, 0, 7); g.fill(); }); g.strokeStyle = "#1a1c3a"; g.lineWidth = Math.max(2, s * .09); g.lineCap = "round"; g.beginPath(); g.moveTo(x - .55 * s, y - .3 * s); g.lineTo(x - .22 * s, y - .18 * s); g.moveTo(x + .55 * s, y - .3 * s); g.lineTo(x + .22 * s, y - .18 * s); g.stroke();
+  }
+  function bolt(g, x, y, to, seed, a) { var l = [[x, y]], n = 9; for (var i = 1; i <= n; i++) l.push([x + (i === n ? 0 : (rnd(seed + i) - .5) * 34), y + (to - y) * i / n]); [[12, "rgba(255,226,120," + .35 * a + ")"], [4.5, "rgba(255,250,225," + a + ")"]].forEach(function (k) { g.lineWidth = k[0]; g.strokeStyle = k[1]; g.lineJoin = "round"; g.beginPath(); l.forEach(function (p) { g.lineTo(p[0], p[1]); }); g.stroke(); }); }
+  /** A lumpy space rock, with a tail of fire when it falls. */
+  function rock(g, x, y, r, turn, fall) {
+    if (fall) { [[1.15, 9, "255,120,50", .75], [.6, 6, "255,225,140", .9]].forEach(function (k) { var q = g.createLinearGradient(0, y, 0, y - r * k[1]); q.addColorStop(0, "rgba(" + k[2] + "," + k[3] + ")"); q.addColorStop(1, "rgba(" + k[2] + ",0)"); g.fillStyle = q; g.beginPath(); g.moveTo(x - r * k[0], y); g.quadraticCurveTo(x - r * k[0] * .7, y - r * 3, x, y - r * k[1]); g.quadraticCurveTo(x + r * k[0] * .7, y - r * 3, x + r * k[0], y); g.arc(x, y, r * k[0], 0, Math.PI); g.fill(); }); }
+    g.save(); g.translate(x, y); g.rotate(turn); g.fillStyle = "#8c7a78"; g.beginPath(); [1, .86, 1.08, .8, 1.02, .9, 1.1, .84].forEach(function (k, i) { g.lineTo(Math.cos(i * Math.PI / 4) * r * k, Math.sin(i * Math.PI / 4) * r * k); }); g.closePath(); g.fill(); g.fillStyle = "#5f5152"; [[-.35, -.25, .27], [.35, .2, .2], [-.1, .5, .15], [.3, -.45, .13]].forEach(function (c) { g.beginPath(); g.arc(c[0] * r, c[1] * r, c[2] * r, 0, 7); g.fill(); }); g.restore();
+  }
+  return { rock: rock, cloud: cloud, bolt: bolt, mix: mix, rnd: rnd, glow: glow, lantern: lantern, night: night, hills: hills, places: places, sky: sky, rgba: rgba };
 })();
 
 /* Your Own Sky: Echoes' daily lantern. Made by scripts/make-your-sky.cjs. Nobody can lose: every light you catch is a good one. */
@@ -85,19 +96,35 @@ var DRAW = (function () {
   function tell(s) { $("say").textContent = s; }
   // The long flight: a new place every eight lights, and after the last one star after star. It ends when you come down.
   function spot(n) { var l = T.places; return n < 1 ? ["", T.ground, ""] : n <= l.length ? l[n - 1] : ["✨", K.fill(T.star, n - l.length + 1), line(Math.floor(Math.random() * 8), Math.floor(Math.random() * 8))]; }
-  function rise() { f.at++; var s = spot(f.at); f.big.push({ e: s[0], x: f.W * (f.at % 2 ? .24 : .76), y: -50 }); $("left").textContent = s[1]; tell(s[2]); K.chord(); if (f.at > (me.high || 0)) { me.high = f.at; K.save(); } }
+  function rise() { f.at++; var s = spot(f.at); f.big.push({ e: s[0], x: f.W * (f.at % 2 ? .24 : .76), y: -50 }); $("left").textContent = s[1]; tell(s[2]); f.hush = f.t + 3; K.chord(); if (f.at > (me.high || 0)) { me.high = f.at; K.save(); } }
   function fly(more) {
     long = more; part("fly"); got = []; var z = fit($("air")), bag = [];
     [["k1", mine()], ["k2", today()], ["k3", MOON]].forEach(function (k) { $(k[0]).style.setProperty("--c", k[1]); });
-    f = { g: z.g, W: z.W, H: z.H, x: z.W / 2, to: z.W / 2, up: 0, l: [], next: .2, t: 0, last: performance.now(), s: Math.max(19, Math.min(30, z.W * .066)), auto: false, spark: [], end: 0, past: me.sky.slice(-10), bag: bag, at: window.GD.from || 0, big: [] };
+    f = { g: z.g, W: z.W, H: z.H, x: z.W / 2, to: z.W / 2, up: 0, l: [], next: .2, t: 0, last: performance.now(), s: Math.max(19, Math.min(30, z.W * .066)), auto: false, spark: [], end: 0, past: me.sky.slice(-10), bag: bag, at: window.GD.from || 0, big: [], n: 0, storms: [], wait: window.GD.storm || 5.5, seen: 0, hurt: 0, hush: 0, zaps: 0 };
     $("left").textContent = long ? spot(f.at)[1] : K.fill(T.lights, NEED); $("down").hidden = !long; tell(me.born === weekday() ? T.same : T.how); $("drift").hidden = false; var mineF = f; requestAnimationFrame(function go(ms) { if (f !== mineF) return; frame(ms); requestAnimationFrame(go); });
   }
   function kind() { if (!f.bag.length) { f.bag = [0, 0, 1, 1, 2]; for (var i = 4; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = f.bag[i]; f.bag[i] = f.bag[j]; f.bag[j] = x; } } return f.bag.pop(); }
   function hue(k) { return k === 0 ? mine() : k === 1 ? today() : MOON; }
+  // Storms: a cloud slides in, the place under it lights up, then it strikes there. Out in space it is a rock. A hit knocks lights out; the lantern always flies on.
+  function gather() { var space = long && f.at >= 7, x = Math.random() < .65 ? f.x : 40 + Math.random() * (f.W - 80); f.storms.push({ x: Math.max(40, Math.min(f.W - 40, x)), from: Math.random() < .5 ? -80 : f.W + 80, t: 0, space: space, r: Math.random() * 99, hit: false }); if (!f.seen++ || (space && !f.rocks)) { if (space) f.rocks = 1; tell(space ? T.rock : T.storm); f.hush = f.t + 2.6; } K.note(68, .7, .07, "sawtooth"); }
+  var SLIDE = .9, WARN = 2.2, GONE = 2.55;
+  function strike(p) { if (window.GD.aim) p.x = f.x; var far = Math.abs(f.x - p.x); K.note(52, .55, .15, "sawtooth"); K.note(900, .09, .05, "square"); p.struck = 1;
+    if (far < f.s * 1.25) { f.zaps++; $("air").setAttribute("data-zaps", f.zaps); f.hurt = 1; if (long) f.n = Math.max(0, f.n - 3); else { got.splice(-2); $("left").textContent = K.fill(T.lights, NEED - got.length); } for (var i = 0; i < 16; i++) f.spark.push({ x: f.x, y: f.H * .7, a: .4 + Math.random() * 2.3, l: 1.5, c: i % 2 ? GOLD : mine() }); tell(K.one(T.hit, f.zaps - 1)); f.hush = f.t + 2; }
+    else if (far < f.s * 3.4 && f.t > f.hush) tell(K.one(T.miss, f.seen)); }
+  function weather(dt, g) {
+    if ((f.wait -= dt) < 0) { gather(); if (long && f.at >= 4 && f.at % 2 === 0) { gather(); } f.wait = (long ? Math.max(3.4, 6.5 - f.at * .25) : 6) + Math.random() * 1.5; }
+    f.storms = f.storms.filter(function (p) {
+      p.t += dt; var k = Math.min(1, p.t / SLIDE), x = p.from + (p.x - p.from) * (1 - Math.pow(1 - k, 3)), y = 44, anger = Math.max(0, Math.min(1, (p.t - SLIDE) / (WARN - SLIDE)));
+      if (anger > 0 && p.t < WARN) { var q = g.createLinearGradient(0, y, 0, f.H); q.addColorStop(0, "rgba(255,226,130," + .34 * anger + ")"); q.addColorStop(1, "rgba(255,226,130," + .1 * anger + ")"); g.fillStyle = q; g.fillRect(p.x - f.s, y, f.s * 2, f.H - y); }
+      if (p.t >= WARN) { if (!p.struck && (!p.space || p.t > WARN + .62 * (GONE - WARN))) strike(p); if (p.space) { DRAW.rock(g, p.x, 24 + (f.H + 60) * (p.t - WARN) / (GONE - WARN), 19, p.r + p.t * 3, true); } else DRAW.bolt(g, p.x, y + 16, f.H, p.r, 1 - .6 * (p.t - WARN) / (GONE - WARN)); }
+      if (!p.space) DRAW.cloud(g, p.t > GONE ? x + (x > f.W / 2 ? 1 : -1) * (p.t - GONE) * 260 : x, y, 30, p.t > GONE ? 0 : anger); else if (p.t < WARN) { DRAW.glow(g, x, 24, 34, "#ffb26b", .4 + .5 * anger); DRAW.rock(g, x, 24, 19, p.r + p.t, false); }
+      return p.t < GONE + .9;
+    });
+  }
   function frame(ms) {
     var dt = Math.min(.05, Math.max(0, (ms - f.last) / 1000)), g = f.g, W = f.W, H = f.H, y = H * .7, done = !long && got.length >= NEED; f.last = ms; f.t += dt; f.up += dt * 46;
     if (!done && (f.next -= dt) < 0) { f.next = .62 + Math.random() * .3; f.l.push({ x: 26 + Math.random() * (W - 52), y: -20, k: kind(), v: 78 + Math.random() * 34, a: Math.random() * 7 }); }
-    if (f.auto && !done) { var near = null; f.l.forEach(function (p) { if (p.y < y + 10 && (!near || p.y > near.y)) near = p; }); if (near) f.to = near.x; }
+    if (f.auto && !done) { var near = null; f.l.forEach(function (p) { if (p.y < y + 10 && (!near || p.y > near.y)) near = p; }); if (near) f.to = near.x; f.storms.forEach(function (p) { if (p.t < GONE && Math.abs(f.to - p.x) < f.s * 2) { var side = f.x < p.x ? -1 : 1; if (p.x + side * f.s * 2.3 < f.s || p.x + side * f.s * 2.3 > W - f.s) side = -side; f.to = p.x + side * f.s * 2.3; } }); }
     var old = f.x; f.x += (f.to - f.x) * Math.min(1, dt * 5.5); f.x = Math.max(f.s, Math.min(W - f.s, f.x)); var tilt = Math.max(-.35, Math.min(.35, (f.x - old) * .05));
     DRAW.night(g, W, H, f.up); if (f.up < 260) DRAW.hills(g, W, H, f.up * 1.2);
     // the days that are already up there go past
@@ -109,11 +136,12 @@ var DRAW = (function () {
       DRAW.glow(g, p.x, p.y, 25, c, .65); g.fillStyle = "#fff"; g.beginPath(); g.arc(p.x, p.y, 3.6, 0, 7); g.fill(); g.fillStyle = DRAW.rgba(c, .95); g.beginPath(); if (p.k === 0) g.arc(p.x, p.y, 9.5, 0, 7); else if (p.k === 1) { for (i = 0; i < 10; i++) { var q = i % 2 ? 5.4 : 12, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(p.x + q * Math.cos(a), p.y + q * Math.sin(a)); } } else { g.arc(p.x, p.y, 10, .6, 5.1); g.arc(p.x + 5.5, p.y - 3, 8, 4.5, 1.1, true); } g.fill();
       return p.y < H + 30;
     });
+    if (!done) weather(dt, g); f.hurt = Math.max(0, f.hurt - dt * .8);
     f.spark = f.spark.filter(function (p) { p.l -= dt * 1.7; if (p.l <= 0) return false; p.x += Math.cos(p.a) * 70 * dt; p.y += Math.sin(p.a) * 70 * dt; g.fillStyle = DRAW.rgba(p.c, p.l); g.beginPath(); g.arc(p.x, p.y, 2.4, 0, 7); g.fill(); return true; });
-    if (done) { f.end += dt; y -= f.end * f.end * H * .3; } DRAW.lantern(g, f.x, y + (K.calm ? 0 : Math.sin(f.t * 1.6) * 4), f.s * (1 + .18 * Math.min(1, got.length / NEED)), DRAW.mix(got.slice(-NEED).map(hue)), tilt, true);
+    if (done) { f.end += dt; y -= f.end * f.end * H * .3; } DRAW.lantern(g, f.x, y + (K.calm ? 0 : Math.sin(f.t * 1.6) * 4), f.s * (1 + .18 * Math.min(1, got.length / NEED)), f.hurt > .35 ? "#8f8aa0" : DRAW.mix(got.slice(-NEED).map(hue)), tilt + (K.calm ? 0 : Math.sin(f.t * 26) * .3 * f.hurt), f.hurt < .35);
     if (done && f.end > 1.75) { f = null; land(); }
   }
-  function take(k) { got.push(k); K.step(k * 2 + got.length % 4); if (long) { if (got.length % 8 === 0) rise(); return; } var n = NEED - got.length; $("left").textContent = K.fill(T.lights, n); if (got.length === 3) tell(f.past.length ? T.past : T.first); if (got.length === 6) tell(T.half); if (got.length === 10) tell(T.top); if (!n) { tell(""); $("drift").hidden = true; K.chord(); } }
+  function take(k) { got.push(k); K.step(k * 2 + got.length % 4); if (long) { if (++f.n >= 8) { f.n = 0; rise(); } return; } var n = NEED - got.length; $("left").textContent = K.fill(T.lights, n); if (f.t > f.hush) { if (got.length === 3) tell(f.past.length ? T.past : T.first); if (got.length === 6) tell(T.half); if (got.length === 10) tell(T.top); } if (!n) { tell(""); $("drift").hidden = true; K.chord(); } }
   function steer(e) { if (!f) return; f.auto = false; f.to = e.clientX - $("air").getBoundingClientRect().left; }
   $("air").addEventListener("pointerdown", function (e) { try { this.setPointerCapture(e.pointerId); } catch (x) {} steer(e); }); $("air").addEventListener("pointermove", steer);
   addEventListener("keydown", function (e) { if (!f || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return; e.preventDefault(); f.auto = false; f.to = Math.max(0, Math.min(f.W, f.to + (e.key === "ArrowLeft" ? -50 : 50))); });
